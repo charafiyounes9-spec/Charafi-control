@@ -1,77 +1,677 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#176b87">
-<title>CHARAFI CONTROL CENTER</title>
-<style>
-:root{--blue:#176b87;--blue2:#0e526c;--pale:#eaf5f9;--ink:#12313d;--muted:#66818b;--line:#d8e8ee;--white:#fff;--shadow:0 12px 32px #164b6014}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf5f9 0,#f6fafc 48%,#edf5f8 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom))}
-header{max-width:760px;margin:0 auto;padding:24px 4px 18px}.brand{display:flex;align-items:center;justify-content:space-between}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#2388a8,#10536e);color:white;display:grid;place-items:center;font-size:23px;box-shadow:0 8px 18px #176b8733}.brandname{font-weight:900;letter-spacing:1.5px;color:var(--blue);font-size:14px}.sub{color:var(--muted);font-size:12px;margin-top:3px}.hero{margin-top:22px;background:linear-gradient(135deg,#176b87,#0d526d);border-radius:26px;padding:22px;color:white;box-shadow:0 16px 30px #176b8730;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff22;border-radius:50%;left:-55px;top:-75px;box-shadow:0 0 0 22px #ffffff0a,0 0 0 45px #ffffff08}.hero small{opacity:.8}.hero h1{font-size:25px;margin:8px 0 5px}.hero p{margin:0;font-size:13px;opacity:.85}.statuspill{display:inline-flex;align-items:center;gap:7px;background:#ffffff20;border:1px solid #ffffff25;border-radius:30px;padding:7px 11px;margin-top:17px;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:#7cf0bc}
-main{max-width:760px;margin:0 auto}.section-title{font-size:15px;font-weight:850;margin:23px 3px 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px;box-shadow:var(--shadow);min-width:0}.cardtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}.ico{width:39px;height:39px;border-radius:13px;background:var(--pale);display:grid;place-items:center;color:var(--blue);font-size:20px}.card h3{font-size:13px;margin:0}.card p{font-size:11px;color:var(--muted);margin:4px 0 0}.value{font-size:19px;font-weight:850;color:var(--blue);margin:5px 0}.hint{font-size:10px;color:var(--muted);line-height:1.6}.btn{border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:750;padding:11px 13px;font-size:12px;cursor:pointer;width:100%;margin-top:9px}.btn.secondary{background:var(--pale);color:var(--blue);border:1px solid var(--line)}.btn.dark{background:var(--blue2)}.full{grid-column:1/-1}.field{width:100%;border:1px solid var(--line);background:#f9fcfd;border-radius:12px;padding:12px;font:inherit;font-size:13px;margin:5px 0;color:var(--ink);outline:none}.field:focus{border-color:var(--blue)}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.result{background:#f2f8fa;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:12px;line-height:1.7;margin-top:9px;overflow-wrap:anywhere}.hidden{display:none!important}#qrout{background:white;border-radius:14px;padding:12px;width:max-content;max-width:100%;margin:12px auto;min-height:20px}#qrout img,#qrout canvas{max-width:100%;height:auto}video{width:100%;border-radius:14px;background:#102e39;margin-top:10px;max-height:240px;object-fit:cover}footer{text-align:center;color:#79919a;font-size:10px;padding:25px 0 8px}.tag{font-size:10px;color:var(--blue);background:var(--pale);border-radius:20px;padding:5px 8px}.wideinfo{display:flex;align-items:center;justify-content:space-between;gap:8px}.toolblock{margin-top:10px}.notice{font-size:11px;color:#6b818a;line-height:1.7;margin-top:8px}.divider{height:1px;background:var(--line);margin:12px 0}
-@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:28px}.hero h1{font-size:30px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>CHARAFI QUICK KIT</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #fff8f3;
+      --surface: #ffffff;
+      --surface-soft: #fff1e6;
+      --orange: #f97316;
+      --orange-dark: #ea580c;
+      --orange-border: #fed7aa;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --danger: #dc2626;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px 14px 44px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #ffedd5 0%, var(--bg) 180px, #ffffff 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: var(--surface);
+      border: 1.5px solid var(--orange-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.1);
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--orange-dark);
+    }
+
+    .subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      background: var(--orange);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 15px;
+      border: 1px solid var(--orange-border);
+      margin-bottom: 12px;
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 9px 4px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--orange);
+      color: #ffffff;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--orange-border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.06);
+    }
+
+    .card h2 {
+      margin: 0 0 11px;
+      font-size: 0.94rem;
+      color: var(--orange-dark);
+    }
+
+    .field {
+      margin-bottom: 9px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #e5e7eb;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--orange);
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .row > * {
+      flex: 1;
+    }
+
+    button.btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #ffffff;
+    }
+
+    .btn-primary:active {
+      background: var(--orange-dark);
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--orange-dark);
+      border: 1px solid var(--orange-border);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 0.74rem;
+    }
+
+    .qr-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 2px dashed var(--orange-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .qr-preview canvas,
+    .qr-preview img {
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 6px;
+    }
+
+    .qr-caption {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--orange-border);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .saved-title {
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .saved-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .result-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--orange-border);
+      border-radius: 13px;
+      padding: 12px;
+      margin-top: 10px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--orange-dark);
+      font-size: 1.05rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--orange-dark);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
 </head>
 <body>
-<header>
- <div class="brand"><div style="display:flex;align-items:center;gap:11px"><div class="logo">⌁</div><div><div class="brandname">CHARAFI</div><div class="sub">CONTROL CENTER</div></div></div><span class="tag">iPhone Edition</span></div>
- <div class="hero"><small>مركز التحكم الشخصي</small><h1>كل أدواتك فبلاصة وحدة</h1><p>أدوات عملية وخفيفة، بتصميم أزرق بحري وأبيض.</p><div class="statuspill"><span class="dot"></span><span id="onlineStatus">كنتحقق من الاتصال...</span></div></div>
-</header>
-<main>
- <div class="section-title">حالة الجهاز</div>
- <div class="grid">
-  <section class="card"><div class="cardtop"><div class="ico">🔋</div><div><h3>البطارية</h3><p>مستوى الشحن</p></div></div><div class="value" id="batteryValue">غير متاح</div><div class="hint" id="batteryHint">حسب دعم Safari</div><button class="btn secondary" onclick="loadBattery()">تحديث</button></section>
-  <section class="card"><div class="cardtop"><div class="ico">📶</div><div><h3>الاتصال</h3><p>حالة الإنترنت</p></div></div><div class="value" id="netValue">—</div><div class="hint" id="netHint">حالة اتصال المتصفح</div><button class="btn secondary" onclick="checkNetwork()">فحص الاتصال</button></section>
-  <section class="card"><div class="cardtop"><div class="ico">💾</div><div><h3>مساحة التطبيق</h3><p>التخزين المحلي</p></div></div><div class="value" id="storageValue">—</div><div class="hint">المساحة المستعملة/المتاحة لهذا الموقع فقط، ماشي مجموع ذاكرة iPhone.</div><button class="btn secondary" onclick="loadStorage()">تحديث</button></section>
-  <section class="card"><div class="cardtop"><div class="ico">📱</div><div><h3>معلومات الجهاز</h3><p>المتصفح والشاشة</p></div></div><div class="result" id="deviceInfo">جاري التحميل…</div><button class="btn secondary" onclick="copyDevice()">نسخ المعلومات</button></section>
- </div>
- <div class="section-title">أدوات سريعة</div>
- <div class="grid">
-  <section class="card full"><div class="cardtop"><div class="ico">📡</div><div><h3>إنشاء Wi-Fi QR</h3><p>صايب رمز باش يتصلو بالشبكة بسهولة</p></div></div>
-   <input class="field" id="wifiName" placeholder="اسم شبكة Wi-Fi (SSID)">
-   <input class="field" id="wifiPass" type="password" placeholder="كلمة السر">
-   <select class="field" id="wifiType"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">بلا كلمة سر</option></select>
-   <button class="btn" onclick="makeWifiQR()">إنشاء QR</button><div id="qrout"></div><button class="btn secondary hidden" id="downloadQR" onclick="downloadQR()">تحميل صورة QR</button>
-   <div class="notice">كلمة السر ما كتتحفظش فالتطبيق. دخلها غير وقت إنشاء الرمز، وما تشاركش صورة QR إلا مع اللي بغيتي تعطيه الولوج للشبكة.</div>
-  </section>
-  <section class="card"><div class="cardtop"><div class="ico">🔍</div><div><h3>QR Scanner</h3><p>قراءة رمز QR بالكاميرا</p></div></div><input class="field" type="file" id="qrFile" accept="image/*" capture="environment"><button class="btn secondary" onclick="scanQRFile()">قراءة الصورة</button><div id="scanResult" class="result hidden"></div><div class="notice">اختار صورة فيها QR. القراءة كتحتاج تحميل مكتبة خارجية والإنترنت.</div></section>
-  <section class="card"><div class="cardtop"><div class="ico">🧭</div><div><h3>البوصلة</h3><p>اتجاه الهاتف</p></div></div><div class="value" id="compassValue">—°</div><div class="hint" id="compassHint">اضغط للسماح بحساس الاتجاه إذا كان متاحاً.</div><button class="btn secondary" onclick="startCompass()">تشغيل البوصلة</button></section>
-  <section class="card"><div class="cardtop"><div class="ico">📏</div><div><h3>مسطرة الشاشة</h3><p>قياس تقريبي</p></div></div><div class="result">المسطرة الرقمية تعطي قياساً تقريبياً فقط، وماشي قياساً حقيقياً مضموناً.</div><button class="btn secondary" onclick="openRuler()">فتح المسطرة</button></section>
-  <section class="card"><div class="cardtop"><div class="ico">🔦</div><div><h3>الفلاش</h3><p>حسب صلاحيات iPhone</p></div></div><div class="result">Safari على iPhone ما كيعطيش تحكماً عاماً ومضموناً ففلاش الكاميرا من صفحة ويب.</div><button class="btn secondary" onclick="alert('استعمل زر الفلاش من مركز التحكم ديال iPhone.')">طريقة الاستعمال</button></section>
-  <section class="card"><div class="cardtop"><div class="ico">🌐</div><div><h3>اختبار الإنترنت</h3><p>قياس تقريبي للتحميل</p></div></div><div class="value" id="speedValue">—</div><div class="hint" id="speedHint">كيقيس تنزيل عينة صغيرة؛ النتيجة تقريبية وتتأثر بالشبكة.</div><button class="btn secondary" onclick="speedTest()">بدء الاختبار</button></section>
-  <section class="card"><div class="cardtop"><div class="ico">📄</div><div><h3>حفظ PDF</h3><p>طبع الصفحة أو حفظها PDF</p></div></div><div class="result">تقدر تحفظ هاد الصفحة أو معلوماتها كـ PDF من نافذة الطباعة.</div><button class="btn secondary" onclick="window.print()">طباعة / PDF</button></section>
-  <section class="card"><div class="cardtop"><div class="ico">🛟</div><div><h3>طوارئ</h3><p>رقم الطوارئ الأوروبي</p></div></div><div class="value">112</div><div class="hint">للحالات المستعجلة فإسبانيا والاتحاد الأوروبي.</div><button class="btn" onclick="location.href='tel:112'">اتصال 112</button></section>
- </div>
- <div class="section-title">النسخ الاحتياطي والإعدادات</div>
- <div class="grid">
-  <section class="card"><div class="cardtop"><div class="ico">⬇️</div><div><h3>تصدير البيانات</h3><p>حفظ إعدادات الموقع</p></div></div><button class="btn secondary" onclick="exportData()">تصدير نسخة</button></section>
-  <section class="card"><div class="cardtop"><div class="ico">⬆️</div><div><h3>استرجاع البيانات</h3><p>من ملف نسخة احتياطية</p></div></div><input type="file" class="field" id="importFile" accept="application/json"><button class="btn secondary" onclick="importData()">استرجاع</button></section>
-  <section class="card full"><div class="wideinfo"><div><h3 style="margin:0;font-size:13px">CHARAFI CONTROL CENTER</h3><p class="hint">الإصدار 1.0 · صفحة مستقلة</p></div><span class="tag">Ocean Blue</span></div><div class="notice">بعض خصائص الجهاز محمية من iOS، وقد لا تظهر داخل Safari. التطبيق ما كيطلبش منك بيانات حساسة وما كيرسلش معلومات الجهاز لأي خادم.</div></section>
- </div>
-</main>
-<footer>CHARAFI CONTROL CENTER · Made for iPhone</footer>
-<div id="rulerModal" class="hidden" style="position:fixed;inset:0;background:#082c3bee;z-index:10;padding:22px;color:white">
- <button class="btn" onclick="closeRuler()">إغلاق</button><h2>مسطرة الشاشة</h2><p>هاد التدريج تقريبي وغير معاير. ما تعتمدش عليه فالقياسات الدقيقة.</p><div style="height:55px;display:flex;align-items:end;border-bottom:2px solid white;gap:0;overflow:hidden" id="ticks"></div><p>يمكنك تقريب الشاشة من الجسم للمقارنة فقط.</p>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-const $=id=>document.getElementById(id);
-function checkNetwork(){let on=navigator.onLine;$('netValue').textContent=on?'متصل':'غير متصل';$('netHint').textContent=on?'المتصفح كيبان متصل بالإنترنت':'تحقق من Wi-Fi أو بيانات الهاتف';$('onlineStatus').textContent=on?'متصل بالإنترنت':'ما كاينش اتصال';}
-window.addEventListener('online',checkNetwork);window.addEventListener('offline',checkNetwork);checkNetwork();
-async function loadBattery(){if(!navigator.getBattery){$('batteryValue').textContent='غير مدعوم';$('batteryHint').textContent='iOS Safari غالباً ما كيوفرش هاد المعلومة.';return}try{let b=await navigator.getBattery();$('batteryValue').textContent=Math.round(b.level*100)+'%';$('batteryHint').textContent=b.charging?'الهاتف كيشحن':'ما كيشحنش';}catch(e){$('batteryValue').textContent='غير متاح'}}
-async function loadStorage(){if(!navigator.storage||!navigator.storage.estimate){$('storageValue').textContent='غير متاح';return}try{let x=await navigator.storage.estimate();$('storageValue').textContent=x.usage!=null?(x.usage/1048576).toFixed(1)+' MB':'غير متاح';$('storageValue').title='Quota: '+(x.quota?Math.round(x.quota/1048576)+' MB':'غير معروف')}catch(e){$('storageValue').textContent='غير متاح'}}
-function deviceText(){let ua=navigator.userAgent;let name=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':'جهاز آخر';return name+'<br>المتصفح: '+(/CriOS/.test(ua)?'Chrome iOS':/FxiOS/.test(ua)?'Firefox iOS':/Safari/.test(ua)?'Safari':'متصفح آخر')+'<br>الشاشة: '+screen.width+' × '+screen.height+'<br>اللغة: '+(navigator.language||'غير معروفة')}
-$('deviceInfo').innerHTML=deviceText();function copyDevice(){let t=$('deviceInfo').innerText;navigator.clipboard?.writeText(t).then(()=>alert('تنسخات المعلومات')).catch(()=>alert(t))}
-function makeWifiQR(){let s=$('wifiName').value.trim(),p=$('wifiPass').value,t=$('wifiType').value;if(!s){alert('دخل اسم الشبكة');return}if(t!=='nopass'&&!p){alert('دخل كلمة السر');return}if(!window.QRCode){alert('مكتبة QR ما تحملاتش. تحقق من الإنترنت.');return}let esc=v=>v.replace(/([\\;,:"])/g,'\\$1');let payload=t==='nopass'?'WIFI:T:nopass;S:'+esc(s)+';;':'WIFI:T:'+t+';S:'+esc(s)+';P:'+esc(p)+';;';$('qrout').innerHTML='';new QRCode($('qrout'),{text:payload,width:220,height:220,correctLevel:QRCode.CorrectLevel.H});$('downloadQR').classList.remove('hidden');$('wifiPass').value='';}
-function downloadQR(){let c=$('qrout').querySelector('canvas'),img=$('qrout').querySelector('img');let url=c?c.toDataURL('image/png'):img?.src;if(!url){alert('أنشئ QR أولاً');return}let a=document.createElement('a');a.href=url;a.download='CHARAFI-WIFI-QR.png';a.click()}
-async function scanQRFile(){let f=$('qrFile').files[0];if(!f){alert('اختار صورة أولاً');return}try{if(!window.jsQR){await new Promise((res,rej)=>{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}let bmp=await createImageBitmap(f),c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=bmp.width;c.height=bmp.height;ctx.drawImage(bmp,0,0);let d=ctx.getImageData(0,0,c.width,c.height),r=jsQR(d.data,d.width,d.height);$('scanResult').classList.remove('hidden');$('scanResult').textContent=r?'النتيجة: '+r.data:'ما لقيتش QR واضح فالصورة.'}catch(e){alert('تعذرت قراءة الصورة. جرب صورة أوضح.')}}
-async function startCompass(){let hint=$('compassHint');try{if(typeof DeviceOrientationEvent==='undefined'){hint.textContent='حساس الاتجاه غير مدعوم.';return}if(typeof DeviceOrientationEvent.requestPermission==='function'){let p=await DeviceOrientationEvent.requestPermission();if(p!=='granted'){hint.textContent='ما تمش السماح بالحساس.';return}}window.addEventListener('deviceorientation',e=>{let v=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.alpha!=null?(360-e.alpha):null);if(v==null){hint.textContent='الحساس ما عطاش قراءة.';return}$('compassValue').textContent=Math.round(v)+'°';hint.textContent='اتجاه تقريبي؛ حرّك الهاتف أفقياً.'},{once:false});hint.textContent='كنستقبل قراءة الحساس…';}catch(e){hint.textContent='الحساس غير متاح أو الإذن مرفوض.'}}
-async function speedTest(){if(!navigator.onLine){$('speedValue').textContent='Offline';return}$('speedValue').textContent='...';$('speedHint').textContent='جاري تنزيل عينة صغيرة';try{let u='https://speed.cloudflare.com/__down?bytes=500000';let start=performance.now();let r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;let b=await r.arrayBuffer(),sec=(performance.now()-start)/1000,mbps=(b.byteLength*8/sec/1e6);$('speedValue').textContent=mbps.toFixed(1)+' Mbps';$('speedHint').textContent='تقدير تقريبي لسرعة التحميل، ماشي اختبار احترافي.'}catch(e){$('speedValue').textContent='تعذر الاختبار';$('speedHint').textContent='السيرفر أو المتصفح منع الاختبار. جرب مرة أخرى.'}}
-function openRuler(){$('rulerModal').classList.remove('hidden');let t=$('ticks');t.innerHTML='';for(let i=0;i<30;i++){let d=document.createElement('div');d.style.cssText='height:'+(i%5===0?38:17)+'px;border-left:1px solid white;flex:1;position:relative';if(i%5===0){let s=document.createElement('small');s.textContent=i/5+' ';s.style.cssText='position:absolute;top:-18px;font-size:10px';d.appendChild(s)}t.appendChild(d)}}
-function closeRuler(){$('rulerModal').classList.add('hidden')}
-function exportData(){let data={app:'CHARAFI CONTROL CENTER',version:1,exportedAt:new Date().toISOString()};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='charafi-control-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(){let f=$('importFile').files[0];if(!f){alert('اختار ملف النسخة الاحتياطية');return}let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(x.app!=='CHARAFI CONTROL CENTER')throw 0;alert('النسخة صحيحة. ما كايناش بيانات شخصية محفوظة حالياً للاسترجاع.')}catch(e){alert('الملف غير صالح.')}};r.readAsText(f)}
-loadBattery();loadStorage();
-</script>
-</body></html>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="brand">CHARAFI QUICK KIT</div>
+        <div class="subtitle">QR واي فاي وموقع + أدوات يومية سريعة</div>
+      </div>
+      <span class="badge">iPhone Ready</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="wifi">QR Wi-Fi</button>
+      <button class="tab" data-tab="map">QR موقع</button>
+      <button class="tab" data-tab="phrases">جمل سريعة</button>
+      <button class="tab" data-tab="tools">مفكرة وحساب</button>
+    </div>
+
+    <!-- QR Wi-Fi -->
+    <section id="panel-wifi" class="panel active">
+      <div class="card">
+        <h2>إنشاء QR للواي فاي</h2>
+        <div class="field">
+          <label>اسم الشبكة (SSID)</label>
+          <input id="wifiSsid" type="text" placeholder="مثال: Home_Fiber_5G" />
+        </div>
+        <div class="row field">
+          <div>
+            <label>كلمة السر</label>
+            <input id="wifiPass" type="text" placeholder="كلمة المرور" />
+          </div>
+          <div>
+            <label>نوع الحماية</label>
+            <select id="wifiEnc">
+              <option value="WPA">WPA / WPA2 / WPA3</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">بدون كلمة سر</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" onclick="makeWifiQR()">توليد وحفظ QR</button>
+          <button class="btn btn-soft" onclick="copyCurrentWifi()">نسخ كلمة السر</button>
+        </div>
+        <div class="qr-preview">
+          <div id="wifiQrBox"></div>
+          <div class="qr-caption" id="wifiQrCaption">أدخل بيانات الشبكة ليظهر الكود هنا</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>الشبكات المحفوظة</h2>
+        <div class="saved-list" id="wifiList"></div>
+      </div>
+    </section>
+
+    <!-- QR Location -->
+    <section id="panel-map" class="panel">
+      <div class="card">
+        <h2>إنشاء QR للموقع / الخريطة</h2>
+        <div class="field">
+          <label>اسم المكان</label>
+          <input id="mapName" type="text" placeholder="مثال: الموقف / البيت / نقطة التسليم" />
+        </div>
+        <div class="field">
+          <label>رابط الخريطة أو الإحداثيات (lat,lng)</label>
+          <input id="mapValue" type="text" placeholder="41.6488,-0.8891 أو رابط Google Maps" />
+        </div>
+        <div class="row">
+          <button class="btn btn-soft" onclick="useMyLocation()">موقعي الحالي</button>
+          <button class="btn btn-primary" onclick="makeMapQR()">توليد وحفظ QR</button>
+        </div>
+        <div class="qr-preview">
+          <div id="mapQrBox"></div>
+          <div class="qr-caption" id="mapQrCaption">أدخل إحداثيات أو رابط خريطة لتوليد الكود</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>المواقع المحفوظة</h2>
+        <div class="saved-list" id="mapList"></div>
+      </div>
+    </section>
+
+    <!-- Quick Phrases -->
+    <section id="panel-phrases" class="panel">
+      <div class="card">
+        <h2>إضافة جملة سريعة للنسخ</h2>
+        <div class="field">
+          <label>العنوان</label>
+          <input id="phraseTitle" type="text" placeholder="مثال: وصلت للمكان" />
+        </div>
+        <div class="field">
+          <label>النص الجاهز (عربي أو إسباني)</label>
+          <textarea id="phraseBody" rows="2" placeholder="Ya estoy aquí en la entrada."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="addPhrase()">حفظ الجملة</button>
+      </div>
+
+      <div class="card">
+        <h2>الجمل الجاهزة</h2>
+        <div class="saved-list" id="phraseList"></div>
+      </div>
+    </section>
+
+    <!-- Scratchpad & Calculator -->
+    <section id="panel-tools" class="panel">
+      <div class="card">
+        <h2>مفكرة فورية (تُحفظ تلقائياً)</h2>
+        <textarea id="scratchpad" rows="4" placeholder="اكتب أي رقم أو كود أو ملاحظة مؤقتة..."></textarea>
+        <div class="row" style="margin-top:9px">
+          <button class="btn btn-primary" onclick="copyText(document.getElementById('scratchpad').value)">نسخ المفكرة</button>
+          <button class="btn btn-soft" onclick="clearPad()">مسح</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>حاسبة الوحدة أو تقسيم مبلغ</h2>
+        <div class="row field">
+          <div>
+            <label>المبلغ الإجمالي (€)</label>
+            <input id="calcTotal" type="number" step="0.01" placeholder="50" oninput="runCalc()" />
+          </div>
+          <div>
+            <label>العدد / اللترات / الأشخاص</label>
+            <input id="calcCount" type="number" step="0.01" placeholder="4" oninput="runCalc()" />
+          </div>
+        </div>
+        <div class="result-box" id="calcResult">الناتج: 0.00 €</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">تم النسخ</div>
+
+  <script>
+    const KEYS = {
+      wifi: "charafi_orange_wifi_v1",
+      map: "charafi_orange_map_v1",
+      phrases: "charafi_orange_phrases_v1",
+      pad: "charafi_orange_pad_v1"
+    };
+
+    const defaultPhrases = [
+      { id: 1, title: "الوصول للمكان", body: "Hola, ya estoy aquí fuera." },
+      { id: 2, title: "انتظار 5 دقائق", body: "Llego en 5 minutos, gracias." }
+    ];
+
+    let wifiSaved = JSON.parse(localStorage.getItem(KEYS.wifi) || "[]");
+    let mapSaved = JSON.parse(localStorage.getItem(KEYS.map) || "[]");
+    let phrases = JSON.parse(localStorage.getItem(KEYS.phrases) || JSON.stringify(defaultPhrases));
+
+    document.querySelectorAll(".tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1700);
+    }
+
+    function copyText(txt) {
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt);
+      showToast("تم النسخ");
+    }
+
+    function renderQR(boxId, text) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = "";
+      new QRCode(box, {
+        text,
+        width: 196,
+        height: 196,
+        colorDark: "#1f2937",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function escWifi(val) {
+      return val.replace(/([\\;,:"])/g, "\\$1");
+    }
+
+    function makeWifiQR() {
+      const ssid = document.getElementById("wifiSsid").value.trim();
+      const pass = document.getElementById("wifiPass").value;
+      const enc = document.getElementById("wifiEnc").value;
+      if (!ssid) return showToast("أدخل اسم الشبكة أولاً");
+
+      const payload =
+        enc === "nopass"
+          ? `WIFI:T:nopass;S:${escWifi(ssid)};;`
+          : `WIFI:T:${enc};S:${escWifi(ssid)};P:${escWifi(pass)};;`;
+
+      renderQR("wifiQrBox", payload);
+      document.getElementById("wifiQrCaption").textContent = `شبكة: ${ssid}`;
+
+      wifiSaved = [{ id: Date.now(), ssid, pass, enc, payload }, ...wifiSaved.filter((x) => x.ssid !== ssid)];
+      localStorage.setItem(KEYS.wifi, JSON.stringify(wifiSaved));
+      renderWifiList();
+      showToast("تم توليد وحفظ QR");
+    }
+
+    function copyCurrentWifi() {
+      const pass = document.getElementById("wifiPass").value;
+      if (!pass) return showToast("لا توجد كلمة سر");
+      copyText(pass);
+    }
+
+    function renderWifiList() {
+      const el = document.getElementById("wifiList");
+      if (!wifiSaved.length) {
+        el.innerHTML = `<div class="subtitle">لا توجد شبكات محفوظة بعد.</div>`;
+        return;
+      }
+      el.innerHTML = wifiSaved
+        .map(
+          (w) => `
+          <div class="saved-item">
+            <div>
+              <div class="saved-title">${w.ssid}</div>
+              <div class="saved-sub">${w.enc === "nopass" ? "مفتوحة" : w.enc}</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-soft" onclick="showSavedWifi(${w.id})">عرض QR</button>
+              <button class="btn btn-danger" onclick="delWifi(${w.id})">حذف</button>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function showSavedWifi(id) {
+      const w = wifiSaved.find((x) => x.id === id);
+      if (!w) return;
+      document.getElementById("wifiSsid").value = w.ssid;
+      document.getElementById("wifiPass").value = w.pass;
+      document.getElementById("wifiEnc").value = w.enc;
+      renderQR("wifiQrBox", w.payload);
+      document.getElementById("wifiQrCaption").textContent = `شبكة: ${w.ssid}`;
+    }
+
+    function delWifi(id) {
+      wifiSaved = wifiSaved.filter((x) => x.id !== id);
+      localStorage.setItem(KEYS.wifi, JSON.stringify(wifiSaved));
+      renderWifiList();
+    }
+
+    function toMapsUrl(raw) {
+      const val = raw.trim();
+      if (/^https?:\/\//i.test(val)) return val;
+      if (/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(val)) {
+        return `https://maps.google.com/?q=${val.replace(/\s+/g, "")}`;
+      }
+      return `https://maps.google.com/?q=${encodeURIComponent(val)}`;
+    }
+
+    function makeMapQR() {
+      const name = document.getElementById("mapName").value.trim() || "موقع محفوظ";
+      const raw = document.getElementById("mapValue").value.trim();
+      if (!raw) return showToast("أدخل رابطاً أو إحداثيات");
+      const url = toMapsUrl(raw);
+      renderQR("mapQrBox", url);
+      document.getElementById("mapQrCaption").textContent = `${name} — ${url}`;
+
+      mapSaved = [{ id: Date.now(), name, url }, ...mapSaved];
+      localStorage.setItem(KEYS.map, JSON.stringify(mapSaved));
+      renderMapList();
+      showToast("تم حفظ الموقع");
+    }
+
+    function useMyLocation() {
+      if (!navigator.geolocation) return showToast("المتصفح لا يدعم الموقع");
+      showToast("جاري جلب الموقع...");
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const coords = `${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+          document.getElementById("mapValue").value = coords;
+          if (!document.getElementById("mapName").value.trim()) {
+            document.getElementById("mapName").value = "موقعي الحالي";
+          }
+          showToast("تم التقاط الإحداثيات");
+        },
+        () => showToast("تعذر الوصول للموقع")
+      );
+    }
+
+    function renderMapList() {
+      const el = document.getElementById("mapList");
+      if (!mapSaved.length) {
+        el.innerHTML = `<div class="subtitle">لا توجد مواقع محفوظة بعد.</div>`;
+        return;
+      }
+      el.innerHTML = mapSaved
+        .map(
+          (m) => `
+          <div class="saved-item">
+            <div>
+              <div class="saved-title">${m.name}</div>
+              <div class="saved-sub">${m.url}</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-soft" onclick="showSavedMap(${m.id})">QR</button>
+              <button class="btn btn-danger" onclick="delMap(${m.id})">حذف</button>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    function showSavedMap(id) {
+      const m = mapSaved.find((x) => x.id === id);
+      if (!m) return;
+      renderQR("mapQrBox", m.url);
+      document.getElementById("mapQrCaption").textContent = `${m.name} — ${m.url}`;
+    }
+
+    function delMap(id) {
+      mapSaved = mapSaved.filter((x) => x.id !== id);
+      localStorage.setItem(KEYS.map, JSON.stringify(mapSaved));
+      renderMapList();
+    }
+
+    function addPhrase() {
+      const title = document.getElementById("phraseTitle").value.trim();
+      const body = document.getElementById("phraseBody").value.trim();
+      if (!title || !body) return showToast("املأ العنوان والنص");
+      phrases.unshift({ id: Date.now(), title, body });
+      localStorage.setItem(KEYS.phrases, JSON.stringify(phrases));
+      document.getElementById("phraseTitle").value = "";
+      document.getElementById("phraseBody").value = "";
+      renderPhrases();
+      showToast("تمت الإضافة");
+    }
+
+    function delPhrase(id) {
+      phrases = phrases.filter((p) => p.id !== id);
+      localStorage.setItem(KEYS.phrases, JSON.stringify(phrases));
+      renderPhrases();
+    }
+
+    function renderPhrases() {
+      const el = document.getElementById("phraseList");
+      el.innerHTML = phrases
+        .map(
+          (p) => `
+          <div class="saved-item">
+            <div>
+              <div class="saved-title">${p.title}</div>
+              <div class="saved-sub">${p.body}</div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-soft" onclick="copyText(${JSON.stringify(p.body)})">نسخ</button>
+              <button class="btn btn-danger" onclick="delPhrase(${p.id})">حذف</button>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    const pad = document.getElementById("scratchpad");
+    pad.value = localStorage.getItem(KEYS.pad) || "";
+    pad.addEventListener("input", () => localStorage.setItem(KEYS.pad, pad.value));
+
+    function clearPad() {
+      pad.value = "";
+      localStorage.setItem(KEYS.pad, "");
+    }
+
+    function runCalc() {
+      const total = parseFloat(document.getElementById("calcTotal").value) || 0;
+      const count = parseFloat(document.getElementById("calcCount").value) || 0;
+      const res = count > 0 ? (total / count).toFixed(2) : "0.00";
+      document.getElementById("calcResult").textContent = `الناتج: ${res} €`;
+    }
+
+    renderWifiList();
+    renderMapList();
+    renderPhrases();
+  </script>
+</body>
+</html>
