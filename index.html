@@ -1,441 +1,179 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>CHARAFI WIFI QR</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <style>
-    :root {
-      --bg: #fff8f3;
-      --card: #ffffff;
-      --soft: #fff1e6;
-      --orange: #f97316;
-      --orange-dark: #ea580c;
-      --border: #fed7aa;
-      --text: #1f2937;
-      --muted: #6b7280;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      padding: 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #ffedd5 0%, var(--bg) 200px, #ffffff 100%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 460px;
-    }
-
-    .header {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 20px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.08);
-    }
-
-    .title {
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--orange-dark);
-    }
-
-    .sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .pill {
-      background: var(--orange);
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.06);
-    }
-
-    .qr-stage {
-      background: #ffffff;
-      border: 2px solid var(--orange);
-      border-radius: 20px;
-      padding: 18px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    #qrBox {
-      background: #ffffff;
-      padding: 10px;
-      border-radius: 14px;
-    }
-
-    #qrBox img,
-    #qrBox canvas {
-      display: block;
-      width: 250px !important;
-      height: 250px !important;
-    }
-
-    .net-name {
-      margin-top: 12px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text);
-      word-break: break-all;
-    }
-
-    .tap-hint {
-      margin-top: 5px;
-      font-size: 0.78rem;
-      color: var(--orange-dark);
-      font-weight: 700;
-    }
-
-    .btns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-top: 14px;
-    }
-
-    button {
-      border: none;
-      border-radius: 13px;
-      padding: 12px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-orange {
-      background: var(--orange);
-      color: #ffffff;
-    }
-
-    .btn-orange:active {
-      background: var(--orange-dark);
-    }
-
-    .btn-soft {
-      background: var(--soft);
-      color: var(--orange-dark);
-      border: 1px solid var(--border);
-    }
-
-    .field {
-      margin-bottom: 10px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1.5px solid #e5e7eb;
-      font-size: 0.92rem;
-      color: var(--text);
-      background: #ffffff;
-      outline: none;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--orange);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-    }
-
-    /* Fullscreen Scan Modal */
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: #ffffff;
-      z-index: 200;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 18px;
-      text-align: center;
-    }
-
-    .modal.open {
-      display: flex;
-    }
-
-    .modal-top {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .modal-title {
-      font-weight: 800;
-      color: var(--orange-dark);
-      font-size: 1rem;
-    }
-
-    .close-btn {
-      background: var(--soft);
-      color: var(--orange-dark);
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-weight: 800;
-    }
-
-    .big-qr-wrap {
-      border: 3px solid var(--orange);
-      border-radius: 24px;
-      padding: 16px;
-      background: #ffffff;
-      box-shadow: 0 14px 36px rgba(249, 115, 22, 0.14);
-    }
-
-    #bigQrBox img,
-    #bigQrBox canvas {
-      display: block;
-      width: 300px !important;
-      height: 300px !important;
-    }
-
-    .big-ssid {
-      margin-top: 14px;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--text);
-      word-break: break-all;
-    }
-
-    .big-note {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--orange-dark);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 9px 16px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 300;
-    }
-
-    .toast.show {
-      opacity: 1;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fff8f3">
+<title>CHARAFI WIFI QR</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+--bg:#fff8f3;--orange:#f97316;--dark:#ea580c;
+--border:#fed7aa;--soft:#fff1e6;--text:#1f2937;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+margin:0;padding:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+background:linear-gradient(180deg,#ffedd5,var(--bg) 220px,#fff);
+color:var(--text);min-height:100vh;display:flex;justify-content:center;
+}
+.app{width:100%;max-width:460px}
+.header,.card{
+background:white;border:1.5px solid var(--border);border-radius:20px;
+padding:17px;margin-bottom:14px;box-shadow:0 8px 24px #f9731610;
+}
+.header{display:flex;justify-content:space-between;align-items:center}
+.title{font-weight:800;font-size:1.05rem;color:var(--dark)}
+.sub{font-size:.78rem;color:#6b7280;margin-top:3px}
+.pill{background:var(--orange);color:white;padding:6px 11px;border-radius:30px;font-size:.72rem;font-weight:800}
+.qr-stage{
+background:white;border:2px solid var(--orange);border-radius:20px;
+padding:15px 10px;display:flex;flex-direction:column;align-items:center;
+text-align:center;cursor:pointer;
+}
+#qrBox{padding:5px;background:white;border-radius:12px}
+#qrBox img,#qrBox canvas{display:block;width:145px!important;height:145px!important}
+.net-name{margin-top:10px;font-weight:800;font-size:1rem;word-break:break-all}
+.tap-hint{margin-top:6px;font-size:.76rem;color:var(--dark);font-weight:700}
+button{border:0;border-radius:13px;padding:13px;font-size:.88rem;font-weight:800;cursor:pointer}
+.btn-orange{background:var(--orange);color:white}
+.btn-soft{background:var(--soft);color:var(--dark);border:1px solid var(--border)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.modal{
+position:fixed;inset:0;background:white;z-index:200;display:none;
+flex-direction:column;justify-content:space-between;align-items:center;
+padding:24px 18px;text-align:center;
+}
+.modal.open{display:flex}
+.modal-top{width:100%;display:flex;justify-content:space-between;align-items:center}
+.modal-title{font-weight:800;color:var(--dark);font-size:1rem}
+.big-qr-wrap{border:3px solid var(--orange);border-radius:24px;padding:13px;background:white;box-shadow:0 14px 36px #f9731624}
+#bigQrBox img,#bigQrBox canvas{display:block;width:min(280px,75vw)!important;height:min(280px,75vw)!important}
+.big-ssid{margin-top:14px;font-size:1.15rem;font-weight:800;word-break:break-all}
+.big-note{font-size:.82rem;color:#6b7280;margin-top:5px}
+.toast{
+position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+background:var(--dark);color:white;padding:10px 16px;border-radius:30px;
+opacity:0;pointer-events:none;z-index:300;font-size:.82rem;font-weight:800;transition:.2s;
+}
+.toast.show{opacity:1}
+</style>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <div>
-        <div class="title">CHARAFI WIFI QR</div>
-        <div class="sub">اتصال تلقائي فوري بالواي فاي</div>
-      </div>
-      <span class="pill">Wi-Fi</span>
-    </div>
-
-    <div class="card">
-      <div class="qr-stage" onclick="openBigQR()">
-        <div id="qrBox"></div>
-        <div class="net-name" id="displaySsid">DIGIFIBRA-PLUS-9buU</div>
-        <div class="tap-hint">اضغط هنا لتكبير QR بملء الشاشة للمسح السهل</div>
-      </div>
-
-      <div class="btns">
-        <button class="btn btn-orange" onclick="openBigQR()">تكبير QR</button>
-        <button class="btn btn-soft" onclick="copyPass()">نسخ كلمة السر</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="field">
-        <label>اسم الشبكة (SSID)</label>
-        <input id="ssidInput" type="text" value="DIGIFIBRA-PLUS-9buU" oninput="updateQR()" />
-      </div>
-      <div class="grid-2 field">
-        <div>
-          <label>كلمة السر</label>
-          <input id="passInput" type="text" value="YyDxRyud2dGx" oninput="updateQR()" />
-        </div>
-        <div>
-          <label>نوع الحماية</label>
-          <select id="encInput" onchange="updateQR()">
-            <option value="WPA" selected>WPA / WPA2 / WPA3</option>
-            <option value="WEP">WEP</option>
-            <option value="nopass">بدون كلمة سر</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn btn-soft" style="width:100%" onclick="saveDefault()">حفظ كإعداد افتراضي</button>
-    </div>
-  </div>
-
-  <!-- Fullscreen QR Modal -->
-  <div class="modal" id="bigModal">
-    <div class="modal-top">
-      <span class="modal-title">امسح الكود للاتصال بالواي فاي</span>
-      <button class="close-btn" onclick="closeBigQR()">إغلاق</button>
-    </div>
-
+<div class="app">
+  <div class="header">
     <div>
-      <div class="big-qr-wrap">
-        <div id="bigQrBox"></div>
-      </div>
-      <div class="big-ssid" id="bigSsid">DIGIFIBRA-PLUS-9buU</div>
-      <div class="big-note">وجّه كاميرا الهاتف نحو الكود للاتصال التلقائي</div>
+      <div class="title">CHARAFI WIFI QR</div>
+      <div class="sub">اتصال بالواي فاي بسهولة</div>
     </div>
-
-    <button class="btn btn-orange" style="width:100%; max-width:340px;" onclick="closeBigQR()">رجوع</button>
+    <span class="pill">Wi-Fi</span>
   </div>
 
-  <div class="toast" id="toast">تم النسخ</div>
+  <div class="card">
+    <div class="qr-stage" onclick="openBigQR()">
+      <div id="qrBox"></div>
+      <div class="net-name" id="displaySsid">DIGIFIBRA-PLUS-9buU</div>
+      <div class="tap-hint">اضغط على QR باش يكبر بملء الشاشة</div>
+    </div>
+    <div class="btns">
+      <button class="btn-orange" onclick="openBigQR()">تكبير QR</button>
+      <button class="btn-soft" onclick="downloadQR()">حفظ QR</button>
+    </div>
+  </div>
+</div>
 
-  <script>
-    const KEY = "charafi_single_wifi_qr_v1";
-    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+<div class="modal" id="bigModal">
+  <div class="modal-top">
+    <span class="modal-title">امسح الكود للاتصال بالواي فاي</span>
+    <button class="btn-soft" onclick="closeBigQR()">إغلاق</button>
+  </div>
+  <div>
+    <div class="big-qr-wrap"><div id="bigQrBox"></div></div>
+    <div class="big-ssid" id="bigSsid"></div>
+    <div class="big-note">وجّه كاميرا الهاتف نحو الكود</div>
+  </div>
+  <button class="btn-orange" style="width:100%;max-width:340px" onclick="closeBigQR()">رجوع</button>
+</div>
 
-    const ssidEl = document.getElementById("ssidInput");
-    const passEl = document.getElementById("passInput");
-    const encEl = document.getElementById("encInput");
+<div class="toast" id="toast"></div>
 
-    if (saved) {
-      ssidEl.value = saved.ssid || "DIGIFIBRA-PLUS-9buU";
-      passEl.value = saved.pass || "YyDxRyud2dGx";
-      encEl.value = saved.enc || "WPA";
+<script>
+const WIFI_NAME = "DIGIFIBRA-PLUS-9buU";
+const WIFI_SECURITY = "WPA";
+const STORAGE_KEY = "charafi_wifi_private_password_v1";
+
+function showToast(message){
+  const t=document.getElementById("toast");
+  t.textContent=message;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),1800);
+}
+
+function escapeWifi(str){
+  return String(str).replace(/([\\;,:"])/g,"\\$1");
+}
+
+function getPassword(){
+  let password=localStorage.getItem(STORAGE_KEY);
+  if(!password){
+    password=prompt("دخل كلمة سر الويفي لأول مرة:");
+    if(password===null || password===""){
+      showToast("خاص كلمة السر باش نصايبو QR");
+      return null;
     }
+    localStorage.setItem(STORAGE_KEY,password);
+  }
+  return password;
+}
 
-    let currentPayload = "";
+const password=getPassword();
+let payload="";
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 1600);
-    }
+function drawQR(id,size){
+  const box=document.getElementById(id);
+  box.innerHTML="";
+  new QRCode(box,{
+    text:payload,width:size,height:size,
+    colorDark:"#111827",colorLight:"#ffffff",
+    correctLevel:QRCode.CorrectLevel.H
+  });
+}
 
-    function escapeWifi(str) {
-      return str.replace(/([\\;,:"])/g, "\\$1");
-    }
+function updateQR(){
+  if(!password || typeof QRCode==="undefined"){
+    showToast("خاص الإنترنت لإنشاء QR");
+    return;
+  }
+  payload=`WIFI:T:${WIFI_SECURITY};S:${escapeWifi(WIFI_NAME)};P:${escapeWifi(password)};;`;
+  document.getElementById("displaySsid").textContent=WIFI_NAME;
+  document.getElementById("bigSsid").textContent=WIFI_NAME;
+  drawQR("qrBox",145);
+}
 
-    function buildWifiPayload() {
-      const ssid = ssidEl.value.trim();
-      const pass = passEl.value;
-      const enc = encEl.value;
-      if (!ssid) return "";
-      if (enc === "nopass") {
-        return `WIFI:T:nopass;S:${escapeWifi(ssid)};;`;
-      }
-      return `WIFI:T:${enc};S:${escapeWifi(ssid)};P:${escapeWifi(pass)};;`;
-    }
+function openBigQR(){
+  if(!payload)return;
+  drawQR("bigQrBox",280);
+  document.getElementById("bigModal").classList.add("open");
+}
 
-    function drawQR(targetId, payload, size) {
-      const el = document.getElementById(targetId);
-      el.innerHTML = "";
-      if (!payload) return;
-      new QRCode(el, {
-        text: payload,
-        width: size,
-        height: size,
-        colorDark: "#111827",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H
-      });
-    }
+function closeBigQR(){
+  document.getElementById("bigModal").classList.remove("open");
+}
 
-    function updateQR() {
-      const ssid = ssidEl.value.trim() || "بدون اسم شبكة";
-      document.getElementById("displaySsid").textContent = ssid;
-      document.getElementById("bigSsid").textContent = ssid;
-      currentPayload = buildWifiPayload();
-      drawQR("qrBox", currentPayload, 250);
-      if (document.getElementById("bigModal").classList.contains("open")) {
-        drawQR("bigQrBox", currentPayload, 300);
-      }
-    }
+function downloadQR(){
+  const canvas=document.querySelector("#qrBox canvas");
+  if(!canvas){showToast("QR غير موجود");return;}
+  const link=document.createElement("a");
+  link.download="CHARAFI-WIFI-QR.png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+  showToast("تم حفظ QR");
+}
 
-    function openBigQR() {
-      if (!currentPayload) return showToast("أدخل اسم الشبكة أولاً");
-      drawQR("bigQrBox", currentPayload, 300);
-      document.getElementById("bigModal").classList.add("open");
-    }
-
-    function closeBigQR() {
-      document.getElementById("bigModal").classList.remove("open");
-    }
-
-    function copyPass() {
-      if (!passEl.value) return showToast("لا توجد كلمة سر");
-      navigator.clipboard?.writeText(passEl.value);
-      showToast("تم نسخ كلمة السر");
-    }
-
-    function saveDefault() {
-      localStorage.setItem(
-        KEY,
-        JSON.stringify({
-          ssid: ssidEl.value.trim(),
-          pass: passEl.value,
-          enc: encEl.value
-        })
-      );
-      showToast("تم حفظ الإعدادات");
-    }
-
-    updateQR();
-  </script>
+updateQR();
+</script>
 </body>
 </html>
