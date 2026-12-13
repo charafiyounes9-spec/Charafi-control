@@ -22,6 +22,8 @@ header h1{margin:10px 0 0;font-size:22px;font-weight:900;color:var(--gold);lette
 .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:5px}
 .tile{background:linear-gradient(145deg,#211a0d,#0d0d0d);border:1px solid #9a6b16;border-radius:20px;padding:20px 10px;min-height:120px;text-align:center;box-shadow:0 8px 22px #0008;color:white;font-weight:800;transition:.15s}
 .tile:active{transform:scale(.96);border-color:var(--gold)}.tile .emoji{font-size:35px;display:block;margin-bottom:9px}.tile small{font-size:12px;color:#ffe4a0}
+.refresh-btn{width:100%;border:1px solid #9a6b16;border-radius:15px;padding:12px 14px;background:linear-gradient(145deg,#1d1609,#100d07);color:var(--gold);font-weight:800;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 6px 18px #0007;transition:.15s}
+.refresh-btn:active{transform:scale(.98);border-color:var(--gold)}
 .panel{background:linear-gradient(145deg,#19150d,#0c0c0c);border:1px solid var(--border);border-radius:19px;padding:16px;margin-top:14px;box-shadow:0 7px 22px #0008}
 h2{font-size:19px;margin:0 0 14px;color:var(--gold)}h3{font-size:15px;margin:16px 0 9px}
 input,select{width:100%;border:1px solid #6b4a12;border-radius:12px;padding:13px;background:#100e09;margin:6px 0;outline:none;color:white}
@@ -57,6 +59,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     <button class="tile" onclick="showPage('locations')"><span class="emoji">📍</span><small>CHARAFI LOCATIONS</small></button>
     <button class="tile" onclick="showPage('social')"><span class="emoji">🌐</span><small>CHARAFI SOCIAL</small></button>
   </div>
+  <button class="refresh-btn" onclick="refreshPage()">🔄 تحديث الصفحة</button>
 </section>
 
 <section id="wifi" class="page">
@@ -115,6 +118,12 @@ function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   if(id==='locations')setTimeout(()=>{initMap();if(map)map.invalidateSize()},200);
+}
+function refreshPage(){
+  saveWifiConfig();
+  const url=new URL(window.location.href);
+  url.searchParams.set('v',Date.now());
+  window.location.replace(url.toString());
 }
 function saveWifiConfig(){
   const config={
