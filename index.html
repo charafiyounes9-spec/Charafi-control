@@ -69,6 +69,33 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .qr-detail-row strong{color:#ffe4a0;direction:ltr;unicode-bidi:embed;word-break:break-all}
 .wifi-edit-box{margin-top:10px;background:#171209;border:1px solid #5b3b0a;border-radius:13px;padding:10px;text-align:right;font-size:12px}
 .wifi-edit-box summary{color:#ffe4a0;font-weight:800;cursor:pointer;list-style:none}
+
+/* === CHARAFI CHANGE (Currency Converter) === */
+.fx-rate-banner{background:linear-gradient(135deg,#241907,#120d05);border:1px solid #9a6b16;border-radius:15px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.fx-rate-main{font-size:16px;font-weight:900;color:var(--gold);direction:ltr;unicode-bidi:embed}
+.fx-rate-meta{font-size:11px;color:var(--muted);margin-top:3px}
+.fx-status{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#142b1c;color:#4ade80;border:1px solid #166534;white-space:nowrap}
+.fx-status.offline{background:#2d1f0a;color:#fbbf24;border-color:#92400e}
+.fx-card{background:#120e07;border:1px solid #6b4a12;border-radius:15px;padding:11px 12px;margin:6px 0}
+.fx-card label{display:block;font-size:11.5px;color:#ffe4a0;font-weight:800;margin-bottom:4px}
+.fx-row{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;align-items:center}
+.fx-amount{font-size:22px;font-weight:900;color:#fff;margin:0;padding:10px 12px;direction:ltr;text-align:left}
+.fx-select{margin:0;padding:11px 10px;font-weight:800;color:#ffe4a0}
+.fx-swap-wrap{display:flex;justify-content:center;margin:-10px 0;position:relative;z-index:2}
+.fx-swap{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px #000a;transition:transform .2s}
+.fx-swap:active{transform:rotate(180deg) scale(.94)}
+.fx-result-box{background:linear-gradient(145deg,#241908,#0f0b05);border:1.5px solid var(--gold);border-radius:16px;padding:14px;text-align:center;margin-top:10px}
+.fx-result-label{font-size:12px;color:var(--muted)}
+.fx-result-value{font-size:28px;font-weight:900;color:var(--gold);margin:4px 0;direction:ltr;unicode-bidi:embed;word-break:break-word}
+.fx-result-sub{font-size:12px;color:#ffe4a0;direction:ltr;unicode-bidi:embed}
+.fx-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.fx-chip{border:1px solid #7c5814;background:#191308;color:#ffe4a0;border-radius:11px;padding:9px 6px;font-weight:800;font-size:13px;direction:ltr}
+.fx-chip:active{background:#ffc52e;color:#171006;transform:scale(.96)}
+.fx-table{margin-top:10px;display:grid;gap:6px}
+.fx-table-row{display:flex;justify-content:space-between;align-items:center;background:#151109;border:1px solid #4d3309;border-radius:11px;padding:9px 12px;font-size:13px;direction:ltr}
+.fx-table-row strong{color:var(--gold)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#1b1408;border:1px solid var(--gold);color:#ffe4a0;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:10000;box-shadow:0 8px 24px #000c}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(min-width:520px){.social-grid{grid-template-columns:repeat(4,1fr);gap:14px}}
 </style>
 </head>
@@ -86,7 +113,77 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
       <small>QR</small>
     </button>
     <button type="button" class="tile" onclick="showPage('locations')"><span class="emoji">📍</span><small>CHARAFI LOCATIONS</small></button>
+    <button type="button" class="tile" onclick="showPage('currency')"><span class="emoji">💱</span><small>CHARAFI CHANGE</small></button>
     <button type="button" class="tile" onclick="showPage('social')"><span class="emoji">🌐</span><small>CHARAFI SOCIAL</small></button>
+  </div>
+</section>
+
+<section id="currency" class="page">
+  <button class="back" onclick="showPage('home')">→ رجوع</button>
+  <div class="panel">
+    <h2>💱 صرف العملات (EUR ⇄ MAD)</h2>
+    <div class="fx-rate-banner">
+      <div>
+        <div class="fx-rate-main" id="fxUnitRate">1 EUR = 10.80 MAD</div>
+        <div class="fx-rate-meta" id="fxUpdatedAt">جاري التحقق من السعر...</div>
+      </div>
+      <span class="fx-status" id="fxStatusBadge">مباشر</span>
+    </div>
+
+    <div class="fx-card">
+      <label>المبلغ اللي بغيتي تحوّل</label>
+      <div class="fx-row">
+        <input id="fxAmount" class="fx-amount" type="number" inputmode="decimal" min="0" step="any" value="1" oninput="convertCurrency()">
+        <select id="fxFrom" class="fx-select" onchange="onCurrencyPairChange()">
+          <option value="EUR" selected>🇪🇺 EUR (€)</option>
+          <option value="MAD">🇲🇦 MAD (DH)</option>
+          <option value="USD">🇺🇸 USD ($)</option>
+          <option value="GBP">🇬🇧 GBP (£)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="fx-swap-wrap">
+      <button type="button" class="fx-swap" onclick="swapCurrencies()" title="عكس العملتين" aria-label="عكس العملتين">⇅</button>
+    </div>
+
+    <div class="fx-card">
+      <label>العملة المقابلة</label>
+      <select id="fxTo" class="fx-select" onchange="onCurrencyPairChange()">
+        <option value="MAD" selected>🇲🇦 MAD (DH)</option>
+        <option value="EUR">🇪🇺 EUR (€)</option>
+        <option value="USD">🇺🇸 USD ($)</option>
+        <option value="GBP">🇬🇧 GBP (£)</option>
+      </select>
+    </div>
+
+    <div class="fx-result-box">
+      <div class="fx-result-label">المقابل الصافي</div>
+      <div class="fx-result-value" id="fxResultValue">10.80 DH</div>
+      <div class="fx-result-sub" id="fxReverseRate">1 DH = 0.0926 €</div>
+    </div>
+
+    <div class="fx-chips" id="fxQuickChips"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn" onclick="copyFxResult()">📋 نسخ النتيجة</button>
+      <button type="button" class="btn secondary" onclick="fetchLiveRates(true)">🔄 تحديث السعر</button>
+    </div>
+
+    <details class="wifi-edit-box">
+      <summary>⚙️ تعديل سعر الصرف يدوياً (حسب الصرافة)</summary>
+      <label style="display:block;margin-top:8px">شحال كتساوي 1 وحدة من العملة الأولى بالعملة الثانية؟</label>
+      <input id="fxCustomRate" type="number" inputmode="decimal" step="any" placeholder="مثال: 10.75">
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="applyCustomRate()">حفظ السعر اليدوي</button>
+        <button type="button" class="btn secondary" onclick="resetToAutoRate()">رجوع للسعر المباشر</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="panel">
+    <h2>📊 جدول مقارنة سريع</h2>
+    <div id="fxQuickTable" class="fx-table"></div>
   </div>
 </section>
 
@@ -150,6 +247,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 </section>
 </div>
 <footer>CHARAFI ROYAL 👑</footer>
+<div id="toast" class="toast"></div>
 
 <div class="modal" id="qrModal" onclick="closeBigQR(event)">
   <div class="modal-content" onclick="event.stopPropagation()">
@@ -176,6 +274,18 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 const WIFI_STORAGE_KEY='charafi_wifi_config';
 const LOC_STORAGE_KEY='charafi_locations_v2';
 const LEGACY_LOC_KEY='charafi_locations';
+const FX_CACHE_KEY='charafi_fx_cache_v1';
+const FX_CUSTOM_KEY='charafi_fx_custom_v1';
+
+let toastTimer=null;
+function showToast(msg){
+  const el=document.getElementById('toast');
+  if(!el)return;
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2100);
+}
 
 function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -186,6 +296,9 @@ function showPage(id){
       if(map)map.invalidateSize();
       loadSavedLocations();
     },200);
+  }
+  if(id==='currency'){
+    convertCurrency();
   }
 }
 function refreshPage(){
@@ -245,6 +358,190 @@ function downloadQR(){
   const canvas=document.querySelector('#bigQR canvas'),img=document.querySelector('#bigQR img'),source=canvas?canvas.toDataURL('image/png'):img?.src;
   if(!source){alert('ما كاينش QR للتحميل');return}
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
+}
+
+/* ================= CHARAFI CHANGE (EUR <-> MAD) ================= */
+const CURRENCY_LABELS={EUR:'€',MAD:'DH',USD:'$',GBP:'£'};
+let fxRatesEUR={EUR:1,MAD:10.80,USD:1.08,GBP:0.85};
+let fxLastUpdated=null;
+let fxIsLive=false;
+
+function loadFxCache(){
+  try{
+    const raw=localStorage.getItem(FX_CACHE_KEY);
+    if(raw){
+      const parsed=JSON.parse(raw);
+      if(parsed?.rates && typeof parsed.rates.MAD==='number'){
+        fxRatesEUR={...fxRatesEUR,...parsed.rates};
+        fxLastUpdated=parsed.updatedAt||null;
+      }
+    }
+  }catch(e){}
+}
+
+function getCustomPairMap(){
+  try{return JSON.parse(localStorage.getItem(FX_CUSTOM_KEY)||'{}')||{}}
+  catch(e){return {}}
+}
+
+function getPairRate(from,to){
+  if(from===to)return {rate:1,custom:false};
+  const customMap=getCustomPairMap();
+  const key=`${from}_${to}`;
+  if(typeof customMap[key]==='number' && customMap[key]>0){
+    return {rate:customMap[key],custom:true};
+  }
+  const revKey=`${to}_${from}`;
+  if(typeof customMap[revKey]==='number' && customMap[revKey]>0){
+    return {rate:1/customMap[revKey],custom:true};
+  }
+  const rFrom=fxRatesEUR[from]||1;
+  const rTo=fxRatesEUR[to]||1;
+  return {rate:rTo/rFrom,custom:false};
+}
+
+function formatMoney(val,decimals=2){
+  if(!Number.isFinite(val))return '0.00';
+  return val.toLocaleString('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+}
+
+function onCurrencyPairChange(){
+  const from=document.getElementById('fxFrom').value;
+  const to=document.getElementById('fxTo').value;
+  if(from===to){
+    document.getElementById('fxTo').value=from==='EUR'?'MAD':'EUR';
+  }
+  renderQuickChips();
+  convertCurrency();
+}
+
+function swapCurrencies(){
+  const fromEl=document.getElementById('fxFrom');
+  const toEl=document.getElementById('fxTo');
+  const tmp=fromEl.value;
+  fromEl.value=toEl.value;
+  toEl.value=tmp;
+  renderQuickChips();
+  convertCurrency();
+}
+
+function renderQuickChips(){
+  const from=document.getElementById('fxFrom').value;
+  const sym=CURRENCY_LABELS[from]||from;
+  const presets=from==='MAD'?[10,50,100,200,500,1000]:[1,10,20,50,100,500];
+  const box=document.getElementById('fxQuickChips');
+  if(!box)return;
+  box.innerHTML='';
+  presets.forEach(num=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='fx-chip';
+    btn.textContent=`${num} ${sym}`;
+    btn.onclick=()=>{
+      document.getElementById('fxAmount').value=num;
+      convertCurrency();
+    };
+    box.appendChild(btn);
+  });
+}
+
+function convertCurrency(){
+  const amountRaw=parseFloat(document.getElementById('fxAmount').value);
+  const amount=Number.isFinite(amountRaw)&&amountRaw>=0?amountRaw:0;
+  const from=document.getElementById('fxFrom').value;
+  const to=document.getElementById('fxTo').value;
+  const {rate,custom}=getPairRate(from,to);
+  const converted=amount*rate;
+  const fromSym=CURRENCY_LABELS[from]||from;
+  const toSym=CURRENCY_LABELS[to]||to;
+
+  document.getElementById('fxUnitRate').textContent=`1 ${fromSym} = ${formatMoney(rate,rate<1?4:2)} ${toSym}`;
+  document.getElementById('fxResultValue').textContent=`${formatMoney(converted,2)} ${toSym}`;
+  document.getElementById('fxReverseRate').textContent=`1 ${toSym} = ${formatMoney(1/rate,4)} ${fromSym}`;
+
+  const badge=document.getElementById('fxStatusBadge');
+  const meta=document.getElementById('fxUpdatedAt');
+  if(custom){
+    badge.textContent='سعر يدوي';
+    badge.className='fx-status offline';
+    meta.textContent='كتستعمل السعر اللي دخلتي بيدك';
+  }else if(fxIsLive){
+    badge.textContent='مباشر ✓';
+    badge.className='fx-status';
+    meta.textContent=fxLastUpdated?`آخر تحديث: ${fxLastUpdated}`:'سعر الصرف المباشر';
+  }else{
+    badge.textContent='محفوظ';
+    badge.className='fx-status offline';
+    meta.textContent=fxLastUpdated?`آخر سعر محفوظ (${fxLastUpdated})`:'سعر احتياطي أوفلاين';
+  }
+
+  const table=document.getElementById('fxQuickTable');
+  if(table){
+    const steps=from==='MAD'?[10,50,100,200,500,1000]:[1,5,10,20,50,100,200,500];
+    table.innerHTML=steps.map(v=>`<div class="fx-table-row"><span>${v} ${fromSym}</span><strong>${formatMoney(v*rate,2)} ${toSym}</strong></div>`).join('');
+  }
+}
+
+async function fetchLiveRates(manual=false){
+  try{
+    const res=await fetch('https://open.er-api.com/v6/latest/EUR');
+    const data=await res.json();
+    if(data?.result==='success' && data.rates?.MAD){
+      fxRatesEUR={
+        EUR:1,
+        MAD:Number(data.rates.MAD),
+        USD:Number(data.rates.USD)||fxRatesEUR.USD,
+        GBP:Number(data.rates.GBP)||fxRatesEUR.GBP
+      };
+      const now=new Date();
+      fxLastUpdated=now.toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'});
+      fxIsLive=true;
+      localStorage.setItem(FX_CACHE_KEY,JSON.stringify({rates:fxRatesEUR,updatedAt:fxLastUpdated}));
+      convertCurrency();
+      if(manual)showToast('تم تحديث سعر الصرف ✓');
+      return;
+    }
+  }catch(e){}
+  fxIsLive=false;
+  convertCurrency();
+  if(manual)showToast('تعذر التحديث، تم استعمال آخر سعر محفوظ');
+}
+
+function applyCustomRate(){
+  const val=parseFloat(document.getElementById('fxCustomRate').value);
+  if(!Number.isFinite(val)||val<=0){
+    showToast('دخل رقم صحيح لسعر الصرف');
+    return;
+  }
+  const from=document.getElementById('fxFrom').value;
+  const to=document.getElementById('fxTo').value;
+  const customMap=getCustomPairMap();
+  delete customMap[`${to}_${from}`];
+  customMap[`${from}_${to}`]=val;
+  localStorage.setItem(FX_CUSTOM_KEY,JSON.stringify(customMap));
+  convertCurrency();
+  showToast('تحفظ السعر اليدوي ✓');
+}
+
+function resetToAutoRate(){
+  const from=document.getElementById('fxFrom').value;
+  const to=document.getElementById('fxTo').value;
+  const customMap=getCustomPairMap();
+  delete customMap[`${from}_${to}`];
+  delete customMap[`${to}_${from}`];
+  localStorage.setItem(FX_CUSTOM_KEY,JSON.stringify(customMap));
+  document.getElementById('fxCustomRate').value='';
+  convertCurrency();
+  showToast('رجعتي للسعر المباشر ✓');
+}
+
+function copyFxResult(){
+  const amount=document.getElementById('fxAmount').value||'0';
+  const from=document.getElementById('fxFrom').value;
+  const fromSym=CURRENCY_LABELS[from]||from;
+  const resText=document.getElementById('fxResultValue').textContent;
+  const line=`${amount} ${fromSym} = ${resText}`;
+  navigator.clipboard?.writeText(line).then(()=>showToast(`تم النسخ: ${line}`)).catch(()=>showToast(line));
 }
 
 /* ================= CHARAFI LOCATIONS (GOOGLE MAPS STYLE) ================= */
@@ -569,7 +866,14 @@ function escapeHtml(str){
     .replaceAll('"','&quot;');
 }
 
-window.addEventListener('load',()=>{loadWifiConfig();loadSavedLocations()});
+window.addEventListener('load',()=>{
+  loadWifiConfig();
+  loadSavedLocations();
+  loadFxCache();
+  renderQuickChips();
+  convertCurrency();
+  fetchLiveRates(false);
+});
 </script>
 </body>
 </html>
