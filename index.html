@@ -11,7 +11,7 @@
 <title>CHARAFI WIFI ROYAL</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--bg:#090909;--gold:#ffc52e;--orange:#f97316;--border:#5b3b0a;--soft:#1b160b;--text:#fff;--muted:#b9b1a1}
+:root{--bg:#090909;--gold:#ffc52e;--orange:#f97316;--border:#5b3b0a;--soft:#1b160b;--text:#fff;--muted:#b9b1a1;--ok:#22c55e}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at top,#29200c 0,#090909 42%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 button,input,select{font:inherit}button{cursor:pointer}
@@ -31,13 +31,29 @@ header h1{margin:10px 0 0;font-size:22px;font-weight:900;color:var(--gold);lette
 h2{font-size:19px;margin:0 0 14px;color:var(--gold)}h3{font-size:15px;margin:16px 0 9px}
 input,select{width:100%;border:1px solid #6b4a12;border-radius:12px;padding:13px;background:#100e09;margin:6px 0;outline:none;color:white}
 input:focus,select:focus{border-color:var(--gold)}
-.btn{width:100%;border:0;border-radius:13px;padding:13px;background:linear-gradient(135deg,#ffcf45,#e88b09);color:#171006;font-weight:900;margin-top:9px}
+.btn{width:100%;border:0;border-radius:13px;padding:12px 14px;background:linear-gradient(135deg,#ffcf45,#e88b09);color:#171006;font-weight:900;margin-top:8px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.secondary{background:#211a0d;color:#ffda78;border:1px solid #805b16}.btn.dark{background:#374151;color:white}
+.btn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
 .back{display:inline-flex;align-items:center;gap:6px;border:1px solid #805b16;background:#17130b;color:var(--gold);padding:9px 14px;border-radius:12px;font-weight:800;margin-bottom:12px}
-.qr-hint{text-align:center;color:var(--muted);font-size:12px}
-#map{width:100%;height:390px;border-radius:15px;margin-top:12px;z-index:1}
-.saved-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#17130b;border:1px solid #5b3b0a;border-radius:12px;padding:10px;margin:8px 0;font-size:13px}
-.saved-item button{border:0;border-radius:9px;padding:8px 10px;background:#d99112;color:#171006;font-weight:700}.saved-item .delete{background:#7f1d1d;color:white}
+.qr-hint{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
+.route-box{background:#151109;border:1px solid #9a6b16;border-radius:15px;padding:12px;margin-top:12px;display:none}
+.route-box.show{display:block}
+.route-stats{display:flex;justify-content:space-around;gap:8px;background:#0e0b06;border-radius:12px;padding:10px;margin:8px 0;font-weight:800}
+.route-stats span{color:var(--gold)}
+.route-dest{font-size:13px;color:#ffe4a0;line-height:1.45;word-break:break-word}
+.search-results{margin-top:8px}
+.search-hit{background:#141008;border:1px solid #5b3b0a;border-radius:11px;padding:9px 11px;margin-top:6px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.search-hit button{border:0;border-radius:8px;padding:6px 10px;background:#ffc52e;color:#171006;font-weight:800;white-space:nowrap}
+#map{width:100%;height:360px;border-radius:15px;margin-top:12px;z-index:1}
+.saved-item{display:flex;flex-direction:column;gap:8px;background:#17130b;border:1px solid #5b3b0a;border-radius:14px;padding:11px;margin:9px 0;font-size:13px}
+.saved-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.saved-title{font-weight:800;color:#ffe4a0;line-height:1.35}
+.saved-coords{font-size:11px;color:var(--muted);direction:ltr;text-align:right;margin-top:2px}
+.saved-actions{display:flex;flex-wrap:wrap;gap:6px}
+.saved-actions button,.saved-actions a{border:0;border-radius:9px;padding:7px 10px;background:#d99112;color:#171006;font-weight:800;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.saved-actions .route-btn{background:linear-gradient(135deg,#ffcf45,#e88b09)}
+.saved-actions .gmaps-btn{background:#1e3a8a;color:#fff}
+.saved-actions .delete{background:#7f1d1d;color:#fff}
 .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:20px 12px}
 .social-link{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:27px;text-decoration:none;box-shadow:0 9px 22px #0009;transition:transform .15s;overflow:hidden}
 .social-link:active{transform:scale(.93)}.social-link svg{width:62%;height:62%;display:block}
@@ -78,13 +94,41 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
   <button class="back" onclick="showPage('home')">→ رجوع</button>
   <div class="panel">
     <h2>📍 CHARAFI LOCATIONS</h2>
-    <input id="placeSearch" placeholder="قلب على مدينة أو عنوان...">
-    <button class="btn" onclick="searchPlace()">بحث عن المكان</button>
-    <button class="btn secondary" onclick="myLocation()">📍 موقعي الحالي</button>
-    <button class="btn secondary" onclick="saveCurrentLocation()">💾 حفظ المكان المحدد</button>
-    <div id="map"></div><p class="qr-hint">ضغط على الخريطة باش تحدد المكان اللي بغيتي تحفظ.</p>
+    <input id="placeSearch" placeholder="قلب على مدينة، شارع أو بلاصة..." onkeydown="if(event.key==='Enter')searchPlace()">
+    <div class="btn-row">
+      <button class="btn" onclick="searchPlace()">🔎 بحث</button>
+      <button class="btn secondary" onclick="myLocation(true)">📍 موقعي + الطريق</button>
+    </div>
+    <div id="searchResults" class="search-results"></div>
+
+    <input id="customPlaceName" placeholder="سمية البلاصة باش تحفظها (مثال: الدار، الخدمة، محطة...)">
+    <div class="btn-row">
+      <button class="btn" onclick="saveCurrentLocation()">💾 حفظ البلاصة</button>
+      <button class="btn secondary" onclick="routeToSelectedPlace()">🧭 الطريق للمكان المحدد</button>
+    </div>
+
+    <select id="travelMode" onchange="if(lastRouteDest)drawRealRoute(lastRouteDest.lat,lastRouteDest.lon,lastRouteDest.name)">
+      <option value="driving">🚗 سيارة / كاميو</option>
+      <option value="walking">🚶 مشي على الأقدام</option>
+      <option value="cycling">🚲 دراجة</option>
+    </select>
+
+    <div id="routeBox" class="route-box">
+      <div class="route-dest" id="routeDestText"></div>
+      <div class="route-stats">
+        <div>📏 المسافة: <span id="routeDist">--</span></div>
+        <div>⏱️ المدة: <span id="routeTime">--</span></div>
+      </div>
+      <div class="btn-row">
+        <a id="openGoogleMapsLink" class="btn" target="_blank" rel="noopener noreferrer">🗺️ فتح في Google Maps</a>
+        <button class="btn secondary" onclick="clearRoute()">✖️ مسح الخط</button>
+      </div>
+    </div>
+
+    <div id="map"></div>
+    <p class="qr-hint">ضغط على الخريطة باش تختار بلاصة، أو قلب عليها وحفظها باش تبقى عندك ديما.</p>
   </div>
-  <div class="panel"><h2>⭐ الأماكن المحفوظة</h2><div id="savedLocations"></div></div>
+  <div class="panel"><h2>⭐ الأماكن المحفوظة ديالي</h2><div id="savedLocations"></div></div>
 </section>
 
 <section id="social" class="page">
@@ -130,10 +174,19 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const WIFI_STORAGE_KEY='charafi_wifi_config';
+const LOC_STORAGE_KEY='charafi_locations_v2';
+const LEGACY_LOC_KEY='charafi_locations';
+
 function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  if(id==='locations')setTimeout(()=>{initMap();if(map)map.invalidateSize()},200);
+  if(id==='locations'){
+    setTimeout(()=>{
+      initMap();
+      if(map)map.invalidateSize();
+      loadSavedLocations();
+    },200);
+  }
 }
 function refreshPage(){
   saveWifiConfig();
@@ -185,59 +238,337 @@ function renderBigQR(){
   }
   new QRCode(big,{text:qrText,width:280,height:280,colorDark:'#111',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.H});
 }
-function updateWifiLive(){
-  renderBigQR();
-}
-function openBigQR(){
-  renderBigQR();
-  document.getElementById('qrModal').classList.add('show');
-}
+function updateWifiLive(){renderBigQR()}
+function openBigQR(){renderBigQR();document.getElementById('qrModal').classList.add('show')}
 function closeBigQR(event){if(!event||event.target.id==='qrModal')document.getElementById('qrModal').classList.remove('show')}
 function downloadQR(){
   const canvas=document.querySelector('#bigQR canvas'),img=document.querySelector('#bigQR img'),source=canvas?canvas.toDataURL('image/png'):img?.src;
   if(!source){alert('ما كاينش QR للتحميل');return}
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
 }
-let map=null,selectedMarker=null,selectedPlace=null;
+
+/* ================= CHARAFI LOCATIONS (GOOGLE MAPS STYLE) ================= */
+let map=null, selectedMarker=null, myMarker=null, routeLayer=null;
+let selectedPlace=null, myCoords=null, lastRouteDest=null;
+
+function getStoredLocations(){
+  let list=[];
+  try{
+    list=JSON.parse(localStorage.getItem(LOC_STORAGE_KEY)||'[]');
+    if(!list.length){
+      const legacy=JSON.parse(localStorage.getItem(LEGACY_LOC_KEY)||'[]');
+      if(Array.isArray(legacy)&&legacy.length){
+        list=legacy;
+        localStorage.setItem(LOC_STORAGE_KEY,JSON.stringify(list));
+      }
+    }
+  }catch(e){list=[]}
+  return Array.isArray(list)?list:[];
+}
+
+function setStoredLocations(list){
+  localStorage.setItem(LOC_STORAGE_KEY,JSON.stringify(list));
+  localStorage.setItem(LEGACY_LOC_KEY,JSON.stringify(list));
+}
+
 function initMap(){
   if(map)return;
-  map=L.map('map').setView([40.4168,-3.7038],6);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
-  map.on('click',async e=>{selectedPlace={lat:e.latlng.lat,lon:e.latlng.lng,name:'مكان محدد على الخريطة'};setSelectedMarker(e.latlng);await getPlaceName(e.latlng.lat,e.latlng.lng)});
-  loadSavedLocations();
+  const startLat=41.6488, startLon=-0.8891;
+  map=L.map('map').setView([startLat,startLon],12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,
+    attribution:'&copy; OpenStreetMap'
+  }).addTo(map);
+
+  map.on('click',async e=>{
+    const customName=document.getElementById('customPlaceName').value.trim();
+    selectedPlace={
+      lat:e.latlng.lat,
+      lon:e.latlng.lng,
+      name:customName||'مكان محدد على الخريطة'
+    };
+    setSelectedMarker([e.latlng.lat,e.latlng.lng],selectedPlace.name);
+    if(!customName){
+      await getPlaceName(e.latlng.lat,e.latlng.lng);
+    }
+  });
+
+  renderSavedMarkersOnMap();
+  fetchCurrentCoords(false);
 }
-function setSelectedMarker(position){if(selectedMarker)map.removeLayer(selectedMarker);selectedMarker=L.marker(position).addTo(map)}
-async function getPlaceName(lat,lon){
-  try{const response=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`),data=await response.json();if(data?.display_name){selectedPlace.name=data.display_name;if(selectedMarker)selectedMarker.bindPopup(data.display_name).openPopup()}}catch(error){console.log('Reverse geocoding unavailable',error)}
-}
-async function searchPlace(){
-  const query=document.getElementById('placeSearch').value.trim();if(!query){alert('كتب اسم المكان اللي كتقلب عليه');return}
-  try{const response=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(query)}`),results=await response.json();if(!results.length){alert('ما لقيناش هاد المكان');return}
-    const place=results[0],lat=parseFloat(place.lat),lon=parseFloat(place.lon);selectedPlace={lat,lon,name:place.display_name};map.setView([lat,lon],16);setSelectedMarker([lat,lon]);selectedMarker.bindPopup(place.display_name).openPopup()
-  }catch(error){alert('وقع مشكل فالبحث. عاود المحاولة.')}
-}
-function myLocation(){
-  if(!navigator.geolocation){alert('الموقع الجغرافي غير متوفر');return}
-  navigator.geolocation.getCurrentPosition(async p=>{const lat=p.coords.latitude,lon=p.coords.longitude;selectedPlace={lat,lon,name:'موقعي الحالي'};map.setView([lat,lon],16);setSelectedMarker([lat,lon]);await getPlaceName(lat,lon)},()=>alert('سمح للموقع الجغرافي من إعدادات الهاتف'))
-}
-function saveCurrentLocation(){
-  if(!selectedPlace){alert('حدد مكان فالخريطة أولا');return}
-  const locations=JSON.parse(localStorage.getItem('charafi_locations')||'[]');
-  locations.push({id:Date.now(),name:selectedPlace.name,lat:selectedPlace.lat,lon:selectedPlace.lon});
-  localStorage.setItem('charafi_locations',JSON.stringify(locations));loadSavedLocations();alert('تحفظ المكان بنجاح ⭐');
-}
-function loadSavedLocations(){
-  const container=document.getElementById('savedLocations');if(!container)return;
-  const locations=JSON.parse(localStorage.getItem('charafi_locations')||'[]');container.innerHTML='';
-  if(!locations.length){container.innerHTML='<p style="color:#aaa;text-align:center;font-size:13px">مازال ما حفظتي حتى مكان</p>';return}
-  locations.forEach(place=>{
-    const item=document.createElement('div');item.className='saved-item';const name=document.createElement('span');name.textContent=place.name;
-    const actions=document.createElement('div'),open=document.createElement('button');open.textContent='فتح';open.onclick=()=>{showPage('locations');map.setView([place.lat,place.lon],16);setSelectedMarker([place.lat,place.lon]);selectedPlace={lat:place.lat,lon:place.lon,name:place.name}};
-    const remove=document.createElement('button');remove.textContent='حذف';remove.className='delete';remove.onclick=()=>deleteLocation(place.id);
-    actions.append(open,remove);item.append(name,actions);container.appendChild(item);
+
+function renderSavedMarkersOnMap(){
+  if(!map)return;
+  getStoredLocations().forEach(p=>{
+    L.circleMarker([p.lat,p.lon],{
+      radius:7,
+      color:'#171006',
+      weight:2,
+      fillColor:'#ffc52e',
+      fillOpacity:0.95
+    }).addTo(map).bindPopup(`⭐ <b>${escapeHtml(p.name)}</b>`);
   });
 }
-function deleteLocation(id){const locations=JSON.parse(localStorage.getItem('charafi_locations')||'[]').filter(p=>p.id!==id);localStorage.setItem('charafi_locations',JSON.stringify(locations));loadSavedLocations()}
+
+function setSelectedMarker(position,label=''){
+  if(!map)return;
+  if(selectedMarker)map.removeLayer(selectedMarker);
+  selectedMarker=L.marker(position).addTo(map);
+  if(label)selectedMarker.bindPopup(escapeHtml(label)).openPopup();
+}
+
+async function getPlaceName(lat,lon){
+  try{
+    const res=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
+    const data=await res.json();
+    if(data?.display_name && selectedPlace){
+      selectedPlace.name=data.display_name;
+      if(selectedMarker)selectedMarker.bindPopup(escapeHtml(data.display_name)).openPopup();
+    }
+  }catch(e){}
+}
+
+async function searchPlace(){
+  const query=document.getElementById('placeSearch').value.trim();
+  const box=document.getElementById('searchResults');
+  if(!query){alert('كتب اسم المدينة أو المكان اللي كتقلب عليه');return}
+  box.innerHTML='<p class="qr-hint">جاري البحث...</p>';
+  try{
+    const res=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&q=${encodeURIComponent(query)}`);
+    const results=await res.json();
+    if(!results.length){
+      box.innerHTML='<p class="qr-hint">ما لقيناش هاد المكان، جرب سمية أخرى.</p>';
+      return;
+    }
+    box.innerHTML='';
+    results.forEach((place,idx)=>{
+      const lat=parseFloat(place.lat), lon=parseFloat(place.lon);
+      const row=document.createElement('div');
+      row.className='search-hit';
+      const title=document.createElement('span');
+      title.textContent=place.display_name;
+      const pickBtn=document.createElement('button');
+      pickBtn.textContent='اختيار + طريق';
+      pickBtn.onclick=()=>{
+        selectedPlace={lat,lon,name:place.display_name};
+        map.setView([lat,lon],15);
+        setSelectedMarker([lat,lon],place.display_name);
+        drawRealRoute(lat,lon,place.display_name);
+      };
+      row.append(title,pickBtn);
+      box.appendChild(row);
+      if(idx===0){
+        selectedPlace={lat,lon,name:place.display_name};
+        map.setView([lat,lon],15);
+        setSelectedMarker([lat,lon],place.display_name);
+      }
+    });
+  }catch(e){
+    box.innerHTML='<p class="qr-hint">وقع مشكل في الاتصال بالبحث.</p>';
+  }
+}
+
+function fetchCurrentCoords(withRoute=false){
+  return new Promise(resolve=>{
+    if(!navigator.geolocation){
+      if(withRoute)alert('الموقع الجغرافي غير متوفر فهاد الجهاز');
+      resolve(null);
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(async pos=>{
+      const lat=pos.coords.latitude, lon=pos.coords.longitude;
+      myCoords={lat,lon};
+      if(map){
+        if(myMarker)map.removeLayer(myMarker);
+        myMarker=L.circleMarker([lat,lon],{
+          radius:9,
+          color:'#ffffff',
+          weight:2.5,
+          fillColor:'#3b82f6',
+          fillOpacity:1
+        }).addTo(map).bindPopup('📍 موقعي الحالي');
+        map.setView([lat,lon],14);
+      }
+      if(withRoute && selectedPlace){
+        await drawRealRoute(selectedPlace.lat,selectedPlace.lon,selectedPlace.name);
+      }
+      resolve(myCoords);
+    },()=>{
+      if(withRoute)alert('فعل الموقع الجغرافي (GPS) باش نحسب ليك الطريق من بلاصتك');
+      resolve(null);
+    },{enableHighAccuracy:true,timeout:10000});
+  });
+}
+
+async function myLocation(drawRouteIfPossible=false){
+  const coords=await fetchCurrentCoords(drawRouteIfPossible);
+  if(coords && !drawRouteIfPossible){
+    selectedPlace={lat:coords.lat,lon:coords.lon,name:'موقعي الحالي'};
+    setSelectedMarker([coords.lat,coords.lon],'موقعي الحالي');
+    await getPlaceName(coords.lat,coords.lon);
+  }
+}
+
+async function routeToSelectedPlace(){
+  if(!selectedPlace){
+    alert('اختار بلاصة من الخريطة أو من البحث أو من الأماكن المحفوظة أولا');
+    return;
+  }
+  await drawRealRoute(selectedPlace.lat,selectedPlace.lon,selectedPlace.name);
+}
+
+async function drawRealRoute(destLat,destLon,destName='الوجهة'){
+  initMap();
+  if(!myCoords){
+    await fetchCurrentCoords(false);
+  }
+  const start=myCoords || map.getCenter();
+  const mode=document.getElementById('travelMode').value||'driving';
+  const osrmProfile=mode==='walking'?'foot':(mode==='cycling'?'bike':'driving');
+  lastRouteDest={lat:destLat,lon:destLon,name:destName};
+
+  const gmapsMode=mode==='walking'?'walking':(mode==='cycling'?'bicycling':'driving');
+  const gmapsUrl=`https://www.google.com/maps/dir/?api=1&origin=${start.lat},${start.lng ?? start.lon}&destination=${destLat},${destLon}&travelmode=${gmapsMode}`;
+  document.getElementById('openGoogleMapsLink').href=gmapsUrl;
+  document.getElementById('routeDestText').textContent=`🧭 الطريق إلى: ${destName}`;
+  document.getElementById('routeBox').classList.add('show');
+  document.getElementById('routeDist').textContent='...';
+  document.getElementById('routeTime').textContent='...';
+
+  try{
+    const sLon=start.lng ?? start.lon;
+    const url=`https://router.project-osrm.org/route/v1/${osrmProfile}/${sLon},${start.lat};${destLon},${destLat}?overview=full&geometries=geojson`;
+    const res=await fetch(url);
+    const data=await res.json();
+    if(data.code==='Ok' && data.routes?.length){
+      const route=data.routes[0];
+      const coords=route.geometry.coordinates.map(([lon,lat])=>[lat,lon]);
+      if(routeLayer)map.removeLayer(routeLayer);
+      routeLayer=L.polyline(coords,{
+        color:'#ffc52e',
+        weight:6,
+        opacity:0.92
+      }).addTo(map);
+      map.fitBounds(routeLayer.getBounds(),{padding:[28,28]});
+
+      const km=(route.distance/1000).toFixed(route.distance>=10000?0:1);
+      const totalMins=Math.max(1,Math.round(route.duration/60));
+      const hrs=Math.floor(totalMins/60);
+      const mins=totalMins%60;
+      const timeStr=hrs>0?`${hrs} س و ${mins} د`:`${mins} دقيقة`;
+
+      document.getElementById('routeDist').textContent=`${km} km`;
+      document.getElementById('routeTime').textContent=timeStr;
+    }else{
+      document.getElementById('routeDist').textContent='غير متوفر';
+      document.getElementById('routeTime').textContent='استعمل Google Maps';
+    }
+  }catch(e){
+    document.getElementById('routeDist').textContent='خطأ في الشبكة';
+    document.getElementById('routeTime').textContent='استعمل Google Maps';
+  }
+}
+
+function clearRoute(){
+  if(routeLayer && map){map.removeLayer(routeLayer);routeLayer=null}
+  lastRouteDest=null;
+  document.getElementById('routeBox').classList.remove('show');
+}
+
+function saveCurrentLocation(){
+  if(!selectedPlace){
+    alert('حدد بلاصة على الخريطة أو قلب عليها أولا');
+    return;
+  }
+  const customInput=document.getElementById('customPlaceName');
+  const finalName=(customInput.value.trim()||selectedPlace.name||'مكان محفوظ').trim();
+  const locations=getStoredLocations();
+  locations.unshift({
+    id:Date.now(),
+    name:finalName,
+    lat:selectedPlace.lat,
+    lon:selectedPlace.lon
+  });
+  setStoredLocations(locations);
+  customInput.value='';
+  renderSavedMarkersOnMap();
+  loadSavedLocations();
+  alert('تحفظت البلاصة ديالك وبقات محفوظة ⭐');
+}
+
+function loadSavedLocations(){
+  const container=document.getElementById('savedLocations');
+  if(!container)return;
+  const locations=getStoredLocations();
+  container.innerHTML='';
+  if(!locations.length){
+    container.innerHTML='<p style="color:#aaa;text-align:center;font-size:13px">مازال ما حفظتي حتى بلاصة. قلب أو ضغط على الخريطة وحفظها.</p>';
+    return;
+  }
+  locations.forEach(place=>{
+    const item=document.createElement('div');
+    item.className='saved-item';
+
+    const top=document.createElement('div');
+    top.className='saved-top';
+    const info=document.createElement('div');
+    const title=document.createElement('div');
+    title.className='saved-title';
+    title.textContent=`⭐ ${place.name}`;
+    const coords=document.createElement('div');
+    coords.className='saved-coords';
+    coords.textContent=`${Number(place.lat).toFixed(5)}, ${Number(place.lon).toFixed(5)}`;
+    info.append(title,coords);
+    top.append(info);
+
+    const actions=document.createElement('div');
+    actions.className='saved-actions';
+
+    const routeBtn=document.createElement('button');
+    routeBtn.className='route-btn';
+    routeBtn.textContent='🧭 الطريق';
+    routeBtn.onclick=()=>{
+      showPage('locations');
+      selectedPlace={lat:place.lat,lon:place.lon,name:place.name};
+      setTimeout(()=>{
+        map.setView([place.lat,place.lon],15);
+        setSelectedMarker([place.lat,place.lon],place.name);
+        drawRealRoute(place.lat,place.lon,place.name);
+      },250);
+    };
+
+    const gmapsBtn=document.createElement('a');
+    gmapsBtn.className='gmaps-btn';
+    gmapsBtn.textContent='Google Maps';
+    gmapsBtn.target='_blank';
+    gmapsBtn.rel='noopener noreferrer';
+    gmapsBtn.href=`https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}`;
+
+    const removeBtn=document.createElement('button');
+    removeBtn.className='delete';
+    removeBtn.textContent='حذف';
+    removeBtn.onclick=()=>deleteLocation(place.id);
+
+    actions.append(routeBtn,gmapsBtn,removeBtn);
+    item.append(top,actions);
+    container.appendChild(item);
+  });
+}
+
+function deleteLocation(id){
+  const filtered=getStoredLocations().filter(p=>p.id!==id);
+  setStoredLocations(filtered);
+  loadSavedLocations();
+}
+
+function escapeHtml(str){
+  return String(str)
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;');
+}
+
 window.addEventListener('load',()=>{loadWifiConfig();loadSavedLocations()});
 </script>
 </body>
