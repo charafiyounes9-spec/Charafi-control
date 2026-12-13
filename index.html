@@ -18,7 +18,6 @@ button,input,select{font:inherit}button{cursor:pointer}
 header{padding:18px 16px 20px;text-align:center;background:linear-gradient(135deg,#090909,#241600 60%,#090909);border-bottom:2px solid var(--gold);box-shadow:0 6px 25px #f59e0b22}
 .header-logo{width:100px;height:100px;object-fit:cover;border-radius:24px;border:2px solid var(--gold);box-shadow:0 0 24px #f59e0b66}
 header h1{margin:10px 0 0;font-size:22px;font-weight:900;color:var(--gold);letter-spacing:.5px}
-header p{margin:6px 0 0;font-size:12px;color:#e8d7a8}
 .container{padding:16px;max-width:680px;margin:auto}.page{display:none}.page.active{display:block}
 .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:5px}
 .tile{background:linear-gradient(145deg,#211a0d,#0d0d0d);border:1px solid #9a6b16;border-radius:20px;padding:20px 10px;min-height:120px;text-align:center;box-shadow:0 8px 22px #0008;color:white;font-weight:800;transition:.15s}
@@ -30,18 +29,10 @@ input:focus,select:focus{border-color:var(--gold)}
 .btn{width:100%;border:0;border-radius:13px;padding:13px;background:linear-gradient(135deg,#ffcf45,#e88b09);color:#171006;font-weight:900;margin-top:9px}
 .btn.secondary{background:#211a0d;color:#ffda78;border:1px solid #805b16}.btn.dark{background:#374151;color:white}
 .back{display:inline-flex;align-items:center;gap:6px;border:1px solid #805b16;background:#17130b;color:var(--gold);padding:9px 14px;border-radius:12px;font-weight:800;margin-bottom:12px}
-#qrOutput{display:flex;justify-content:center;align-items:center;min-height:20px;margin:15px auto 5px}
-#qrOutput canvas,#qrOutput img{max-width:100%;height:auto;border:8px solid white;border-radius:10px}
 .qr-hint{text-align:center;color:var(--muted);font-size:12px}
 #map{width:100%;height:390px;border-radius:15px;margin-top:12px;z-index:1}
 .saved-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#17130b;border:1px solid #5b3b0a;border-radius:12px;padding:10px;margin:8px 0;font-size:13px}
 .saved-item button{border:0;border-radius:9px;padding:8px 10px;background:#d99112;color:#171006;font-weight:700}.saved-item .delete{background:#7f1d1d;color:white}
-.speed-number{text-align:center;font-size:43px;font-weight:900;color:var(--gold);margin:20px 0 4px;direction:ltr}
-.speed-label{text-align:center;color:var(--muted);font-size:13px}
-.speed-results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
-.speed-box{background:#211a0d;border:1px solid #5b3b0a;border-radius:12px;padding:12px 4px;text-align:center}
-.speed-box strong{display:block;font-size:18px;color:var(--gold);direction:ltr}.speed-box span{font-size:11px;color:var(--muted)}
-.status{text-align:center;font-size:13px;color:var(--muted);margin-top:12px;min-height:20px}
 .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:20px 12px}
 .social-link{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:27px;text-decoration:none;box-shadow:0 9px 22px #0009;transition:transform .15s;overflow:hidden}
 .social-link:active{transform:scale(.93)}.social-link svg{width:62%;height:62%;display:block}
@@ -50,7 +41,7 @@ input:focus,select:focus{border-color:var(--gold)}
 footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .modal{display:none;position:fixed;inset:0;z-index:9999;background:#000d;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}.modal-content{background:#111;border:1px solid var(--gold);border-radius:20px;padding:18px;width:100%;max-width:360px;text-align:center}
-#bigQR{display:flex;justify-content:center;padding:12px}#bigQR canvas,#bigQR img{max-width:100%;height:auto}
+#bigQR{display:flex;justify-content:center;padding:12px}#bigQR canvas,#bigQR img{max-width:100%;height:auto;border:8px solid white;border-radius:10px}
 @media(min-width:520px){.social-grid{grid-template-columns:repeat(4,1fr);gap:14px}}
 </style>
 </head>
@@ -58,30 +49,24 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 <header>
   <img class="header-logo" src="charafi-wifi-royal-icon.png" alt="CHARAFI WIFI ROYAL">
   <h1>CHARAFI WIFI ROYAL</h1>
-  <p>أدواتك اليومية في مكان واحد</p>
 </header>
 <div class="container">
 <section id="home" class="page active">
   <div class="home-grid">
     <button class="tile" onclick="showPage('wifi')"><span class="emoji">📶</span><small>CHARAFI WIFI</small></button>
     <button class="tile" onclick="showPage('locations')"><span class="emoji">📍</span><small>CHARAFI LOCATIONS</small></button>
-    <button class="tile" onclick="showPage('speed')"><span class="emoji">🚀</span><small>WIFI MASTER</small></button>
     <button class="tile" onclick="showPage('social')"><span class="emoji">🌐</span><small>CHARAFI SOCIAL</small></button>
-    <button class="tile" onclick="showPage('about')"><span class="emoji">👑</span><small>ABOUT CHARAFI</small></button>
   </div>
 </section>
 
 <section id="wifi" class="page">
   <button class="back" onclick="showPage('home')">→ رجوع</button>
   <div class="panel">
-    <h2>📶 CHARAFI WIFI QR</h2>
-    <label>اسم شبكة WiFi</label><input id="ssid" value="DIGIFIBRA-PLUS-9buU" placeholder="اسم الشبكة">
-    <label>كلمة مرور WiFi</label><input id="password" type="password" placeholder="دخل كلمة المرور">
-    <label>نوع الحماية</label><select id="security"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">بدون كلمة مرور</option></select>
-    <button class="btn" onclick="generateQR()">إنشاء QR</button>
-    <div id="qrOutput"></div><p class="qr-hint">سكانِي QR بالكاميرا باش تتصل بالشبكة</p>
-    <button class="btn secondary" onclick="openBigQR()">تكبير QR</button>
-    <button class="btn secondary" onclick="downloadQR()">تحميل QR</button>
+    <h2>📶 CHARAFI WIFI</h2>
+    <label>اسم شبكة WiFi</label><input id="ssid" value="DIGIFIBRA-PLUS-9buU" placeholder="اسم الشبكة" oninput="saveWifiConfig()">
+    <label>كلمة مرور WiFi</label><input id="password" type="password" placeholder="دخل كلمة المرور" oninput="saveWifiConfig()">
+    <label>نوع الحماية</label><select id="security" onchange="saveWifiConfig()"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">بدون كلمة مرور</option></select>
+    <button class="btn" onclick="openBigQR()">QR</button>
   </div>
 </section>
 
@@ -96,20 +81,6 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     <div id="map"></div><p class="qr-hint">ضغط على الخريطة باش تحدد المكان اللي بغيتي تحفظ.</p>
   </div>
   <div class="panel"><h2>⭐ الأماكن المحفوظة</h2><div id="savedLocations"></div></div>
-</section>
-
-<section id="speed" class="page">
-  <button class="back" onclick="showPage('home')">→ رجوع</button>
-  <div class="panel">
-    <h2>🚀 WIFI MASTER</h2><div class="speed-number" id="mainSpeed">--</div><div class="speed-label">Mbps</div>
-    <div class="speed-results">
-      <div class="speed-box"><strong id="pingResult">--</strong><span>Ping ms</span></div>
-      <div class="speed-box"><strong id="downloadResult">--</strong><span>Download</span></div>
-      <div class="speed-box"><strong id="uploadResult">--</strong><span>Upload</span></div>
-    </div>
-    <div class="status" id="speedStatus">ضغط على الزر لبدء الاختبار</div>
-    <button class="btn" id="speedButton" onclick="runSpeedTest()">ابدأ اختبار السرعة</button>
-  </div>
 </section>
 
 <section id="social" class="page">
@@ -129,11 +100,6 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     </a>
   </div></div>
 </section>
-
-<section id="about" class="page">
-  <button class="back" onclick="showPage('home')">→ رجوع</button>
-  <div class="panel" style="text-align:center"><img src="charafi-wifi-royal-icon.png" alt="" style="width:110px;border-radius:22px;border:1px solid var(--gold)"><h2>CHARAFI WIFI ROYAL</h2><p>أدوات عملية وسهلة للاستعمال في مكان واحد.</p><p style="color:#a78b50;font-size:12px">CHARAFI ROYAL • VERSION 1.1</p></div>
-</section>
 </div>
 <footer>CHARAFI ROYAL 👑</footer>
 
@@ -144,31 +110,49 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+const WIFI_STORAGE_KEY='charafi_wifi_config';
 function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   if(id==='locations')setTimeout(()=>{initMap();if(map)map.invalidateSize()},200);
 }
-let currentQRText='';
-function generateQR(){
+function saveWifiConfig(){
+  const config={
+    ssid:document.getElementById('ssid').value,
+    password:document.getElementById('password').value,
+    security:document.getElementById('security').value
+  };
+  localStorage.setItem(WIFI_STORAGE_KEY,JSON.stringify(config));
+}
+function loadWifiConfig(){
+  const raw=localStorage.getItem(WIFI_STORAGE_KEY);
+  if(!raw){saveWifiConfig();return}
+  try{
+    const config=JSON.parse(raw);
+    if(typeof config.ssid==='string')document.getElementById('ssid').value=config.ssid;
+    if(typeof config.password==='string')document.getElementById('password').value=config.password;
+    if(typeof config.security==='string')document.getElementById('security').value=config.security;
+  }catch(e){saveWifiConfig()}
+}
+function buildQRText(){
   const ssid=document.getElementById('ssid').value.trim(),password=document.getElementById('password').value,security=document.getElementById('security').value;
-  if(!ssid){alert('دخل اسم شبكة WiFi');return}
-  if(security!=='nopass'&&!password){alert('دخل كلمة المرور');return}
+  if(!ssid){alert('دخل اسم شبكة WiFi');return null}
+  if(security!=='nopass'&&!password){alert('دخل كلمة المرور');return null}
+  saveWifiConfig();
   const safeSSID=ssid.replace(/([\\;,:"'])/g,'\\$1'),safePassword=password.replace(/([\\;,:"'])/g,'\\$1');
-  currentQRText=security==='nopass'?`WIFI:T:nopass;S:${safeSSID};;`:`WIFI:T:${security};S:${safeSSID};P:${safePassword};;`;
-  const output=document.getElementById('qrOutput');output.innerHTML='';
-  new QRCode(output,{text:currentQRText,width:220,height:220,colorDark:'#111',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.H});
+  return security==='nopass'?`WIFI:T:nopass;S:${safeSSID};;`:`WIFI:T:${security};S:${safeSSID};P:${safePassword};;`;
 }
 function openBigQR(){
-  if(!currentQRText){generateQR();if(!currentQRText)return}
+  const qrText=buildQRText();
+  if(!qrText)return;
   const big=document.getElementById('bigQR');big.innerHTML='';
-  new QRCode(big,{text:currentQRText,width:280,height:280,correctLevel:QRCode.CorrectLevel.H});
+  new QRCode(big,{text:qrText,width:280,height:280,colorDark:'#111',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.H});
   document.getElementById('qrModal').classList.add('show');
 }
 function closeBigQR(event){if(!event||event.target.id==='qrModal')document.getElementById('qrModal').classList.remove('show')}
 function downloadQR(){
-  const canvas=document.querySelector('#qrOutput canvas'),img=document.querySelector('#qrOutput img'),source=canvas?canvas.toDataURL('image/png'):img?.src;
-  if(!source){alert('أنشئ QR أولا');return}
+  const canvas=document.querySelector('#bigQR canvas'),img=document.querySelector('#bigQR img'),source=canvas?canvas.toDataURL('image/png'):img?.src;
+  if(!source)return;
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
 }
 let map=null,selectedMarker=null,selectedPlace=null;
@@ -211,19 +195,7 @@ function loadSavedLocations(){
   });
 }
 function deleteLocation(id){const locations=JSON.parse(localStorage.getItem('charafi_locations')||'[]').filter(p=>p.id!==id);localStorage.setItem('charafi_locations',JSON.stringify(locations));loadSavedLocations()}
-async function runSpeedTest(){
-  const button=document.getElementById('speedButton'),status=document.getElementById('speedStatus');button.disabled=true;button.textContent='جاري الاختبار...';
-  ['mainSpeed','pingResult','downloadResult','uploadResult'].forEach(id=>document.getElementById(id).textContent='...');
-  try{
-    status.textContent='قياس Ping...';const start=performance.now();await fetch('https://speed.cloudflare.com/__down?bytes=0&cache='+Date.now(),{cache:'no-store'});const ping=Math.round(performance.now()-start);document.getElementById('pingResult').textContent=ping;
-    status.textContent='قياس Download...';const bytes=8000000,ds=performance.now(),dr=await fetch(`https://speed.cloudflare.com/__down?bytes=${bytes}&cache=${Date.now()}`,{cache:'no-store'});if(!dr.ok)throw Error('Download failed');const data=await dr.arrayBuffer(),dt=(performance.now()-ds)/1000,down=(data.byteLength*8/dt)/1e6;
-    document.getElementById('downloadResult').textContent=down.toFixed(1);document.getElementById('mainSpeed').textContent=down.toFixed(1);
-    status.textContent='قياس Upload...';const uploadBytes=2000000,body=new Uint8Array(uploadBytes),us=performance.now(),ur=await fetch('https://speed.cloudflare.com/__up',{method:'POST',body,cache:'no-store'});if(!ur.ok)throw Error('Upload failed');await ur.text();const up=(uploadBytes*8/((performance.now()-us)/1000))/1e6;
-    document.getElementById('uploadResult').textContent=up.toFixed(1);status.textContent='اكتمل الاختبار بنجاح ✅';
-  }catch(error){console.error(error);status.textContent='تعذر إكمال الاختبار. جرب مرة أخرى.';if(document.getElementById('mainSpeed').textContent==='...')document.getElementById('mainSpeed').textContent='--'}
-  finally{button.disabled=false;button.textContent='إعادة اختبار السرعة'}
-}
-window.addEventListener('load',loadSavedLocations);
+window.addEventListener('load',()=>{loadWifiConfig();loadSavedLocations()});
 </script>
 </body>
 </html>
