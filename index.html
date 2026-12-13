@@ -875,47 +875,5 @@ window.addEventListener('load',()=>{
   fetchLiveRates(false);
 });
 </script>
-  <!-- === CHARAFI CHANGE (EUR ⇄ MAD) === -->
-<div id="charafi-fx" style="max-width:460px;margin:14px auto;padding:16px;border-radius:18px;background:linear-gradient(145deg,#19150d,#0c0c0c);border:1.5px solid #ffc52e;color:#fff;font-family:-apple-system,Arial,sans-serif;direction:rtl">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-    <strong style="color:#ffc52e;font-size:17px">💱 صرف العملات (EUR ⇄ MAD)</strong>
-    <span id="cfxBadge" style="font-size:11px;padding:3px 9px;border-radius:99px;background:#142b1c;color:#4ade80;font-weight:700">مباشر</span>
-  </div>
-  <div id="cfxUnit" style="font-size:14px;color:#ffe4a0;margin-bottom:10px;direction:ltr;text-align:right;font-weight:800">1 € = 10.80 DH</div>
-  <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin-bottom:8px">
-    <input id="cfxAmt" type="number" inputmode="decimal" value="1" oninput="cfxCalc()" style="padding:12px;border-radius:11px;border:1px solid #6b4a12;background:#100e09;color:#fff;font-size:19px;font-weight:800;direction:ltr">
-    <select id="cfxDir" onchange="cfxCalc()" style="padding:10px;border-radius:11px;border:1px solid #6b4a12;background:#100e09;color:#ffc52e;font-weight:800">
-      <option value="EUR_MAD">€ ← DH</option>
-      <option value="MAD_EUR">DH ← €</option>
-    </select>
-  </div>
-  <div id="cfxOut" style="padding:13px;border-radius:13px;background:#241908;border:1px solid #ffc52e;text-align:center;font-size:25px;font-weight:900;color:#ffc52e;direction:ltr">10.80 DH</div>
-</div>
-<script>
-let cfxRate = Number(localStorage.getItem('cfx_eur_mad')) || 10.80;
-function cfxCalc(){
-  const v = Math.max(0, parseFloat(document.getElementById('cfxAmt').value) || 0);
-  const dir = document.getElementById('cfxDir').value;
-  document.getElementById('cfxUnit').textContent = `1 € = ${cfxRate.toFixed(2)} DH`;
-  document.getElementById('cfxOut').textContent = dir === 'EUR_MAD'
-    ? `${(v * cfxRate).toFixed(2)} DH`
-    : `${(v / cfxRate).toFixed(2)} €`;
-}
-fetch('https://open.er-api.com/v6/latest/EUR')
-  .then(r => r.json())
-  .then(d => {
-    if (d && d.rates && d.rates.MAD) {
-      cfxRate = Number(d.rates.MAD);
-      localStorage.setItem('cfx_eur_mad', cfxRate);
-      document.getElementById('cfxBadge').textContent = 'مباشر ✓';
-      cfxCalc();
-    }
-  })
-  .catch(() => {
-    document.getElementById('cfxBadge').textContent = 'محفوظ';
-    cfxCalc();
-  });
-cfxCalc();
-</script>
 </body>
 </html>
