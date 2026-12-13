@@ -10,6 +10,22 @@
 <link rel="icon" type="image/png" href="charafi-wifi-royal-icon.png">
 <title>CHARAFI WIFI ROYAL</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  /* CHARAFI CHANGE - FORCE SHOW */
+#home .home-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:13px!important;
+}
+#home .home-grid .tile{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+#home .home-grid .tile:nth-child(3){
+  display:flex!important;
+  visibility:visible!important;
+  order:3!important;
+}
 <style>
 :root{--bg:#090909;--gold:#ffc52e;--orange:#f97316;--border:#5b3b0a;--soft:#1b160b;--text:#fff;--muted:#b9b1a1;--ok:#22c55e}
 *{box-sizing:border-box}
