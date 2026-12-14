@@ -87,12 +87,20 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .wifi-edit-box{margin-top:10px;background:#171209;border:1px solid #5b3b0a;border-radius:13px;padding:10px;text-align:right;font-size:12px}
 .wifi-edit-box summary{color:#ffe4a0;font-weight:800;cursor:pointer;list-style:none}
 
-/* === CHARAFI CHANGE (Currency Converter) === */
-.fx-rate-banner{background:linear-gradient(135deg,#241907,#120d05);border:1px solid #9a6b16;border-radius:15px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+/* === CHARAFI CHANGE (Currency Converter + Buy/Sell Desk) === */
+.fx-rate-banner{background:linear-gradient(135deg,#241907,#120d05);border:1px solid #9a6b16;border-radius:15px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .fx-rate-main{font-size:16px;font-weight:900;color:var(--gold);direction:ltr;unicode-bidi:embed}
 .fx-rate-meta{font-size:11px;color:var(--muted);margin-top:3px}
 .fx-status{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#142b1c;color:#4ade80;border:1px solid #166534;white-space:nowrap}
 .fx-status.offline{background:#2d1f0a;color:#fbbf24;border-color:#92400e}
+.fx-mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.fx-mode-btn{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:11px;padding:9px 6px;font-size:12px;font-weight:800;transition:.15s}
+.fx-mode-btn.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
+.fx-desk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.fx-desk-box{background:#120e07;border:1px solid #5b3b0a;border-radius:13px;padding:9px 10px;text-align:center}
+.fx-desk-box.selected{border-color:var(--gold);background:#1f1607}
+.fx-desk-label{font-size:11px;color:var(--muted)}
+.fx-desk-val{font-size:14.5px;font-weight:900;color:var(--gold);margin-top:3px;direction:ltr;unicode-bidi:embed}
 .fx-card{background:#120e07;border:1px solid #6b4a12;border-radius:15px;padding:11px 12px;margin:6px 0}
 .fx-card label{display:block;font-size:11.5px;color:#ffe4a0;font-weight:800;margin-bottom:4px}
 .fx-row{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;align-items:center}
@@ -141,10 +149,27 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     <h2>💱 صرف العملات (EUR ⇄ MAD)</h2>
     <div class="fx-rate-banner">
       <div>
-        <div class="fx-rate-main" id="fxUnitRate">1 € = 10.80 DH</div>
+        <div class="fx-rate-main" id="fxUnitRate">1 € = 10.99 DH</div>
         <div class="fx-rate-meta" id="fxUpdatedAt">جاري التحقق من السعر...</div>
       </div>
       <span class="fx-status" id="fxStatusBadge">مباشر</span>
+    </div>
+
+    <div class="fx-mode-tabs">
+      <button type="button" class="fx-mode-btn active" data-mode="mid" onclick="setFxMode('mid')">السوق المباشر</button>
+      <button type="button" class="fx-mode-btn" data-mode="buy" onclick="setFxMode('buy')">الصرافة كتشتري</button>
+      <button type="button" class="fx-mode-btn" data-mode="sell" onclick="setFxMode('sell')">الصرافة كتبيع</button>
+    </div>
+
+    <div class="fx-desk-grid">
+      <div class="fx-desk-box" id="fxBuyBox">
+        <div class="fx-desk-label">سعر الشراء (كتعطي العملة)</div>
+        <div class="fx-desk-val" id="fxBuyRateText">--</div>
+      </div>
+      <div class="fx-desk-box" id="fxSellBox">
+        <div class="fx-desk-label">سعر البيع (كتشري العملة)</div>
+        <div class="fx-desk-val" id="fxSellRateText">--</div>
+      </div>
     </div>
 
     <div class="fx-card">
@@ -175,9 +200,9 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     </div>
 
     <div class="fx-result-box">
-      <div class="fx-result-label">المقابل الصافي</div>
-      <div class="fx-result-value" id="fxResultValue">10.80 DH</div>
-      <div class="fx-result-sub" id="fxReverseRate">1 DH = 0.0926 €</div>
+      <div class="fx-result-label" id="fxResultLabel">المقابل الصافي</div>
+      <div class="fx-result-value" id="fxResultValue">10.99 DH</div>
+      <div class="fx-result-sub" id="fxReverseRate">1 DH = 0.0910 €</div>
     </div>
 
     <div class="fx-chips" id="fxQuickChips"></div>
@@ -188,11 +213,15 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     </div>
 
     <details class="wifi-edit-box">
-      <summary>⚙️ تعديل سعر الصرف يدوياً (حسب الصرافة)</summary>
-      <label for="fxCustomRate" style="display:block;margin-top:8px">شحال كتساوي 1 وحدة من العملة الأولى بالعملة الثانية؟</label>
-      <input id="fxCustomRate" type="number" inputmode="decimal" step="any" placeholder="مثال: 10.75">
+      <summary>🏦 إعدادات البيع والشراء الحقيقية (لوحة الصرافة)</summary>
+      <label for="fxSpreadPct" style="display:block;margin-top:8px">نسبة هامش الصرافة (%) إلا ما دخلتيش أسعار اللوحة:</label>
+      <input id="fxSpreadPct" type="number" inputmode="decimal" min="0" max="25" step="0.1" value="0" oninput="saveSpreadSetting()">
+      <label for="fxBoardBuy" style="display:block;margin-top:6px">سعر الشراء فلوحة الصرافة (اختياري — 1 وحدة من العملة الأولى):</label>
+      <input id="fxBoardBuy" type="number" inputmode="decimal" step="any" placeholder="مثال: 10.75">
+      <label for="fxBoardSell" style="display:block;margin-top:6px">سعر البيع فلوحة الصرافة (اختياري — 1 وحدة من العملة الأولى):</label>
+      <input id="fxBoardSell" type="number" inputmode="decimal" step="any" placeholder="مثال: 11.15">
       <div class="btn-row">
-        <button type="button" class="btn" onclick="applyCustomRate()">حفظ السعر اليدوي</button>
+        <button type="button" class="btn" onclick="applyBoardRates()">حفظ أسعار الصرافة</button>
         <button type="button" class="btn secondary" onclick="resetToAutoRate()">رجوع للسعر المباشر</button>
       </div>
     </details>
@@ -292,7 +321,8 @@ const WIFI_STORAGE_KEY='charafi_wifi_config';
 const LOC_STORAGE_KEY='charafi_locations_v2';
 const LEGACY_LOC_KEY='charafi_locations';
 const FX_CACHE_KEY='charafi_fx_cache_v1';
-const FX_CUSTOM_KEY='charafi_fx_custom_v1';
+const FX_BOARD_KEY='charafi_fx_board_v1';
+const FX_SPREAD_KEY='charafi_fx_spread_v1';
 
 let toastTimer=null;
 function showToast(msg){
@@ -377,11 +407,12 @@ function downloadQR(){
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
 }
 
-/* ================= CHARAFI CHANGE (EUR <-> MAD) ================= */
+/* ================= CHARAFI CHANGE (EUR <-> MAD + BUY/SELL) ================= */
 const CURRENCY_LABELS={EUR:'€',MAD:'DH',USD:'$',GBP:'£'};
-let fxRatesEUR={EUR:1,MAD:10.80,USD:1.08,GBP:0.85};
-let fxLastUpdated=null;
+let fxRatesEUR={EUR:1,MAD:10.9921,USD:1.085,GBP:0.85};
+let fxLastUpdated='2026-12-14';
 let fxIsLive=false;
+let fxMode='mid';
 
 function loadFxCache(){
   try{
@@ -390,31 +421,57 @@ function loadFxCache(){
       const parsed=JSON.parse(raw);
       if(parsed?.rates && typeof parsed.rates.MAD==='number'){
         fxRatesEUR={...fxRatesEUR,...parsed.rates};
-        fxLastUpdated=parsed.updatedAt||null;
+        fxLastUpdated=parsed.updatedAt||fxLastUpdated;
       }
+    }
+    const savedSpread=localStorage.getItem(FX_SPREAD_KEY);
+    if(savedSpread!==null){
+      document.getElementById('fxSpreadPct').value=savedSpread;
     }
   }catch(e){}
 }
 
-function getCustomPairMap(){
-  try{return JSON.parse(localStorage.getItem(FX_CUSTOM_KEY)||'{}')||{}}
+function getBoardMap(){
+  try{return JSON.parse(localStorage.getItem(FX_BOARD_KEY)||'{}')||{}}
   catch(e){return {}}
 }
 
-function getPairRate(from,to){
-  if(from===to)return {rate:1,custom:false};
-  const customMap=getCustomPairMap();
-  const key=`${from}_${to}`;
-  if(typeof customMap[key]==='number' && customMap[key]>0){
-    return {rate:customMap[key],custom:true};
-  }
-  const revKey=`${to}_${from}`;
-  if(typeof customMap[revKey]==='number' && customMap[revKey]>0){
-    return {rate:1/customMap[revKey],custom:true};
-  }
+function saveSpreadSetting(){
+  const val=parseFloat(document.getElementById('fxSpreadPct').value);
+  const clean=Number.isFinite(val)&&val>=0?Math.min(25,val):0;
+  localStorage.setItem(FX_SPREAD_KEY,String(clean));
+  convertCurrency();
+}
+
+function setFxMode(mode){
+  fxMode=mode;
+  document.querySelectorAll('.fx-mode-btn').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.mode===mode);
+  });
+  convertCurrency();
+}
+
+function getPairRates(from,to){
+  if(from===to)return {mid:1,buy:1,sell:1,source:'auto'};
   const rFrom=fxRatesEUR[from]||1;
   const rTo=fxRatesEUR[to]||1;
-  return {rate:rTo/rFrom,custom:false};
+  const mid=rTo/rFrom;
+  const spreadPct=Math.max(0,parseFloat(document.getElementById('fxSpreadPct').value)||0);
+  let buy=mid*(1-spreadPct/100);
+  let sell=mid*(1+spreadPct/100);
+  let source=spreadPct>0?'spread':'auto';
+
+  const board=getBoardMap();
+  const key=`${from}_${to}`;
+  const revKey=`${to}_${from}`;
+  if(board[key]){
+    if(board[key].buy>0){buy=board[key].buy;source='board';}
+    if(board[key].sell>0){sell=board[key].sell;source='board';}
+  }else if(board[revKey]){
+    if(board[revKey].sell>0){buy=1/board[revKey].sell;source='board';}
+    if(board[revKey].buy>0){sell=1/board[revKey].buy;source='board';}
+  }
+  return {mid,buy,sell,source};
 }
 
 function formatMoney(val,decimals=2){
@@ -428,8 +485,17 @@ function onCurrencyPairChange(){
   if(from===to){
     document.getElementById('fxTo').value=from==='EUR'?'MAD':'EUR';
   }
+  syncBoardInputs();
   renderQuickChips();
   convertCurrency();
+}
+
+function syncBoardInputs(){
+  const from=document.getElementById('fxFrom').value;
+  const to=document.getElementById('fxTo').value;
+  const entry=getBoardMap()[`${from}_${to}`];
+  document.getElementById('fxBoardBuy').value=entry?.buy?entry.buy:'';
+  document.getElementById('fxBoardSell').value=entry?.sell?entry.sell:'';
 }
 
 function swapCurrencies(){
@@ -438,6 +504,7 @@ function swapCurrencies(){
   const tmp=fromEl.value;
   fromEl.value=toEl.value;
   toEl.value=tmp;
+  syncBoardInputs();
   renderQuickChips();
   convertCurrency();
 }
@@ -467,35 +534,48 @@ function convertCurrency(){
   const amount=Number.isFinite(amountRaw)&&amountRaw>=0?amountRaw:0;
   const from=document.getElementById('fxFrom').value;
   const to=document.getElementById('fxTo').value;
-  const {rate,custom}=getPairRate(from,to);
-  const converted=amount*rate;
+  const {mid,buy,sell,source}=getPairRates(from,to);
+  const activeRate=fxMode==='buy'?buy:(fxMode==='sell'?sell:mid);
+  const converted=amount*activeRate;
   const fromSym=CURRENCY_LABELS[from]||from;
   const toSym=CURRENCY_LABELS[to]||to;
+  const dp=activeRate<1?4:2;
 
-  document.getElementById('fxUnitRate').textContent=`1 ${fromSym} = ${formatMoney(rate,rate<1?4:2)} ${toSym}`;
+  document.getElementById('fxBuyRateText').textContent=`1 ${fromSym} = ${formatMoney(buy,buy<1?4:2)} ${toSym}`;
+  document.getElementById('fxSellRateText').textContent=`1 ${fromSym} = ${formatMoney(sell,sell<1?4:2)} ${toSym}`;
+  document.getElementById('fxBuyBox').classList.toggle('selected',fxMode==='buy');
+  document.getElementById('fxSellBox').classList.toggle('selected',fxMode==='sell');
+
+  document.getElementById('fxUnitRate').textContent=`1 ${fromSym} = ${formatMoney(activeRate,dp)} ${toSym}`;
+  document.getElementById('fxResultLabel').textContent=fxMode==='buy'?'المقابل بسعر الشراء (الصرافة كتشتري)':(fxMode==='sell'?'المقابل بسعر البيع (الصرافة كتبيع)':'المقابل الصافي (سعر السوق)');
   document.getElementById('fxResultValue').textContent=`${formatMoney(converted,2)} ${toSym}`;
-  document.getElementById('fxReverseRate').textContent=`1 ${toSym} = ${formatMoney(1/rate,4)} ${fromSym}`;
+  document.getElementById('fxReverseRate').textContent=`1 ${toSym} = ${formatMoney(1/activeRate,4)} ${fromSym}`;
 
   const badge=document.getElementById('fxStatusBadge');
   const meta=document.getElementById('fxUpdatedAt');
-  if(custom){
-    badge.textContent='سعر يدوي';
+  if(source==='board'){
+    badge.textContent='لوحة الصرافة';
     badge.className='fx-status offline';
-    meta.textContent='كتستعمل السعر اللي دخلتي بيدك';
+    meta.textContent='محسوب بأسعار الشراء والبيع اللي دخلتي';
+  }else if(source==='spread' && fxMode!=='mid'){
+    const pct=parseFloat(document.getElementById('fxSpreadPct').value)||0;
+    badge.textContent=`هامش ${pct}%`;
+    badge.className='fx-status offline';
+    meta.textContent=fxIsLive?`سعر مباشر (${fxLastUpdated}) ± هامش ${pct}%`:`سعر مرجعي (${fxLastUpdated}) ± هامش ${pct}%`;
   }else if(fxIsLive){
     badge.textContent='مباشر ✓';
     badge.className='fx-status';
-    meta.textContent=fxLastUpdated?`آخر تحديث: ${fxLastUpdated}`:'سعر الصرف المباشر';
+    meta.textContent=`آخر تحديث مباشر: ${fxLastUpdated}`;
   }else{
-    badge.textContent='محفوظ';
+    badge.textContent='مرجعي';
     badge.className='fx-status offline';
-    meta.textContent=fxLastUpdated?`آخر سعر محفوظ (${fxLastUpdated})`:'سعر احتياطي أوفلاين';
+    meta.textContent=`آخر سعر مرجعي محفوظ (${fxLastUpdated})`;
   }
 
   const table=document.getElementById('fxQuickTable');
   if(table){
     const steps=from==='MAD'?[10,50,100,200,500,1000]:[1,5,10,20,50,100,200,500];
-    table.innerHTML=steps.map(v=>`<div class="fx-table-row"><span>${v} ${fromSym}</span><strong>${formatMoney(v*rate,2)} ${toSym}</strong></div>`).join('');
+    table.innerHTML=steps.map(v=>`<div class="fx-table-row"><span>${v} ${fromSym}</span><strong>${formatMoney(v*activeRate,2)} ${toSym}</strong></div>`).join('');
   }
 }
 
@@ -515,7 +595,7 @@ async function fetchLiveRates(manual=false){
       fxIsLive=true;
       localStorage.setItem(FX_CACHE_KEY,JSON.stringify({rates:fxRatesEUR,updatedAt:fxLastUpdated}));
       convertCurrency();
-      if(manual)showToast('تم تحديث سعر الصرف ✓');
+      if(manual)showToast('تم تحديث سعر السوق المباشر ✓');
       return;
     }
   }catch(e){}
@@ -524,31 +604,39 @@ async function fetchLiveRates(manual=false){
   if(manual)showToast('تعذر التحديث، تم استعمال آخر سعر محفوظ');
 }
 
-function applyCustomRate(){
-  const val=parseFloat(document.getElementById('fxCustomRate').value);
-  if(!Number.isFinite(val)||val<=0){
-    showToast('دخل رقم صحيح لسعر الصرف');
+function applyBoardRates(){
+  const buyVal=parseFloat(document.getElementById('fxBoardBuy').value);
+  const sellVal=parseFloat(document.getElementById('fxBoardSell').value);
+  const validBuy=Number.isFinite(buyVal)&&buyVal>0?buyVal:0;
+  const validSell=Number.isFinite(sellVal)&&sellVal>0?sellVal:0;
+  if(!validBuy && !validSell){
+    showToast('دخل سعر الشراء أو البيع على الأقل');
     return;
   }
   const from=document.getElementById('fxFrom').value;
   const to=document.getElementById('fxTo').value;
-  const customMap=getCustomPairMap();
-  delete customMap[`${to}_${from}`];
-  customMap[`${from}_${to}`]=val;
-  localStorage.setItem(FX_CUSTOM_KEY,JSON.stringify(customMap));
-  convertCurrency();
-  showToast('تحفظ السعر اليدوي ✓');
+  const board=getBoardMap();
+  delete board[`${to}_${from}`];
+  board[`${from}_${to}`]={buy:validBuy,sell:validSell};
+  localStorage.setItem(FX_BOARD_KEY,JSON.stringify(board));
+  if(validBuy && fxMode==='mid')setFxMode('buy');
+  else if(validSell && fxMode==='mid')setFxMode('sell');
+  else convertCurrency();
+  showToast('تحفظت أسعار لوحة الصرافة ✓');
 }
 
 function resetToAutoRate(){
   const from=document.getElementById('fxFrom').value;
   const to=document.getElementById('fxTo').value;
-  const customMap=getCustomPairMap();
-  delete customMap[`${from}_${to}`];
-  delete customMap[`${to}_${from}`];
-  localStorage.setItem(FX_CUSTOM_KEY,JSON.stringify(customMap));
-  document.getElementById('fxCustomRate').value='';
-  convertCurrency();
+  const board=getBoardMap();
+  delete board[`${from}_${to}`];
+  delete board[`${to}_${from}`];
+  localStorage.setItem(FX_BOARD_KEY,JSON.stringify(board));
+  document.getElementById('fxBoardBuy').value='';
+  document.getElementById('fxBoardSell').value='';
+  document.getElementById('fxSpreadPct').value='0';
+  localStorage.setItem(FX_SPREAD_KEY,'0');
+  setFxMode('mid');
   showToast('رجعتي للسعر المباشر ✓');
 }
 
@@ -557,7 +645,8 @@ function copyFxResult(){
   const from=document.getElementById('fxFrom').value;
   const fromSym=CURRENCY_LABELS[from]||from;
   const resText=document.getElementById('fxResultValue').textContent;
-  const line=`${amount} ${fromSym} = ${resText}`;
+  const tag=fxMode==='buy'?' (شراء)':(fxMode==='sell'?' (بيع)':'');
+  const line=`${amount} ${fromSym} = ${resText}${tag}`;
   navigator.clipboard?.writeText(line).then(()=>showToast(`تم النسخ: ${line}`)).catch(()=>showToast(line));
 }
 
@@ -887,6 +976,7 @@ window.addEventListener('load',()=>{
   loadWifiConfig();
   loadSavedLocations();
   loadFxCache();
+  syncBoardInputs();
   renderQuickChips();
   convertCurrency();
   fetchLiveRates(false);
