@@ -10,7 +10,8 @@
 <link rel="icon" type="image/png" href="charafi-wifi-royal-icon.png">
 <title>CHARAFI WIFI ROYAL</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  /* CHARAFI CHANGE - FORCE SHOW */
+<style>
+/* CHARAFI CHANGE - FORCE SHOW */
 #home .home-grid{
   display:grid!important;
   grid-template-columns:repeat(2,minmax(0,1fr))!important;
@@ -26,7 +27,7 @@
   visibility:visible!important;
   order:3!important;
 }
-<style>
+
 :root{--bg:#090909;--gold:#ffc52e;--orange:#f97316;--border:#5b3b0a;--soft:#1b160b;--text:#fff;--muted:#b9b1a1;--ok:#22c55e}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at top,#29200c 0,#090909 42%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
@@ -140,14 +141,14 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     <h2>💱 صرف العملات (EUR ⇄ MAD)</h2>
     <div class="fx-rate-banner">
       <div>
-        <div class="fx-rate-main" id="fxUnitRate">1 EUR = 10.80 MAD</div>
+        <div class="fx-rate-main" id="fxUnitRate">1 € = 10.80 DH</div>
         <div class="fx-rate-meta" id="fxUpdatedAt">جاري التحقق من السعر...</div>
       </div>
       <span class="fx-status" id="fxStatusBadge">مباشر</span>
     </div>
 
     <div class="fx-card">
-      <label>المبلغ اللي بغيتي تحوّل</label>
+      <label for="fxAmount">المبلغ اللي بغيتي تحوّل</label>
       <div class="fx-row">
         <input id="fxAmount" class="fx-amount" type="number" inputmode="decimal" min="0" step="any" value="1" oninput="convertCurrency()">
         <select id="fxFrom" class="fx-select" onchange="onCurrencyPairChange()">
@@ -164,7 +165,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     </div>
 
     <div class="fx-card">
-      <label>العملة المقابلة</label>
+      <label for="fxTo">العملة المقابلة</label>
       <select id="fxTo" class="fx-select" onchange="onCurrencyPairChange()">
         <option value="MAD" selected>🇲🇦 MAD (DH)</option>
         <option value="EUR">🇪🇺 EUR (€)</option>
@@ -188,7 +189,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 
     <details class="wifi-edit-box">
       <summary>⚙️ تعديل سعر الصرف يدوياً (حسب الصرافة)</summary>
-      <label style="display:block;margin-top:8px">شحال كتساوي 1 وحدة من العملة الأولى بالعملة الثانية؟</label>
+      <label for="fxCustomRate" style="display:block;margin-top:8px">شحال كتساوي 1 وحدة من العملة الأولى بالعملة الثانية؟</label>
       <input id="fxCustomRate" type="number" inputmode="decimal" step="any" placeholder="مثال: 10.75">
       <div class="btn-row">
         <button type="button" class="btn" onclick="applyCustomRate()">حفظ السعر اليدوي</button>
