@@ -154,6 +154,21 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .scan-page-tools button.del{background:#7f1d1d;border-color:#991b1b;color:#fff}
 .scan-empty{background:#120e07;border:1px dashed #5b3b0a;border-radius:14px;padding:20px 12px;text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 
+/* === CHARAFI CONTACTS (Quick Call + WhatsApp) === */
+.ct-filter-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:6px 0 10px}
+.ct-chip{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.ct-chip.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
+.ct-card{background:#151109;border:1px solid #6b4a12;border-radius:16px;padding:12px;margin:9px 0}
+.ct-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ct-name{font-size:15.5px;font-weight:900;color:var(--gold)}
+.ct-role{font-size:11.5px;color:#ffe4a0;margin-top:2px}
+.ct-phone{font-size:13.5px;font-weight:800;color:#fff;direction:ltr;unicode-bidi:embed;margin-top:5px;text-align:right}
+.ct-cat{font-size:11px;padding:3px 9px;border-radius:999px;background:#241a08;border:1px solid #7c5814;color:#ffe4a0;white-space:nowrap}
+.ct-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin-top:10px}
+.ct-call-btn{border:0;border-radius:11px;padding:9px 10px;background:linear-gradient(135deg,#ffcf45,#e88b09);color:#171006;font-weight:900;font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.ct-wa-btn{border:0;border-radius:11px;padding:9px 10px;background:#16a34a;color:#fff;font-weight:900;font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.ct-del-btn{border:0;border-radius:11px;padding:9px 10px;background:#7f1d1d;color:#fff;font-weight:800;font-size:12px}
+
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#1b1408;border:1px solid var(--gold);color:#ffe4a0;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:10000;box-shadow:0 8px 24px #000c}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(min-width:520px){.social-grid{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -176,7 +191,43 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     <button type="button" class="tile" onclick="showPage('currency')"><span class="emoji">💱</span><small>CHARAFI CHANGE</small></button>
     <button type="button" class="tile" onclick="showPage('passwords')"><span class="emoji">🔐</span><small>CHARAFI PASSWORDS</small></button>
     <button type="button" class="tile" onclick="showPage('scanner')"><span class="emoji">📄</span><small>CHARAFI SCANNER</small></button>
+    <button type="button" class="tile" onclick="showPage('contacts')"><span class="emoji">📞</span><small>CHARAFI CONTACTS</small></button>
     <button type="button" class="tile" onclick="showPage('social')"><span class="emoji">🌐</span><small>CHARAFI SOCIAL</small></button>
+  </div>
+</section>
+
+<!-- ================= PAGE: CHARAFI CONTACTS ================= -->
+<section id="contacts" class="page">
+  <button class="back" onclick="showPage('home')">→ رجوع</button>
+  <div class="panel">
+    <h2>📞 CHARAFI CONTACTS</h2>
+
+    <input id="ctSearch" placeholder="🔎 قلب بالاسم، الصفة أو الرقم..." oninput="renderContacts()">
+
+    <div class="ct-filter-row" id="ctCategoryChips">
+      <button type="button" class="ct-chip active" data-cat="ALL" onclick="setContactFilter('ALL')">الكل</button>
+      <button type="button" class="ct-chip" data-cat="🚨 طوارئ" onclick="setContactFilter('🚨 طوارئ')">🚨 طوارئ</button>
+      <button type="button" class="ct-chip" data-cat="💼 عمل وخدمة" onclick="setContactFilter('💼 عمل وخدمة')">💼 عمل وخدمة</button>
+      <button type="button" class="ct-chip" data-cat="👨‍👩‍👧 الأهل والأصدقاء" onclick="setContactFilter('👨‍👩‍👧 الأهل والأصدقاء')">👨‍👩‍👧 الأهل والأصدقاء</button>
+      <button type="button" class="ct-chip" data-cat="⭐ زبناء وخدمات" onclick="setContactFilter('⭐ زبناء وخدمات')">⭐ زبناء وخدمات</button>
+    </div>
+
+    <details class="wifi-edit-box">
+      <summary>➕ إضافة رقم مهم جديد</summary>
+      <input id="ctName" placeholder="الاسم أو اللقب (مثال: الميكانيكي، إدارة العمل...)">
+      <select id="ctCategory">
+        <option value="💼 عمل وخدمة">💼 عمل وخدمة</option>
+        <option value="🚨 طوارئ">🚨 طوارئ</option>
+        <option value="👨‍👩‍👧 الأهل والأصدقاء">👨‍👩‍👧 الأهل والأصدقاء</option>
+        <option value="⭐ زبناء وخدمات">⭐ زبناء وخدمات</option>
+      </select>
+      <input id="ctPhone" type="tel" placeholder="رقم الهاتف مع رمز الدولة (مثال: +34624047071 أو 0612345678)" style="direction:ltr;text-align:left">
+      <input id="ctNote" placeholder="ملاحظة قصيرة (اختياري)">
+      <textarea id="ctWaMsg" rows="2" placeholder="رسالة واتساب جاهزة عند الضغط على واتساب (اختياري)"></textarea>
+      <button type="button" class="btn" onclick="addContactEntry()">💾 حفظ الرقم</button>
+    </details>
+
+    <div id="contactsList" style="margin-top:10px"></div>
   </div>
 </section>
 
@@ -462,6 +513,7 @@ const FX_CACHE_KEY='charafi_fx_cache_v1';
 const FX_BOARD_KEY='charafi_fx_board_v1';
 const FX_SPREAD_KEY='charafi_fx_spread_v1';
 const VAULT_STORAGE_KEY='charafi_passwords_vault_v1';
+const CONTACTS_STORAGE_KEY='charafi_contacts_v1';
 
 let toastTimer=null;
 function showToast(msg){
@@ -491,6 +543,9 @@ function showPage(id){
   }
   if(id==='scanner'){
     renderScanPages();
+  }
+  if(id==='contacts'){
+    renderContacts();
   }
 }
 function refreshPage(){
@@ -550,6 +605,169 @@ function downloadQR(){
   const canvas=document.querySelector('#bigQR canvas'),img=document.querySelector('#bigQR img'),source=canvas?canvas.toDataURL('image/png'):img?.src;
   if(!source){alert('ما كاينش QR للتحميل');return}
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
+}
+
+/* ================= CHARAFI CONTACTS (CALL + WHATSAPP) ================= */
+const DEFAULT_CONTACTS=[
+  {id:1,name:'طوارئ إسبانيا العامة',category:'🚨 طوارئ',phone:'+34112',note:'إسعاف / شرطة / مطافئ',waMsg:''},
+  {id:2,name:'CHARAFI Direct / WhatsApp',category:'💼 عمل وخدمة',phone:'+34624047071',note:'رقم مباشر وواتساب',waMsg:'السلام عليكم'}
+];
+let activeContactFilter='ALL';
+
+function getStoredContacts(){
+  try{
+    const raw=localStorage.getItem(CONTACTS_STORAGE_KEY);
+    if(raw===null){
+      localStorage.setItem(CONTACTS_STORAGE_KEY,JSON.stringify(DEFAULT_CONTACTS));
+      return [...DEFAULT_CONTACTS];
+    }
+    const parsed=JSON.parse(raw);
+    return Array.isArray(parsed)?parsed:[];
+  }catch(e){return [...DEFAULT_CONTACTS]}
+}
+
+function setStoredContacts(list){
+  localStorage.setItem(CONTACTS_STORAGE_KEY,JSON.stringify(list));
+}
+
+function normalizePhoneForTel(raw){
+  const cleaned=String(raw||'').trim().replace(/[^\d+]/g,'');
+  return cleaned;
+}
+
+function normalizePhoneForWa(raw){
+  let digits=String(raw||'').replace(/\D/g,'');
+  if(digits.startsWith('00'))digits=digits.slice(2);
+  if(digits.length===9 && (digits.startsWith('6')||digits.startsWith('7'))){
+    digits='34'+digits;
+  }
+  return digits;
+}
+
+function setContactFilter(cat){
+  activeContactFilter=cat;
+  document.querySelectorAll('#ctCategoryChips .ct-chip').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.cat===cat);
+  });
+  renderContacts();
+}
+
+function addContactEntry(){
+  const name=document.getElementById('ctName').value.trim();
+  const category=document.getElementById('ctCategory').value;
+  const phone=document.getElementById('ctPhone').value.trim();
+  const note=document.getElementById('ctNote').value.trim();
+  const waMsg=document.getElementById('ctWaMsg').value.trim();
+
+  if(!name || !phone){
+    showToast('دخل الاسم ورقم الهاتف على الأقل');
+    return;
+  }
+  const list=getStoredContacts();
+  list.unshift({
+    id:Date.now(),
+    name,
+    category,
+    phone,
+    note,
+    waMsg
+  });
+  setStoredContacts(list);
+  document.getElementById('ctName').value='';
+  document.getElementById('ctPhone').value='';
+  document.getElementById('ctNote').value='';
+  document.getElementById('ctWaMsg').value='';
+  renderContacts();
+  showToast('تحفظ الرقم فـ CHARAFI CONTACTS 📞✓');
+}
+
+function deleteContactEntry(id){
+  if(!confirm('بغيتي تحذف هاد الرقم؟'))return;
+  const filtered=getStoredContacts().filter(c=>c.id!==id);
+  setStoredContacts(filtered);
+  renderContacts();
+  showToast('تم حذف الرقم');
+}
+
+function renderContacts(){
+  const container=document.getElementById('contactsList');
+  if(!container)return;
+  const q=(document.getElementById('ctSearch')?.value||'').trim().toLowerCase();
+  const list=getStoredContacts().filter(c=>{
+    const catOk=activeContactFilter==='ALL' || c.category===activeContactFilter;
+    const searchOk=!q ||
+      (c.name||'').toLowerCase().includes(q) ||
+      (c.phone||'').toLowerCase().includes(q) ||
+      (c.note||'').toLowerCase().includes(q) ||
+      (c.category||'').toLowerCase().includes(q);
+    return catOk && searchOk;
+  });
+
+  if(!list.length){
+    container.innerHTML='<p class="qr-hint">ما كاين حتى رقم مطابق. زيد رقم جديد من الفوق.</p>';
+    return;
+  }
+
+  container.innerHTML='';
+  list.forEach(c=>{
+    const card=document.createElement('div');
+    card.className='ct-card';
+
+    const top=document.createElement('div');
+    top.className='ct-top';
+
+    const info=document.createElement('div');
+    const nameEl=document.createElement('div');
+    nameEl.className='ct-name';
+    nameEl.textContent=c.name;
+    info.appendChild(nameEl);
+
+    if(c.note){
+      const noteEl=document.createElement('div');
+      noteEl.className='ct-role';
+      noteEl.textContent=c.note;
+      info.appendChild(noteEl);
+    }
+
+    const catEl=document.createElement('span');
+    catEl.className='ct-cat';
+    catEl.textContent=c.category||'📞 رقم';
+
+    top.append(info,catEl);
+
+    const phoneEl=document.createElement('div');
+    phoneEl.className='ct-phone';
+    phoneEl.textContent=c.phone;
+
+    const actions=document.createElement('div');
+    actions.className='ct-actions';
+
+    const telNum=normalizePhoneForTel(c.phone);
+    const callLink=document.createElement('a');
+    callLink.className='ct-call-btn';
+    callLink.href=`tel:${telNum}`;
+    callLink.textContent='📞 اتصال';
+
+    const waNum=normalizePhoneForWa(c.phone);
+    const waLink=document.createElement('a');
+    waLink.className='ct-wa-btn';
+    waLink.target='_blank';
+    waLink.rel='noopener noreferrer';
+    waLink.href=c.waMsg
+      ? `https://wa.me/${waNum}?text=${encodeURIComponent(c.waMsg)}`
+      : `https://wa.me/${waNum}`;
+    waLink.textContent='💬 واتساب';
+
+    const delBtn=document.createElement('button');
+    delBtn.type='button';
+    delBtn.className='ct-del-btn';
+    delBtn.textContent='🗑️';
+    delBtn.onclick=()=>deleteContactEntry(c.id);
+
+    actions.append(callLink,waLink,delBtn);
+    card.append(top,phoneEl,actions);
+    container.appendChild(card);
+  });
 }
 
 /* ================= CHARAFI PASSWORDS (AES-256-GCM + PBKDF2) ================= */
@@ -1638,6 +1856,7 @@ window.addEventListener('load',()=>{
   fetchLiveRates(false);
   refreshVaultScreenState();
   renderScanPages();
+  renderContacts();
 });
 </script>
 </body>
