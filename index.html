@@ -154,10 +154,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .scan-page-tools button.del{background:#7f1d1d;border-color:#991b1b;color:#fff}
 .scan-empty{background:#120e07;border:1px dashed #5b3b0a;border-radius:14px;padding:20px 12px;text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 
-/* === CHARAFI CONTACTS (Pick from Contacts + Call + WhatsApp) === */
-.ct-pick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.ct-pick-btn{background:linear-gradient(145deg,#241908,#120d06);border:1.5px solid #9a6b16;border-radius:14px;padding:12px 10px;color:var(--gold);font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center}
-.ct-pick-btn:active{transform:scale(.97);border-color:var(--gold)}
+/* === CHARAFI CONTACTS (Quick Call + WhatsApp) === */
 .ct-filter-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:6px 0 10px}
 .ct-chip{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}
 .ct-chip.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
@@ -205,13 +202,6 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
   <div class="panel">
     <h2>📞 CHARAFI CONTACTS</h2>
 
-    <input id="vcfFileInput" type="file" accept=".vcf,text/vcard" multiple style="display:none" onchange="handleVcfImport(this.files)">
-
-    <div class="ct-pick-grid">
-      <button type="button" class="ct-pick-btn" onclick="pickFromPhoneContacts()">📇 هز من جهات الاتصال</button>
-      <button type="button" class="ct-pick-btn" onclick="document.getElementById('vcfFileInput').click()">📥 استيراد ملف (.vcf)</button>
-    </div>
-
     <input id="ctSearch" placeholder="🔎 قلب بالاسم، الصفة أو الرقم..." oninput="renderContacts()">
 
     <div class="ct-filter-row" id="ctCategoryChips">
@@ -222,23 +212,22 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
       <button type="button" class="ct-chip" data-cat="⭐ زبناء وخدمات" onclick="setContactFilter('⭐ زبناء وخدمات')">⭐ زبناء وخدمات</button>
     </div>
 
-    <details class="wifi-edit-box" open>
+    <details class="wifi-edit-box">
       <summary>➕ إضافة رقم مهم جديد</summary>
-      <input id="ctName" placeholder="الاسم أو اللقب (كتعمر تلقائياً إلا هزيتي من الكونتاكت)">
+      <input id="ctName" placeholder="الاسم أو اللقب (مثال: الميكانيكي، إدارة العمل...)">
       <select id="ctCategory">
         <option value="💼 عمل وخدمة">💼 عمل وخدمة</option>
         <option value="🚨 طوارئ">🚨 طوارئ</option>
         <option value="👨‍👩‍👧 الأهل والأصدقاء">👨‍👩‍👧 الأهل والأصدقاء</option>
         <option value="⭐ زبناء وخدمات">⭐ زبناء وخدمات</option>
       </select>
-      <input id="ctPhone" type="tel" placeholder="رقم الهاتف (مثال: +34624047071)" style="direction:ltr;text-align:left" oninput="autoExtractPhonePaste(this)">
+      <input id="ctPhone" type="tel" placeholder="رقم الهاتف مع رمز الدولة (مثال: +34624047071 أو 0612345678)" style="direction:ltr;text-align:left">
       <input id="ctNote" placeholder="ملاحظة قصيرة (اختياري)">
       <textarea id="ctWaMsg" rows="2" placeholder="رسالة واتساب جاهزة عند الضغط على واتساب (اختياري)"></textarea>
       <button type="button" class="btn" onclick="addContactEntry()">💾 حفظ الرقم</button>
     </details>
 
     <div id="contactsList" style="margin-top:10px"></div>
-    <p class="qr-hint">إلا ما طلعش زر «هز من جهات الاتصال» فمتصفحك، فـ iPhone/Android تقدر تشارك الكونتاكت كـ <b>.vcf</b> وتختار «استيراد ملف (.vcf)» هنا.</p>
   </div>
 </section>
 
@@ -533,7 +522,7 @@ function showToast(msg){
   el.textContent=msg;
   el.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.classList.remove('show'),2400);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2200);
 }
 
 function showPage(id){
@@ -618,7 +607,7 @@ function downloadQR(){
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
 }
 
-/* ================= CHARAFI CONTACTS (PICK FROM CONTACTS + VCF + CALL + WA) ================= */
+/* ================= CHARAFI CONTACTS (CALL + WHATSAPP) ================= */
 const DEFAULT_CONTACTS=[
   {id:1,name:'طوارئ إسبانيا العامة',category:'🚨 طوارئ',phone:'+34112',note:'إسعاف / شرطة / مطافئ',waMsg:''},
   {id:2,name:'CHARAFI Direct / WhatsApp',category:'💼 عمل وخدمة',phone:'+34624047071',note:'رقم مباشر وواتساب',waMsg:'السلام عليكم'}
@@ -652,114 +641,6 @@ function normalizePhoneForWa(raw){
     digits='34'+digits;
   }
   return digits;
-}
-
-function autoExtractPhonePaste(inputEl){
-  const val=inputEl.value.trim();
-  const match=val.match(/(\+?\d[\d\s().-]{5,})/);
-  if(match && val.length>match[1].length+1){
-    inputEl.value=match[1].replace(/\s+/g,' ').trim();
-  }
-}
-
-async function pickFromPhoneContacts(){
-  const navContacts=navigator.contacts;
-  if(!navContacts || typeof navContacts.select!=='function'){
-    showToast('هاد المتصفح ما كيدعمش الاختيار المباشر؛ استعمل «استيراد ملف (.vcf)»');
-    return;
-  }
-  try{
-    const picked=await navContacts.select(['name','tel'],{multiple:true});
-    if(!picked || !picked.length)return;
-
-    if(picked.length===1){
-      const c=picked[0];
-      const name=(c.name && c.name[0]) ? c.name[0].trim() : '';
-      const tel=(c.tel && c.tel[0]) ? c.tel[0].trim() : '';
-      if(name)document.getElementById('ctName').value=name;
-      if(tel)document.getElementById('ctPhone').value=tel;
-      showToast(`تم اختيار ${name || tel} ✓`);
-      return;
-    }
-
-    const category=document.getElementById('ctCategory').value||'💼 عمل وخدمة';
-    const list=getStoredContacts();
-    let added=0;
-    picked.forEach(c=>{
-      const name=((c.name && c.name[0])||'رقم من الهاتف').trim();
-      const tel=((c.tel && c.tel[0])||'').trim();
-      if(tel){
-        list.unshift({id:Date.now()+Math.random(),name,category,phone:tel,note:'',waMsg:''});
-        added++;
-      }
-    });
-    if(added>0){
-      setStoredContacts(list);
-      renderContacts();
-      showToast(`تمت إضافة ${added} أرقام من جهات الاتصال ✓`);
-    }
-  }catch(e){
-    showToast('تم إلغاء الاختيار أو غير مدعوم فهاد المتصفح');
-  }
-}
-
-function parseVCardText(vcfText){
-  const unfolded=String(vcfText||'').replace(/\r\n[ \t]/g,'').replace(/\n[ \t]/g,'');
-  const cards=unfolded.split(/END:VCARD/i);
-  const results=[];
-  cards.forEach(card=>{
-    if(!/BEGIN:VCARD/i.test(card))return;
-    let name='';
-    const fnMatch=card.match(/^FN(?:;[^:\r\n]*)?:([^\r\n]+)/mi);
-    if(fnMatch){
-      name=fnMatch[1].trim();
-    }else{
-      const nMatch=card.match(/^N(?:;[^:\r\n]*)?:([^\r\n]+)/mi);
-      if(nMatch)name=nMatch[1].split(';').filter(Boolean).join(' ').trim();
-    }
-    const telMatches=[...card.matchAll(/^TEL(?:;[^:\r\n]*)?:([^\r\n]+)/gmi)];
-    telMatches.forEach(m=>{
-      const rawTel=m[1].replace(/tel:/i,'').trim();
-      if(rawTel){
-        results.push({
-          name:name||'جهة اتصال',
-          phone:rawTel
-        });
-      }
-    });
-  });
-  return results;
-}
-
-async function handleVcfImport(fileList){
-  if(!fileList || !fileList.length)return;
-  const category=document.getElementById('ctCategory').value||'💼 عمل وخدمة';
-  const list=getStoredContacts();
-  let totalAdded=0;
-
-  for(const file of Array.from(fileList)){
-    const text=await file.text();
-    const parsed=parseVCardText(text);
-    parsed.forEach(item=>{
-      list.unshift({
-        id:Date.now()+Math.random(),
-        name:item.name,
-        category,
-        phone:item.phone,
-        note:'',
-        waMsg:''
-      });
-      totalAdded++;
-    });
-  }
-  document.getElementById('vcfFileInput').value='';
-  if(totalAdded>0){
-    setStoredContacts(list);
-    renderContacts();
-    showToast(`تم استيراد ${totalAdded} أرقام بنجاح ✓`);
-  }else{
-    showToast('ما لقيناش أرقام فملف .vcf');
-  }
 }
 
 function setContactFilter(cat){
@@ -822,7 +703,7 @@ function renderContacts(){
   });
 
   if(!list.length){
-    container.innerHTML='<p class="qr-hint">ما كاين حتى رقم مطابق. هز من جهات الاتصال أو زيد رقم جديد من الفوق.</p>';
+    container.innerHTML='<p class="qr-hint">ما كاين حتى رقم مطابق. زيد رقم جديد من الفوق.</p>';
     return;
   }
 
@@ -993,4 +874,989 @@ async function unlockOrCreateVault(){
   try{
     const payload=JSON.parse(raw);
     const key=await deriveVaultKey(pass,b64ToBuf(payload.salt));
-    const decrypted=await decryptVaultData(key
+    const decrypted=await decryptVaultData(key,payload);
+    vaultEntries=Array.isArray(decrypted)?decrypted:[];
+    vaultKey={key,saltB64:payload.salt};
+    document.getElementById('vaultMasterInput').value='';
+    refreshVaultScreenState();
+    showToast('تم فتح الخزنة بنجاح 🔓');
+  }catch(e){
+    showToast('❌ كلمة السر الرئيسية غالطة');
+  }
+}
+
+function lockVault(){
+  vaultKey=null;
+  vaultEntries=[];
+  visibleSecrets.clear();
+  document.getElementById('vaultMasterInput').value='';
+  refreshVaultScreenState();
+  showToast('تم قفل الخزنة 🔐');
+}
+
+async function persistVault(){
+  if(!vaultKey)return;
+  const encrypted=await encryptVaultData(vaultKey.key,vaultKey.saltB64,vaultEntries);
+  localStorage.setItem(VAULT_STORAGE_KEY,encrypted);
+}
+
+function generateStrongPassword(){
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+  const rnd=crypto.getRandomValues(new Uint32Array(14));
+  let out='';
+  for(let i=0;i<rnd.length;i++)out+=chars[rnd[i]%chars.length];
+  document.getElementById('pwSecret').value=out;
+  showToast('تم توليد كلمة سر قوية 🎲');
+}
+
+async function addPasswordEntry(){
+  if(!vaultKey)return;
+  const title=document.getElementById('pwTitle').value.trim();
+  const category=document.getElementById('pwCategory').value;
+  const user=document.getElementById('pwUser').value.trim();
+  const secret=document.getElementById('pwSecret').value;
+  const note=document.getElementById('pwNote').value.trim();
+
+  if(!title || !secret){
+    showToast('كتب اسم التطبيق وكلمة السر على الأقل');
+    return;
+  }
+  vaultEntries.unshift({
+    id:Date.now(),
+    title,
+    category,
+    user,
+    secret,
+    note
+  });
+  await persistVault();
+  document.getElementById('pwTitle').value='';
+  document.getElementById('pwUser').value='';
+  document.getElementById('pwSecret').value='';
+  document.getElementById('pwNote').value='';
+  renderVaultList();
+  showToast('تحفظ الحساب وتشفّر بنجاح 🔐');
+}
+
+function toggleSecretVisibility(id){
+  if(visibleSecrets.has(id))visibleSecrets.delete(id);
+  else visibleSecrets.add(id);
+  renderVaultList();
+}
+
+function copyVaultText(text,label){
+  navigator.clipboard?.writeText(text).then(()=>showToast(`تم نسخ ${label} 📋`)).catch(()=>showToast(text));
+}
+
+async function deletePasswordEntry(id){
+  if(!confirm('بغيتي تحذف هاد الحساب نهائياً؟'))return;
+  vaultEntries=vaultEntries.filter(item=>item.id!==id);
+  visibleSecrets.delete(id);
+  await persistVault();
+  renderVaultList();
+  showToast('تم حذف الحساب');
+}
+
+function renderVaultList(){
+  const listEl=document.getElementById('vaultList');
+  const countEl=document.getElementById('vaultCountBadge');
+  if(!listEl)return;
+  if(countEl)countEl.textContent=String(vaultEntries.length);
+
+  const q=(document.getElementById('pwSearch')?.value||'').trim().toLowerCase();
+  const filtered=vaultEntries.filter(e=>
+    e.title.toLowerCase().includes(q) ||
+    (e.user||'').toLowerCase().includes(q) ||
+    (e.category||'').toLowerCase().includes(q)
+  );
+
+  if(!filtered.length){
+    listEl.innerHTML='<p class="qr-hint">ما كاين حتى حساب محفوظ هنا. زيد أول حساب ديالك الفوق.</p>';
+    return;
+  }
+
+  listEl.innerHTML='';
+  filtered.forEach(item=>{
+    const card=document.createElement('div');
+    card.className='pw-item';
+
+    const head=document.createElement('div');
+    head.className='pw-head';
+    const titleEl=document.createElement('div');
+    titleEl.className='pw-service';
+    titleEl.textContent=item.title;
+    const catEl=document.createElement('span');
+    catEl.className='pw-cat';
+    catEl.textContent=item.category||'🔑 أخرى';
+    head.append(titleEl,catEl);
+    card.appendChild(head);
+
+    if(item.user){
+      const userRow=document.createElement('div');
+      userRow.className='pw-field';
+      const userCode=document.createElement('code');
+      userCode.textContent=item.user;
+      const uBtns=document.createElement('div');
+      uBtns.className='pw-mini-actions';
+      const copyUBtn=document.createElement('button');
+      copyUBtn.type='button';
+      copyUBtn.className='pw-mini-btn';
+      copyUBtn.textContent='نسخ';
+      copyUBtn.onclick=()=>copyVaultText(item.user,'اسم المستخدم');
+      uBtns.appendChild(copyUBtn);
+      userRow.append(userCode,uBtns);
+      card.appendChild(userRow);
+    }
+
+    const passRow=document.createElement('div');
+    passRow.className='pw-field';
+    const passCode=document.createElement('code');
+    const isShown=visibleSecrets.has(item.id);
+    passCode.textContent=isShown?item.secret:'••••••••••••';
+
+    const pBtns=document.createElement('div');
+    pBtns.className='pw-mini-actions';
+
+    const eyeBtn=document.createElement('button');
+    eyeBtn.type='button';
+    eyeBtn.className='pw-mini-btn';
+    eyeBtn.textContent=isShown?'🙈':'👁️';
+    eyeBtn.onclick=()=>toggleSecretVisibility(item.id);
+
+    const copyPBtn=document.createElement('button');
+    copyPBtn.type='button';
+    copyPBtn.className='pw-mini-btn';
+    copyPBtn.textContent='نسخ';
+    copyPBtn.onclick=()=>copyVaultText(item.secret,'كلمة السر');
+
+    const delBtn=document.createElement('button');
+    delBtn.type='button';
+    delBtn.className='pw-mini-btn del';
+    delBtn.textContent='🗑️';
+    delBtn.onclick=()=>deletePasswordEntry(item.id);
+
+    pBtns.append(eyeBtn,copyPBtn,delBtn);
+    passRow.append(passCode,pBtns);
+    card.appendChild(passRow);
+
+    if(item.note){
+      const noteEl=document.createElement('div');
+      noteEl.className='pw-note';
+      noteEl.textContent=`📝 ${item.note}`;
+      card.appendChild(noteEl);
+    }
+
+    listEl.appendChild(card);
+  });
+}
+
+function exportEncryptedVault(){
+  const raw=localStorage.getItem(VAULT_STORAGE_KEY);
+  if(!raw){showToast('الخزنة خاوية');return}
+  const blob=new Blob([raw],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`CHARAFI-VAULT-BACKUP-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  showToast('تم تحميل النسخة المشفّرة 📤');
+}
+
+function resetVaultCompletely(){
+  if(!confirm('تحذير: غادي يتم مسح الخزنة وكاع كلمات السر اللي فيها نهائياً. واش متأكد؟'))return;
+  localStorage.removeItem(VAULT_STORAGE_KEY);
+  lockVault();
+  showToast('تم مسح الخزنة بالكامل');
+}
+
+/* ================= CHARAFI SCANNER (CAMERA TO PDF) ================= */
+let scannedPages=[];
+let activeScanFilter='doc';
+
+function setScanFilter(mode){
+  activeScanFilter=mode;
+  document.querySelectorAll('.scan-filter-btn').forEach(b=>{
+    b.classList.toggle('active',b.dataset.filter===mode);
+  });
+  reprocessAllScannedPages();
+}
+
+function processImageWithFilter(rawDataUrl,filterMode,rotationDeg=0){
+  return new Promise(resolve=>{
+    const img=new Image();
+    img.onload=()=>{
+      const maxDim=1650;
+      let w=img.width, h=img.height;
+      if(w>maxDim || h>maxDim){
+        const ratio=Math.min(maxDim/w,maxDim/h);
+        w=Math.round(w*ratio);
+        h=Math.round(h*ratio);
+      }
+      const swap=(rotationDeg%180)!==0;
+      const canvas=document.createElement('canvas');
+      canvas.width=swap?h:w;
+      canvas.height=swap?w:h;
+      const ctx=canvas.getContext('2d');
+
+      ctx.save();
+      ctx.translate(canvas.width/2,canvas.height/2);
+      ctx.rotate((rotationDeg*Math.PI)/180);
+      ctx.drawImage(img,-w/2,-h/2,w,h);
+      ctx.restore();
+
+      if(filterMode==='doc' || filterMode==='bw'){
+        const imgData=ctx.getImageData(0,0,canvas.width,canvas.height);
+        const d=imgData.data;
+        for(let i=0;i<d.length;i+=4){
+          const r=d[i],g=d[i+1],b=d[i+2];
+          if(filterMode==='bw'){
+            const gray=0.299*r+0.587*g+0.114*b;
+            const c=Math.min(255,Math.max(0,(gray-128)*1.55+136));
+            d[i]=d[i+1]=d[i+2]=c;
+          }else{
+            d[i]=Math.min(255,Math.max(0,(r-128)*1.28+135));
+            d[i+1]=Math.min(255,Math.max(0,(g-128)*1.28+135));
+            d[i+2]=Math.min(255,Math.max(0,(b-128)*1.28+135));
+          }
+        }
+        ctx.putImageData(imgData,0,0);
+      }
+
+      resolve({
+        dataUrl:canvas.toDataURL('image/jpeg',0.88),
+        width:canvas.width,
+        height:canvas.height
+      });
+    };
+    img.src=rawDataUrl;
+  });
+}
+
+async function handleScanFiles(fileList){
+  if(!fileList || !fileList.length)return;
+  showToast('جاري معالجة الصفحة...');
+  for(const file of Array.from(fileList)){
+    const rawDataUrl=await new Promise(res=>{
+      const reader=new FileReader();
+      reader.onload=e=>res(e.target.result);
+      reader.readAsDataURL(file);
+    });
+    const processed=await processImageWithFilter(rawDataUrl,activeScanFilter,0);
+    scannedPages.push({
+      id:Date.now()+Math.random(),
+      raw:rawDataUrl,
+      processed:processed.dataUrl,
+      width:processed.width,
+      height:processed.height,
+      rotation:0
+    });
+  }
+  document.getElementById('scanCameraInput').value='';
+  document.getElementById('scanGalleryInput').value='';
+  renderScanPages();
+  showToast(`تمت إضافة ${fileList.length} صفحة ✓`);
+}
+
+async function reprocessAllScannedPages(){
+  if(!scannedPages.length)return;
+  for(const page of scannedPages){
+    const processed=await processImageWithFilter(page.raw,activeScanFilter,page.rotation);
+    page.processed=processed.dataUrl;
+    page.width=processed.width;
+    page.height=processed.height;
+  }
+  renderScanPages();
+}
+
+async function rotateScanPage(idx){
+  const page=scannedPages[idx];
+  if(!page)return;
+  page.rotation=(page.rotation+90)%360;
+  const processed=await processImageWithFilter(page.raw,activeScanFilter,page.rotation);
+  page.processed=processed.dataUrl;
+  page.width=processed.width;
+  page.height=processed.height;
+  renderScanPages();
+}
+
+function moveScanPageUp(idx){
+  if(idx<=0)return;
+  const tmp=scannedPages[idx-1];
+  scannedPages[idx-1]=scannedPages[idx];
+  scannedPages[idx]=tmp;
+  renderScanPages();
+}
+
+function removeScanPage(idx){
+  scannedPages.splice(idx,1);
+  renderScanPages();
+}
+
+function clearScannedPages(){
+  if(!scannedPages.length)return;
+  scannedPages=[];
+  renderScanPages();
+  showToast('تم مسح جميع الصفحات');
+}
+
+function renderScanPages(){
+  const box=document.getElementById('scanPagesContainer');
+  if(!box)return;
+  if(!scannedPages.length){
+    box.innerHTML='<div class="scan-empty">📄 مازال ما صورتي حتى وثيقة.<br>ضغط على <b>تصوير بالكاميرا</b> أو <b>اختيار من الصور</b>.</div>';
+    return;
+  }
+  const grid=document.createElement('div');
+  grid.className='scan-pages-grid';
+  scannedPages.forEach((p,idx)=>{
+    const card=document.createElement('div');
+    card.className='scan-page-card';
+
+    const badge=document.createElement('span');
+    badge.className='scan-page-num';
+    badge.textContent=`صفحة ${idx+1}`;
+
+    const img=document.createElement('img');
+    img.src=p.processed;
+    img.alt=`صفحة ${idx+1}`;
+
+    const tools=document.createElement('div');
+    tools.className='scan-page-tools';
+
+    const rotBtn=document.createElement('button');
+    rotBtn.type='button';
+    rotBtn.textContent='🔄 تدوير';
+    rotBtn.onclick=()=>rotateScanPage(idx);
+
+    const upBtn=document.createElement('button');
+    upBtn.type='button';
+    upBtn.textContent='⬆️ تقديم';
+    upBtn.disabled=idx===0;
+    upBtn.onclick=()=>moveScanPageUp(idx);
+
+    const delBtn=document.createElement('button');
+    delBtn.type='button';
+    delBtn.className='del';
+    delBtn.textContent='🗑️';
+    delBtn.onclick=()=>removeScanPage(idx);
+
+    tools.append(rotBtn,upBtn,delBtn);
+    card.append(badge,img,tools);
+    grid.appendChild(card);
+  });
+  box.innerHTML='';
+  box.appendChild(grid);
+}
+
+function generateScannedPDF(){
+  if(!scannedPages.length){
+    showToast('صوّر وثيقة وحدة على الأقل قبل التحويل إلى PDF');
+    return;
+  }
+  const jsPDFClass=window.jspdf?.jsPDF;
+  if(!jsPDFClass){
+    alert('مكتبة PDF مازال ما تحملاتش، تأكد من الأنترنت وجرب مرة أخرى');
+    return;
+  }
+  const doc=new jsPDFClass({orientation:'p',unit:'mm',format:'a4',compress:true});
+  const pageW=doc.internal.pageSize.getWidth();
+  const pageH=doc.internal.pageSize.getHeight();
+  const margin=6;
+  const maxW=pageW-margin*2;
+  const maxH=pageH-margin*2;
+
+  scannedPages.forEach((p,idx)=>{
+    if(idx>0)doc.addPage();
+    const ratio=Math.min(maxW/p.width,maxH/p.height);
+    const drawW=p.width*ratio;
+    const drawH=p.height*ratio;
+    const x=(pageW-drawW)/2;
+    const y=(pageH-drawH)/2;
+    doc.addImage(p.processed,'JPEG',x,y,drawW,drawH,undefined,'FAST');
+  });
+
+  const rawName=(document.getElementById('pdfFileName').value.trim()||'CHARAFI-SCAN').replace(/[\\/:*?"<>|]/g,'-');
+  const fileName=rawName.toLowerCase().endsWith('.pdf')?rawName:`${rawName}.pdf`;
+  doc.save(fileName);
+  showToast(`تم تحميل ملف ${fileName} 📄✓`);
+}
+
+/* ================= CHARAFI CHANGE (EUR <-> MAD + BUY/SELL) ================= */
+const CURRENCY_LABELS={EUR:'€',MAD:'DH',USD:'$',GBP:'£'};
+let fxRatesEUR={EUR:1,MAD:10.9921,USD:1.085,GBP:0.85};
+let fxLastUpdated='2026-12-14';
+let fxIsLive=false;
+let fxMode='mid';
+
+function loadFxCache(){
+  try{
+    const raw=localStorage.getItem(FX_CACHE_KEY);
+    if(raw){
+      const parsed=JSON.parse(raw);
+      if(parsed?.rates && typeof parsed.rates.MAD==='number'){
+        fxRatesEUR={...fxRatesEUR,...parsed.rates};
+        fxLastUpdated=parsed.updatedAt||fxLastUpdated;
+      }
+    }
+    const savedSpread=localStorage.getItem(FX_SPREAD_KEY);
+    if(savedSpread!==null){
+      document.getElementById('fxSpreadPct').value=savedSpread;
+    }
+  }catch(e){}
+}
+
+function getBoardMap(){
+  try{return JSON.parse(localStorage.getItem(FX_BOARD_KEY)||'{}')||{}}
+  catch(e){return {}}
+}
+
+function saveSpreadSetting(){
+  const val=parseFloat(document.getElementById('fxSpreadPct').value);
+  const clean=Number.isFinite(val)&&val>=0?Math.min(25,val):0;
+  localStorage.setItem(FX_SPREAD_KEY,String(clean));
+  convertCurrency();
+}
+
+function setFxMode(mode){
+  fxMode=mode;
+  document.querySelectorAll('.fx-mode-btn').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.mode===mode);
+  });
+  convertCurrency();
+}
+
+function getPairRates(from,to){
+  if(from===to)return {mid:1,buy:1,sell:1,source:'auto'};
+  const rFrom=fxRatesEUR[from]||1;
+  const rTo=fxRatesEUR[to]||1;
+  const mid=rTo/rFrom;
+  const spreadPct=Math.max(0,parseFloat(document.getElementById('fxSpreadPct').value)||0);
+  let buy=mid*(1-spreadPct/100);
+  let sell=mid*(1+spreadPct/100);
+  let source=spreadPct>0?'spread':'auto';
+
+  const board=getBoardMap();
+  const key=`${from}_${to}`;
+  const revKey=`${to}_${from}`;
+  if(board[key]){
+    if(board[key].buy>0){buy=board[key].buy;source='board';}
+    if(board[key].sell>0){sell=board[key].sell;source='board';}
+  }else if(board[revKey]){
+    if(board[revKey].sell>0){buy=1/board[revKey].sell;source='board';}
+    if(board[revKey].buy>0){sell=1/board[revKey].buy;source='board';}
+  }
+  return {mid,buy,sell,source};
+}
+
+function formatMoney(val,decimals=2){
+  if(!Number.isFinite(val))return '0.00';
+  return val.toLocaleString('en-US',{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
+}
+
+function onCurrencyPairChange(){
+  const from=document.getElementById('fxFrom').value;
+  const to=document.getElementById('fxTo').value;
+  if(from===to){
+    document.getElementById('fxTo').value=from==='EUR'?'MAD':'EUR';
+  }
+  syncBoardInputs();
+  renderQuickChips();
+  convertCurrency();
+}
+
+function syncBoardInputs(){
+  const from=document.getElementById('fxFrom').value;
+  const to=document.getElementById('fxTo').value;
+  const entry=getBoardMap()[`${from}_${to}`];
+  document.getElementById('fxBoardBuy').value=entry?.buy?entry.buy:'';
+  document.getElementById('fxBoardSell').value=entry?.sell?entry.sell:'';
+}
+
+function swapCurrencies(){
+  const fromEl=document.getElementById('fxFrom');
+  const toEl=document.getElementById('fxTo');
+  const tmp=fromEl.value;
+  fromEl.value=toEl.value;
+  toEl.value=tmp;
+  syncBoardInputs();
+  renderQuickChips();
+  convertCurrency();
+}
+
+function renderQuickChips(){
+  const from=document.getElementById('fxFrom').value;
+  const sym=CURRENCY_LABELS[from]||from;
+  const presets=from==='MAD'?[10,50,100,200,500,1000]:[1,10,20,50,100,500];
+  const box=document.getElementById('fxQuickChips');
+  if(!box)return;
+  box.innerHTML='';
+  presets.forEach(num=>{
+    const btn=document.createElement('button');
+    btn.type='button';
+    btn.className='fx-chip';
+    btn.textContent=`${num} ${sym}`;
+    btn.onclick=()=>{
+      document.getElementById('fxAmount').value=num;
+      convertCurrency();
+    };
+    box.appendChild(btn);
+  });
+}
+
+function convertCurrency(){
+  const amountRaw=parseFloat(document.getElementById('fxAmount').value);
+  const amount=Number.isFinite(amountRaw)&&amountRaw>=0?amountRaw:0;
+  const from=document.getElementById('fxFrom').value;
+  const to=document.getElementById('fxTo').value;
+  const {mid,buy,sell,source}=getPairRates(from,to);
+  const activeRate=fxMode==='buy'?buy:(fxMode==='sell'?sell:mid);
+  const converted=amount*activeRate;
+  const fromSym=CURRENCY_LABELS[from]||from;
+  const toSym=CURRENCY_LABELS[to]||to;
+  const dp=activeRate<1?4:2;
+
+  document.getElementById('fxBuyRateText').textContent=`1 ${fromSym} = ${formatMoney(buy,buy<1?4:2)} ${toSym}`;
+  document.getElementById('fxSellRateText').textContent=`1 ${fromSym} = ${formatMoney(sell,sell<1?4:2)} ${toSym}`;
+  document.getElementById('fxBuyBox').classList.toggle('selected',fxMode==='buy');
+  document.getElementById('fxSellBox').classList.toggle('selected',fxMode==='sell');
+
+  document.getElementById('fxUnitRate').textContent=`1 ${fromSym} = ${formatMoney(activeRate,dp)} ${toSym}`;
+  document.getElementById('fxResultLabel').textContent=fxMode==='buy'?'المقابل بسعر الشراء (الصرافة كتشتري)':(fxMode==='sell'?'المقابل بسعر البيع (الصرافة كتبيع)':'المقابل الصافي (سعر السوق)');
+  document.getElementById('fxResultValue').textContent=`${formatMoney(converted,2)} ${toSym}`;
+  document.getElementById('fxReverseRate').textContent=`1 ${toSym} = ${formatMoney(1/activeRate,4)} ${fromSym}`;
+
+  const badge=document.getElementById('fxStatusBadge');
+  const meta=document.getElementById('fxUpdatedAt');
+  if(source==='board'){
+    badge.textContent='لوحة الصرافة';
+    badge.className='fx-status offline';
+    meta.textContent='محسوب بأسعار الشراء والبيع اللي دخلتي';
+  }else if(source==='spread' && fxMode!=='mid'){
+    const pct=parseFloat(document.getElementById('fxSpreadPct').value)||0;
+    badge.textContent=`هامش ${pct}%`;
+    badge.className='fx-status offline';
+    meta.textContent=fxIsLive?`سعر مباشر (${fxLastUpdated}) ± هامش ${pct}%`:`سعر مرجعي (${fxLastUpdated}) ± هامش ${pct}%`;
+  }else if(fxIsLive){
+    badge.textContent='مباشر ✓';
+    badge.className='fx-status';
+    meta.textContent=`آخر تحديث مباشر: ${fxLastUpdated}`;
+  }else{
+    badge.textContent='مرجعي';
+    badge.className='fx-status offline';
+    meta.textContent=`آخر سعر مرجعي محفوظ (${fxLastUpdated})`;
+  }
+
+  const table=document.getElementById('fxQuickTable');
+  if(table){
+    const steps=from==='MAD'?[10,50,100,200,500,1000]:[1,5,10,20,50,100,200,500];
+    table.innerHTML=steps.map(v=>`<div class="fx-table-row"><span>${v} ${fromSym}</span><strong>${formatMoney(v*activeRate,2)} ${toSym}</strong></div>`).join('');
+  }
+}
+
+async function fetchLiveRates(manual=false){
+  try{
+    const res=await fetch('https://open.er-api.com/v6/latest/EUR');
+    const data=await res.json();
+    if(data?.result==='success' && data.rates?.MAD){
+      fxRatesEUR={
+        EUR:1,
+        MAD:Number(data.rates.MAD),
+        USD:Number(data.rates.USD)||fxRatesEUR.USD,
+        GBP:Number(data.rates.GBP)||fxRatesEUR.GBP
+      };
+      const now=new Date();
+      fxLastUpdated=now.toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'});
+      fxIsLive=true;
+      localStorage.setItem(FX_CACHE_KEY,JSON.stringify({rates:fxRatesEUR,updatedAt:fxLastUpdated}));
+      convertCurrency();
+      if(manual)showToast('تم تحديث سعر السوق المباشر ✓');
+      return;
+    }
+  }catch(e){}
+  fxIsLive=false;
+  convertCurrency();
+  if(manual)showToast('تعذر التحديث، تم استعمال آخر سعر محفوظ');
+}
+
+function applyBoardRates(){
+  const buyVal=parseFloat(document.getElementById('fxBoardBuy').value);
+  const sellVal=parseFloat(document.getElementById('fxBoardSell').value);
+  const validBuy=Number.isFinite(buyVal)&&buyVal>0?buyVal:0;
+  const validSell=Number.isFinite(sellVal)&&sellVal>0?sellVal:0;
+  if(!validBuy && !validSell){
+    showToast('دخل سعر الشراء أو البيع على الأقل');
+    return;
+  }
+  const from=document.getElementById('fxFrom').value;
+  const to=document.getElementById('fxTo').value;
+  const board=getBoardMap();
+  delete board[`${to}_${from}`];
+  board[`${from}_${to}`]={buy:validBuy,sell:validSell};
+  localStorage.setItem(FX_BOARD_KEY,JSON.stringify(board));
+  if(validBuy && fxMode==='mid')setFxMode('buy');
+  else if(validSell && fxMode==='mid')setFxMode('sell');
+  else convertCurrency();
+  showToast('تحفظت أسعار لوحة الصرافة ✓');
+}
+
+function resetToAutoRate(){
+  const from=document.getElementById('fxFrom').value;
+  const to=document.getElementById('fxTo').value;
+  const board=getBoardMap();
+  delete board[`${from}_${to}`];
+  delete board[`${to}_${from}`];
+  localStorage.setItem(FX_BOARD_KEY,JSON.stringify(board));
+  document.getElementById('fxBoardBuy').value='';
+  document.getElementById('fxBoardSell').value='';
+  document.getElementById('fxSpreadPct').value='0';
+  localStorage.setItem(FX_SPREAD_KEY,'0');
+  setFxMode('mid');
+  showToast('رجعتي للسعر المباشر ✓');
+}
+
+function copyFxResult(){
+  const amount=document.getElementById('fxAmount').value||'0';
+  const from=document.getElementById('fxFrom').value;
+  const fromSym=CURRENCY_LABELS[from]||from;
+  const resText=document.getElementById('fxResultValue').textContent;
+  const tag=fxMode==='buy'?' (شراء)':(fxMode==='sell'?' (بيع)':'');
+  const line=`${amount} ${fromSym} = ${resText}${tag}`;
+  navigator.clipboard?.writeText(line).then(()=>showToast(`تم النسخ: ${line}`)).catch(()=>showToast(line));
+}
+
+/* ================= CHARAFI LOCATIONS (GOOGLE MAPS STYLE) ================= */
+let map=null, selectedMarker=null, myMarker=null, routeLayer=null;
+let selectedPlace=null, myCoords=null, lastRouteDest=null;
+
+function getStoredLocations(){
+  let list=[];
+  try{
+    list=JSON.parse(localStorage.getItem(LOC_STORAGE_KEY)||'[]');
+    if(!list.length){
+      const legacy=JSON.parse(localStorage.getItem(LEGACY_LOC_KEY)||'[]');
+      if(Array.isArray(legacy)&&legacy.length){
+        list=legacy;
+        localStorage.setItem(LOC_STORAGE_KEY,JSON.stringify(list));
+      }
+    }
+  }catch(e){list=[]}
+  return Array.isArray(list)?list:[];
+}
+
+function setStoredLocations(list){
+  localStorage.setItem(LOC_STORAGE_KEY,JSON.stringify(list));
+  localStorage.setItem(LEGACY_LOC_KEY,JSON.stringify(list));
+}
+
+function initMap(){
+  if(map)return;
+  const startLat=41.6488, startLon=-0.8891;
+  map=L.map('map').setView([startLat,startLon],12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,
+    attribution:'&copy; OpenStreetMap'
+  }).addTo(map);
+
+  map.on('click',async e=>{
+    const customName=document.getElementById('customPlaceName').value.trim();
+    selectedPlace={
+      lat:e.latlng.lat,
+      lon:e.latlng.lng,
+      name:customName||'مكان محدد على الخريطة'
+    };
+    setSelectedMarker([e.latlng.lat,e.latlng.lng],selectedPlace.name);
+    if(!customName){
+      await getPlaceName(e.latlng.lat,e.latlng.lng);
+    }
+  });
+
+  renderSavedMarkersOnMap();
+  fetchCurrentCoords(false);
+}
+
+function renderSavedMarkersOnMap(){
+  if(!map)return;
+  getStoredLocations().forEach(p=>{
+    L.circleMarker([p.lat,p.lon],{
+      radius:7,
+      color:'#171006',
+      weight:2,
+      fillColor:'#ffc52e',
+      fillOpacity:0.95
+    }).addTo(map).bindPopup(`⭐ <b>${escapeHtml(p.name)}</b>`);
+  });
+}
+
+function setSelectedMarker(position,label=''){
+  if(!map)return;
+  if(selectedMarker)map.removeLayer(selectedMarker);
+  selectedMarker=L.marker(position).addTo(map);
+  if(label)selectedMarker.bindPopup(escapeHtml(label)).openPopup();
+}
+
+async function getPlaceName(lat,lon){
+  try{
+    const res=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
+    const data=await res.json();
+    if(data?.display_name && selectedPlace){
+      selectedPlace.name=data.display_name;
+      if(selectedMarker)selectedMarker.bindPopup(escapeHtml(data.display_name)).openPopup();
+    }
+  }catch(e){}
+}
+
+async function searchPlace(){
+  const query=document.getElementById('placeSearch').value.trim();
+  const box=document.getElementById('searchResults');
+  if(!query){alert('كتب اسم المدينة أو المكان اللي كتقلب عليه');return}
+  box.innerHTML='<p class="qr-hint">جاري البحث...</p>';
+  try{
+    const res=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&q=${encodeURIComponent(query)}`);
+    const results=await res.json();
+    if(!results.length){
+      box.innerHTML='<p class="qr-hint">ما لقيناش هاد المكان، جرب سمية أخرى.</p>';
+      return;
+    }
+    box.innerHTML='';
+    results.forEach((place,idx)=>{
+      const lat=parseFloat(place.lat), lon=parseFloat(place.lon);
+      const row=document.createElement('div');
+      row.className='search-hit';
+      const title=document.createElement('span');
+      title.textContent=place.display_name;
+      const pickBtn=document.createElement('button');
+      pickBtn.textContent='اختيار + طريق';
+      pickBtn.onclick=()=>{
+        selectedPlace={lat,lon,name:place.display_name};
+        map.setView([lat,lon],15);
+        setSelectedMarker([lat,lon],place.display_name);
+        drawRealRoute(lat,lon,place.display_name);
+      };
+      row.append(title,pickBtn);
+      box.appendChild(row);
+      if(idx===0){
+        selectedPlace={lat,lon,name:place.display_name};
+        map.setView([lat,lon],15);
+        setSelectedMarker([lat,lon],place.display_name);
+      }
+    });
+  }catch(e){
+    box.innerHTML='<p class="qr-hint">وقع مشكل في الاتصال بالبحث.</p>';
+  }
+}
+
+function fetchCurrentCoords(withRoute=false){
+  return new Promise(resolve=>{
+    if(!navigator.geolocation){
+      if(withRoute)alert('الموقع الجغرافي غير متوفر فهاد الجهاز');
+      resolve(null);
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(async pos=>{
+      const lat=pos.coords.latitude, lon=pos.coords.longitude;
+      myCoords={lat,lon};
+      if(map){
+        if(myMarker)map.removeLayer(myMarker);
+        myMarker=L.circleMarker([lat,lon],{
+          radius:9,
+          color:'#ffffff',
+          weight:2.5,
+          fillColor:'#3b82f6',
+          fillOpacity:1
+        }).addTo(map).bindPopup('📍 موقعي الحالي');
+        map.setView([lat,lon],14);
+      }
+      if(withRoute && selectedPlace){
+        await drawRealRoute(selectedPlace.lat,selectedPlace.lon,selectedPlace.name);
+      }
+      resolve(myCoords);
+    },()=>{
+      if(withRoute)alert('فعل الموقع الجغرافي (GPS) باش نحسب ليك الطريق من بلاصتك');
+      resolve(null);
+    },{enableHighAccuracy:true,timeout:10000});
+  });
+}
+
+async function myLocation(drawRouteIfPossible=false){
+  const coords=await fetchCurrentCoords(drawRouteIfPossible);
+  if(coords && !drawRouteIfPossible){
+    selectedPlace={lat:coords.lat,lon:coords.lon,name:'موقعي الحالي'};
+    setSelectedMarker([coords.lat,coords.lon],'موقعي الحالي');
+    await getPlaceName(coords.lat,coords.lon);
+  }
+}
+
+async function routeToSelectedPlace(){
+  if(!selectedPlace){
+    alert('اختار بلاصة من الخريطة أو من البحث أو من الأماكن المحفوظة أولا');
+    return;
+  }
+  await drawRealRoute(selectedPlace.lat,selectedPlace.lon,selectedPlace.name);
+}
+
+async function drawRealRoute(destLat,destLon,destName='الوجهة'){
+  initMap();
+  if(!myCoords){
+    await fetchCurrentCoords(false);
+  }
+  const start=myCoords || map.getCenter();
+  const mode=document.getElementById('travelMode').value||'driving';
+  const osrmProfile=mode==='walking'?'foot':(mode==='cycling'?'bike':'driving');
+  lastRouteDest={lat:destLat,lon:destLon,name:destName};
+
+  const gmapsMode=mode==='walking'?'walking':(mode==='cycling'?'bicycling':'driving');
+  const gmapsUrl=`https://www.google.com/maps/dir/?api=1&origin=${start.lat},${start.lng ?? start.lon}&destination=${destLat},${destLon}&travelmode=${gmapsMode}`;
+  document.getElementById('openGoogleMapsLink').href=gmapsUrl;
+  document.getElementById('routeDestText').textContent=`🧭 الطريق إلى: ${destName}`;
+  document.getElementById('routeBox').classList.add('show');
+  document.getElementById('routeDist').textContent='...';
+  document.getElementById('routeTime').textContent='...';
+
+  try{
+    const sLon=start.lng ?? start.lon;
+    const url=`https://router.project-osrm.org/route/v1/${osrmProfile}/${sLon},${start.lat};${destLon},${destLat}?overview=full&geometries=geojson`;
+    const res=await fetch(url);
+    const data=await res.json();
+    if(data.code==='Ok' && data.routes?.length){
+      const route=data.routes[0];
+      const coords=route.geometry.coordinates.map(([lon,lat])=>[lat,lon]);
+      if(routeLayer)map.removeLayer(routeLayer);
+      routeLayer=L.polyline(coords,{
+        color:'#ffc52e',
+        weight:6,
+        opacity:0.92
+      }).addTo(map);
+      map.fitBounds(routeLayer.getBounds(),{padding:[28,28]});
+
+      const km=(route.distance/1000).toFixed(route.distance>=10000?0:1);
+      const totalMins=Math.max(1,Math.round(route.duration/60));
+      const hrs=Math.floor(totalMins/60);
+      const mins=totalMins%60;
+      const timeStr=hrs>0?`${hrs} س و ${mins} د`:`${mins} دقيقة`;
+
+      document.getElementById('routeDist').textContent=`${km} km`;
+      document.getElementById('routeTime').textContent=timeStr;
+    }else{
+      document.getElementById('routeDist').textContent='غير متوفر';
+      document.getElementById('routeTime').textContent='استعمل Google Maps';
+    }
+  }catch(e){
+    document.getElementById('routeDist').textContent='خطأ في الشبكة';
+    document.getElementById('routeTime').textContent='استعمل Google Maps';
+  }
+}
+
+function clearRoute(){
+  if(routeLayer && map){map.removeLayer(routeLayer);routeLayer=null}
+  lastRouteDest=null;
+  document.getElementById('routeBox').classList.remove('show');
+}
+
+function saveCurrentLocation(){
+  if(!selectedPlace){
+    alert('حدد بلاصة على الخريطة أو قلب عليها أولا');
+    return;
+  }
+  const customInput=document.getElementById('customPlaceName');
+  const finalName=(customInput.value.trim()||selectedPlace.name||'مكان محفوظ').trim();
+  const locations=getStoredLocations();
+  locations.unshift({
+    id:Date.now(),
+    name:finalName,
+    lat:selectedPlace.lat,
+    lon:selectedPlace.lon
+  });
+  setStoredLocations(locations);
+  customInput.value='';
+  renderSavedMarkersOnMap();
+  loadSavedLocations();
+  alert('تحفظت البلاصة ديالك وبقات محفوظة ⭐');
+}
+
+function loadSavedLocations(){
+  const container=document.getElementById('savedLocations');
+  if(!container)return;
+  const locations=getStoredLocations();
+  container.innerHTML='';
+  if(!locations.length){
+    container.innerHTML='<p style="color:#aaa;text-align:center;font-size:13px">مازال ما حفظتي حتى بلاصة. قلب أو ضغط على الخريطة وحفظها.</p>';
+    return;
+  }
+  locations.forEach(place=>{
+    const item=document.createElement('div');
+    item.className='saved-item';
+
+    const top=document.createElement('div');
+    top.className='saved-top';
+    const info=document.createElement('div');
+    const title=document.createElement('div');
+    title.className='saved-title';
+    title.textContent=`⭐ ${place.name}`;
+    const coords=document.createElement('div');
+    coords.className='saved-coords';
+    coords.textContent=`${Number(place.lat).toFixed(5)}, ${Number(place.lon).toFixed(5)}`;
+    info.append(title,coords);
+    top.append(info);
+
+    const actions=document.createElement('div');
+    actions.className='saved-actions';
+
+    const routeBtn=document.createElement('button');
+    routeBtn.className='route-btn';
+    routeBtn.textContent='🧭 الطريق';
+    routeBtn.onclick=()=>{
+      showPage('locations');
+      selectedPlace={lat:place.lat,lon:place.lon,name:place.name};
+      setTimeout(()=>{
+        map.setView([place.lat,place.lon],15);
+        setSelectedMarker([place.lat,place.lon],place.name);
+        drawRealRoute(place.lat,place.lon,place.name);
+      },250);
+    };
+
+    const gmapsBtn=document.createElement('a');
+    gmapsBtn.className='gmaps-btn';
+    gmapsBtn.textContent='Google Maps';
+    gmapsBtn.target='_blank';
+    gmapsBtn.rel='noopener noreferrer';
+    gmapsBtn.href=`https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}`;
+
+    const removeBtn=document.createElement('button');
+    removeBtn.className='delete';
+    removeBtn.textContent='حذف';
+    removeBtn.onclick=()=>deleteLocation(place.id);
+
+    actions.append(routeBtn,gmapsBtn,removeBtn);
+    item.append(top,actions);
+    container.appendChild(item);
+  });
+}
+
+function deleteLocation(id){
+  const filtered=getStoredLocations().filter(p=>p.id!==id);
+  setStoredLocations(filtered);
+  loadSavedLocations();
+}
+
+function escapeHtml(str){
+  return String(str)
+    .replaceAll('&','&amp;')
+    .replaceAll('<','&lt;')
+    .replaceAll('>','&gt;')
+    .replaceAll('"','&quot;');
+}
+
+window.addEventListener('load',()=>{
+  loadWifiConfig();
+  loadSavedLocations();
+  loadFxCache();
+  syncBoardInputs();
+  renderQuickChips();
+  convertCurrency();
+  fetchLiveRates(false);
+  refreshVaultScreenState();
+  renderScanPages();
+  renderContacts();
+});
+</script>
+</body>
+</html>
