@@ -87,6 +87,23 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .wx-metric-box{background:#120e07;border:1px solid #5b3b0a;border-radius:12px;padding:9px 8px;text-align:center}
 .wx-metric-lbl{font-size:11px;color:var(--muted)}
 .wx-metric-val{font-size:13.5px;font-weight:900;color:var(--gold);margin-top:3px;direction:ltr;unicode-bidi:embed}
+.wx-day-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+.wx-day-tab{border:1px solid #6b4a12;background:#141008;color:#ffe4a0;border-radius:11px;padding:9px 8px;font-size:12px;font-weight:800}
+.wx-day-tab.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
+.wx-hourly-strip{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;margin-top:6px}
+.wx-hour-card{min-width:78px;background:#141008;border:1px solid #5b3b0a;border-radius:14px;padding:10px 7px;text-align:center;flex-shrink:0}
+.wx-hour-card.now{border-color:var(--gold);background:linear-gradient(145deg,#241907,#120d05)}
+.wx-hour-time{font-size:12px;font-weight:900;color:#ffe4a0;direction:ltr;unicode-bidi:embed}
+.wx-hour-icon{font-size:22px;margin:5px 0}
+.wx-hour-temp{font-size:15px;font-weight:900;color:#fff;direction:ltr;unicode-bidi:embed}
+.wx-hour-rain{font-size:10.5px;color:#60a5fa;font-weight:800;margin-top:3px;direction:ltr;unicode-bidi:embed}
+.wx-hourly-table{display:grid;gap:5px;max-height:300px;overflow-y:auto;padding-left:2px}
+.wx-hour-row{display:grid;grid-template-columns:56px 28px 1fr 56px 54px;align-items:center;gap:6px;background:#151109;border:1px solid #422c08;border-radius:10px;padding:7px 9px;font-size:12px}
+.wx-hour-row.now{border-color:var(--gold);background:#211707}
+.wx-hour-row .h-time{font-weight:900;color:var(--gold);direction:ltr;text-align:left}
+.wx-hour-row .h-desc{color:#ffe4a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx-hour-row .h-pop{color:#60a5fa;font-weight:800;direction:ltr;text-align:left}
+.wx-hour-row .h-t{font-weight:900;color:#fff;direction:ltr;text-align:left}
 .wx-days-list{display:grid;gap:7px;margin-top:10px}
 .wx-day-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#151109;border:1px solid #5b3b0a;border-radius:12px;padding:10px 12px;font-size:13px}
 .wx-day-name{font-weight:800;color:#ffe4a0;min-width:85px}
@@ -195,7 +212,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 <section id="weather" class="page">
   <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
   <div class="panel">
-    <h2>🌤️ طقس إسبانيا المباشر</h2>
+    <h2>🌤️ طقس إسبانيا المباشر (24 ساعة)</h2>
 
     <div class="wx-cities-bar" id="wxQuickCities">
       <button type="button" class="wx-city-chip active" data-city="Zaragoza" onclick="selectSpainCity('Zaragoza',41.6488,-0.8891,'سرقسطة (Zaragoza)')">سرقسطة</button>
@@ -241,6 +258,14 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
         </div>
       </div>
     </div>
+
+    <h3>🕒 طقس النهار كامل (24 ساعة: 00h → 23h)</h3>
+    <div class="wx-day-tabs">
+      <button type="button" class="wx-day-tab active" id="wxDayTabToday" onclick="switchHourlyDay(0)">اليوم (24 ساعة)</button>
+      <button type="button" class="wx-day-tab" id="wxDayTabTomorrow" onclick="switchHourlyDay(1)">غداً (24 ساعة)</button>
+    </div>
+    <div id="wxHourlyStrip" class="wx-hourly-strip"></div>
+    <div id="wxHourlyTable" class="wx-hourly-table"></div>
 
     <h3>📅 توقعات 5 أيام</h3>
     <div id="wxForecastList" class="wx-days-list">
@@ -632,7 +657,7 @@ function downloadQR(){
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
 }
 
-/* ================= CHARAFI WEATHER (SPAIN REAL-TIME) ================= */
+/* ================= CHARAFI WEATHER (SPAIN REAL-TIME + 24H) ================= */
 const SPAIN_MAJOR_CITIES=[
   {key:'Zaragoza',label:'سرقسطة',title:'سرقسطة (Zaragoza)',lat:41.6488,lon:-0.8891},
   {key:'Madrid',label:'مدريد',title:'مدريد (Madrid)',lat:40.4168,lon:-3.7038},
@@ -647,6 +672,9 @@ const SPAIN_MAJOR_CITIES=[
 ];
 
 let activeWxCity={key:'Zaragoza',lat:41.6488,lon:-0.8891,title:'سرقسطة (Zaragoza)'};
+let latestWxHourly=null;
+let latestWxDaily=null;
+let activeHourlyDayOffset=0;
 
 function decodeWeatherCode(code){
   if(code===0)return {icon:'☀️',text:'صافي ومشمس'};
@@ -671,19 +699,103 @@ function formatArabicDay(isoDate,idx){
   }catch(e){return isoDate;}
 }
 
+function getCurrentSpainHour(){
+  try{
+    const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',hour12:false}).formatToParts(new Date());
+    const h=parts.find(p=>p.type==='hour')?.value;
+    return h?parseInt(h,10):new Date().getHours();
+  }catch(e){return new Date().getHours();}
+}
+
+function switchHourlyDay(dayOffset){
+  activeHourlyDayOffset=dayOffset;
+  document.getElementById('wxDayTabToday')?.classList.toggle('active',dayOffset===0);
+  document.getElementById('wxDayTabTomorrow')?.classList.toggle('active',dayOffset===1);
+  render24HourWeather();
+}
+
+function render24HourWeather(){
+  const strip=document.getElementById('wxHourlyStrip');
+  const table=document.getElementById('wxHourlyTable');
+  if(!strip || !table)return;
+  if(!latestWxHourly?.time?.length || !latestWxDaily?.time?.length){
+    strip.innerHTML='';
+    table.innerHTML='<p class="qr-hint">لا توجد بيانات ساعية متاحة.</p>';
+    return;
+  }
+
+  const targetDate=latestWxDaily.time[activeHourlyDayOffset] || latestWxDaily.time[0];
+  const curHour=getCurrentSpainHour();
+  const rows=[];
+
+  for(let i=0;i<latestWxHourly.time.length;i++){
+    const ts=latestWxHourly.time[i];
+    if(ts.startsWith(targetDate)){
+      const hh=parseInt(ts.slice(11,13),10);
+      const cond=decodeWeatherCode(latestWxHourly.weather_code[i]);
+      const temp=Math.round(latestWxHourly.temperature_2m[i]);
+      const pop=latestWxHourly.precipitation_probability?.[i]!=null?`${Math.round(latestWxHourly.precipitation_probability[i])}%`:'0%';
+      rows.push({
+        timeLabel:`${String(hh).padStart(2,'0')}:00`,
+        hourNum:hh,
+        icon:cond.icon,
+        text:cond.text,
+        temp,
+        pop,
+        isNow:(activeHourlyDayOffset===0 && hh===curHour)
+      });
+    }
+  }
+
+  strip.innerHTML='';
+  table.innerHTML='';
+
+  rows.forEach(r=>{
+    const card=document.createElement('div');
+    card.className='wx-hour-card'+(r.isNow?' now':'');
+    card.innerHTML=`
+      <div class="wx-hour-time">${r.isNow?'الآن':r.timeLabel}</div>
+      <div class="wx-hour-icon">${r.icon}</div>
+      <div class="wx-hour-temp">${r.temp}°</div>
+      <div class="wx-hour-rain">💧 ${r.pop}</div>
+    `;
+    strip.appendChild(card);
+
+    const line=document.createElement('div');
+    line.className='wx-hour-row'+(r.isNow?' now':'');
+    line.innerHTML=`
+      <span class="h-time">${r.isNow?`${r.timeLabel} •`:r.timeLabel}</span>
+      <span>${r.icon}</span>
+      <span class="h-desc">${r.text}</span>
+      <span class="h-pop">💧 ${r.pop}</span>
+      <span class="h-t">${r.temp}°C</span>
+    `;
+    table.appendChild(line);
+  });
+
+  if(activeHourlyDayOffset===0){
+    const nowCard=strip.querySelector('.wx-hour-card.now');
+    if(nowCard)nowCard.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  }
+}
+
 function selectSpainCity(key,lat,lon,title){
   activeWxCity={key,lat,lon,title};
+  activeHourlyDayOffset=0;
+  document.getElementById('wxDayTabToday')?.classList.add('active');
+  document.getElementById('wxDayTabTomorrow')?.classList.remove('active');
   document.querySelectorAll('#wxQuickCities .wx-city-chip').forEach(btn=>{
     btn.classList.toggle('active',btn.dataset.city===key);
   });
   loadSelectedWeather();
+  document.getElementById('wxHeroBox')?.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 async function loadSelectedWeather(){
   document.getElementById('wxCityTitle').textContent=activeWxCity.title;
-  document.getElementById('wxConditionText').textContent='جاري تحديث البيانات الحقيقية...';
+  document.getElementById('wxConditionText').textContent='جاري تحديث البيانات الحقيقية لـ 24 ساعة...';
   try{
-    const url=`https://api.open-meteo.com/v1/forecast?latitude=${activeWxCity.lat}&longitude=${activeWxCity.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FMadrid&forecast_days=5`;
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${activeWxCity.lat}&longitude=${activeWxCity.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FMadrid&forecast_days=5`;
     const res=await fetch(url);
     const data=await res.json();
     const cur=data?.current;
@@ -697,12 +809,15 @@ async function loadSelectedWeather(){
     document.getElementById('wxHumidityVal').textContent=`${Math.round(cur.relative_humidity_2m)}%`;
     document.getElementById('wxWindVal').textContent=`${Math.round(cur.wind_speed_10m)} km/h`;
 
-    const daily=data?.daily;
+    latestWxHourly=data?.hourly||null;
+    latestWxDaily=data?.daily||null;
+    render24HourWeather();
+
     const listEl=document.getElementById('wxForecastList');
-    if(daily?.time?.length && listEl){
+    if(latestWxDaily?.time?.length && listEl){
       listEl.innerHTML='';
-      daily.time.forEach((iso,idx)=>{
-        const dCond=decodeWeatherCode(daily.weather_code[idx]);
+      latestWxDaily.time.forEach((iso,idx)=>{
+        const dCond=decodeWeatherCode(latestWxDaily.weather_code[idx]);
         const row=document.createElement('div');
         row.className='wx-day-row';
         const dayEl=document.createElement('span');
@@ -713,7 +828,7 @@ async function loadSelectedWeather(){
         condEl.textContent=`${dCond.icon} ${dCond.text}`;
         const tempsEl=document.createElement('span');
         tempsEl.className='wx-day-temps';
-        tempsEl.textContent=`${Math.round(daily.temperature_2m_max[idx])}° / ${Math.round(daily.temperature_2m_min[idx])}°`;
+        tempsEl.textContent=`${Math.round(latestWxDaily.temperature_2m_max[idx])}° / ${Math.round(latestWxDaily.temperature_2m_min[idx])}°`;
         row.append(dayEl,condEl,tempsEl);
         listEl.appendChild(row);
       });
@@ -744,9 +859,10 @@ async function searchSpainWeather(){
       lon:hit.longitude,
       title:`${hit.name}${adminPart}`
     };
+    activeHourlyDayOffset=0;
     document.querySelectorAll('#wxQuickCities .wx-city-chip').forEach(b=>b.classList.remove('active'));
     await loadSelectedWeather();
-    showToast(`تم عرض طقس ${hit.name} ✓`);
+    showToast(`تم عرض طقس 24 ساعة لـ ${hit.name} ✓`);
   }catch(e){
     showToast('وقع مشكل أثناء البحث');
   }
@@ -765,6 +881,7 @@ function useGpsSpainWeather(){
       if(city)placeTitle=`${city} (موقعي)`;
     }catch(e){}
     activeWxCity={key:'GPS',lat,lon,title:placeTitle};
+    activeHourlyDayOffset=0;
     document.querySelectorAll('#wxQuickCities .wx-city-chip').forEach(b=>b.classList.remove('active'));
     await loadSelectedWeather();
     showToast('تم تحديث طقس موقعك ✓');
@@ -788,10 +905,7 @@ async function renderAllSpainWeatherGrid(){
       const cond=item?.current?.weather_code!=null?decodeWeatherCode(item.current.weather_code):{icon:'🌡️',text:'--'};
       const card=document.createElement('div');
       card.className='wx-mini-card';
-      card.onclick=()=>{
-        selectSpainCity(city.key,city.lat,city.lon,city.title);
-        document.getElementById('wxHeroBox')?.scrollIntoView({behavior:'smooth',block:'nearest'});
-      };
+      card.onclick=()=>selectSpainCity(city.key,city.lat,city.lon,city.title);
       const left=document.createElement('div');
       const cName=document.createElement('div');
       cName.className='wx-mini-city';
