@@ -178,7 +178,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 </head>
 <body>
 <header>
-  <button class="top-refresh" id="topRefreshBtn" onclick="refreshPage()" title="تحديث الصفحة" aria-label="تحديث الصفحة">🔄</button>
+  <button type="button" class="top-refresh" id="topRefreshBtn" onclick="refreshPage()" title="تحديث الصفحة" aria-label="تحديث الصفحة">🔄</button>
   <img class="header-logo" src="charafi-wifi-royal-icon.png" alt="CHARAFI WIFI ROYAL">
   <h1>CHARAFI WIFI ROYAL</h1>
 </header>
@@ -200,7 +200,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 
 <!-- ================= PAGE: CHARAFI CONTACTS ================= -->
 <section id="contacts" class="page">
-  <button class="back" onclick="showPage('home')">→ رجوع</button>
+  <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
   <div class="panel">
     <h2>📞 CHARAFI CONTACTS</h2>
 
@@ -235,7 +235,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 
 <!-- ================= PAGE: CHARAFI PASSWORDS ================= -->
 <section id="passwords" class="page">
-  <button class="back" onclick="showPage('home')">→ رجوع</button>
+  <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
   <div class="panel">
     <h2>🔐 CHARAFI PASSWORDS</h2>
 
@@ -293,7 +293,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 
 <!-- ================= PAGE: CHARAFI SCANNER ================= -->
 <section id="scanner" class="page">
-  <button class="back" onclick="showPage('home')">→ رجوع</button>
+  <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
   <div class="panel">
     <h2>📄 CHARAFI SCANNER → PDF</h2>
 
@@ -332,7 +332,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 
 <!-- ================= PAGE: CHARAFI CHANGE ================= -->
 <section id="currency" class="page">
-  <button class="back" onclick="showPage('home')">→ رجوع</button>
+  <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
   <div class="panel">
     <h2>💱 صرف العملات (EUR ⇄ MAD)</h2>
     <div class="fx-rate-banner">
@@ -423,16 +423,16 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 
 <!-- ================= PAGE: CHARAFI LOCATIONS ================= -->
 <section id="locations" class="page">
-  <button class="back" onclick="showPage('home')">→ رجوع</button>
+  <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
 
-  <!-- CHARAFI CHANGE: خانة مخصصة للأماكن المتكررة (نسخ ولصق مباشر) -->
+  <!-- خانة مخصصة للأماكن المتكررة -->
   <div class="panel">
     <h2>⚡ الأماكن اللي كتمشي ليها بزاف</h2>
     <input id="freqAliasInput" placeholder="سمية البلاصة (مثال: الخدمة، الدار، محطة الكازوال...)">
-    <textarea id="freqPasteInput" rows="2" placeholder="كوبي/كولي هنا: رابط Google Maps، إحداثيات (41.6488, -0.8891)، أو عنوان/اسم المكان..." style="direction:ltr;text-align:left"></textarea>
+    <input id="freqPasteInput" placeholder="كوبي/كولي هنا: رابط Google Maps أو إحداثيات أو عنوان..." style="direction:ltr;text-align:left">
     <div class="btn-row">
-      <button type="button" class="btn" onclick="addFrequentLocation()">📌 إضافة للقائمة السريعة</button>
-      <button type="button" class="btn secondary" onclick="pasteFromClipboardToFreq()">📋 لصق من الحافظة</button>
+      <button type="button" class="btn" onclick="addFrequentLocation()">📌 إضافة للقائمة</button>
+      <button type="button" class="btn secondary" onclick="pasteFromClipboardToFreq()">📋 لصق تلقائي</button>
     </div>
     <div id="frequentLocationsList" style="margin-top:10px"></div>
   </div>
@@ -441,15 +441,15 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     <h2>📍 CHARAFI LOCATIONS</h2>
     <input id="placeSearch" placeholder="قلب على مدينة، شارع أو بلاصة..." onkeydown="if(event.key==='Enter')searchPlace()">
     <div class="btn-row">
-      <button class="btn" onclick="searchPlace()">🔎 بحث</button>
-      <button class="btn secondary" onclick="myLocation(true)">📍 موقعي + الطريق</button>
+      <button type="button" class="btn" onclick="searchPlace()">🔎 بحث</button>
+      <button type="button" class="btn secondary" onclick="myLocation(true)">📍 موقعي + الطريق</button>
     </div>
     <div id="searchResults" class="search-results"></div>
 
     <input id="customPlaceName" placeholder="سمية البلاصة باش تحفظها (مثال: الدار، الخدمة، محطة...)">
     <div class="btn-row">
-      <button class="btn" onclick="saveCurrentLocation()">💾 حفظ البلاصة</button>
-      <button class="btn secondary" onclick="routeToSelectedPlace()">🧭 الطريق للمكان المحدد</button>
+      <button type="button" class="btn" onclick="saveCurrentLocation()">💾 حفظ البلاصة</button>
+      <button type="button" class="btn secondary" onclick="routeToSelectedPlace()">🧭 الطريق للمكان المحدد</button>
     </div>
 
     <select id="travelMode" onchange="if(lastRouteDest)drawRealRoute(lastRouteDest.lat,lastRouteDest.lon,lastRouteDest.name)">
@@ -466,7 +466,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
       </div>
       <div class="btn-row">
         <a id="openGoogleMapsLink" class="btn" target="_blank" rel="noopener noreferrer">🗺️ فتح في Google Maps</a>
-        <button class="btn secondary" onclick="clearRoute()">✖️ مسح الخط</button>
+        <button type="button" class="btn secondary" onclick="clearRoute()">✖️ مسح الخط</button>
       </div>
     </div>
 
@@ -478,7 +478,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 
 <!-- ================= PAGE: CHARAFI SOCIAL ================= -->
 <section id="social" class="page">
-  <button class="back" onclick="showPage('home')">→ رجوع</button>
+  <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
   <div class="panel"><div class="social-grid">
     <a class="social-link whatsapp" href="https://wa.me/34624047071" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
       <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 4.5A19 19 0 0 0 7.7 33.3L5 43l10-2.6A19 19 0 1 0 24 4.5Z"/><path fill="#25D366" d="M24 8a15.7 15.7 0 0 0-13.4 23.9l.5.8-1.6 5.8 6-1.6.7.4A15.7 15.7 0 1 0 24 8Z"/><path fill="#fff" d="M32.8 27.8c-.5-.3-3-1.5-3.5-1.7-.5-.2-.8-.3-1.1.3-.3.5-1.3 1.7-1.6 2-.3.3-.6.4-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.2-.3.3-.5.5-.8.2-.3.1-.6 0-.9-.1-.3-1.1-2.7-1.5-3.7-.4-1-.8-.8-1.1-.8h-.9c-.3 0-.9.1-1.4.6-.5.5-1.8 1.7-1.8 4.1s1.9 4.8 2.1 5.1c.3.3 3.7 5.7 9 8 1.2.5 2.1.8 2.8 1 1.2.4 2.3.3 3.2.2 1-.2 3-1.2 3.5-2.4.4-1.2.4-2.2.3-2.4-.2-.2-.5-.4-1-.7Z"/></svg>
@@ -512,14 +512,14 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
       <label>كلمة مرور WiFi</label><input id="password" type="text" placeholder="دخل كلمة المرور" oninput="updateWifiLive()">
       <label>نوع الحماية</label><select id="security" onchange="updateWifiLive()"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">بدون كلمة مرور</option></select>
     </details>
-    <button class="btn" onclick="downloadQR()">تحميل QR</button>
-    <button class="btn secondary" onclick="closeBigQR()">إغلاق</button>
+    <button type="button" class="btn" onclick="downloadQR()">تحميل QR</button>
+    <button type="button" class="btn secondary" onclick="closeBigQR()">إغلاق</button>
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script>
 const WIFI_STORAGE_KEY='charafi_wifi_config';
 const LOC_STORAGE_KEY='charafi_locations_v2';
@@ -543,13 +543,14 @@ function showToast(msg){
 
 function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+  const target=document.getElementById(id);
+  if(target)target.classList.add('active');
   if(id==='locations'){
+    renderFrequentLocations();
+    loadSavedLocations();
     setTimeout(()=>{
       initMap();
       if(map)map.invalidateSize();
-      loadSavedLocations();
-      renderFrequentLocations();
     },200);
   }
   if(id==='currency'){
@@ -565,6 +566,7 @@ function showPage(id){
     renderContacts();
   }
 }
+
 function refreshPage(){
   saveWifiConfig();
   const btn=document.getElementById('topRefreshBtn');
@@ -573,37 +575,46 @@ function refreshPage(){
   url.searchParams.set('v',Date.now());
   setTimeout(()=>window.location.replace(url.toString()),220);
 }
+
 function saveWifiConfig(){
-  const config={
-    ssid:document.getElementById('ssid').value,
-    password:document.getElementById('password').value,
-    security:document.getElementById('security').value
-  };
-  localStorage.setItem(WIFI_STORAGE_KEY,JSON.stringify(config));
-}
-function loadWifiConfig(){
-  const raw=localStorage.getItem(WIFI_STORAGE_KEY);
-  if(!raw){saveWifiConfig();return}
   try{
+    const config={
+      ssid:document.getElementById('ssid')?.value||'',
+      password:document.getElementById('password')?.value||'',
+      security:document.getElementById('security')?.value||'WPA'
+    };
+    localStorage.setItem(WIFI_STORAGE_KEY,JSON.stringify(config));
+  }catch(e){}
+}
+
+function loadWifiConfig(){
+  try{
+    const raw=localStorage.getItem(WIFI_STORAGE_KEY);
+    if(!raw){saveWifiConfig();return}
     const config=JSON.parse(raw);
     if(typeof config.ssid==='string')document.getElementById('ssid').value=config.ssid;
     if(typeof config.password==='string')document.getElementById('password').value=config.password;
     if(typeof config.security==='string')document.getElementById('security').value=config.security;
-  }catch(e){saveWifiConfig()}
+  }catch(e){}
 }
+
 function buildQRText(){
-  const ssid=document.getElementById('ssid').value.trim(),password=document.getElementById('password').value,security=document.getElementById('security').value;
+  const ssid=(document.getElementById('ssid')?.value||'').trim();
+  const password=document.getElementById('password')?.value||'';
+  const security=document.getElementById('security')?.value||'WPA';
   if(!ssid)return null;
-  const safeSSID=ssid.replace(/([\\;,:"'])/g,'\\$1'),safePassword=password.replace(/([\\;,:"'])/g,'\\$1');
+  const safeSSID=ssid.replace(/([\\;,:"'])/g,'\\$1');
+  const safePassword=password.replace(/([\\;,:"'])/g,'\\$1');
   if(security==='nopass')return `WIFI:T:nopass;S:${safeSSID};;`;
   if(!password)return null;
   return `WIFI:T:${security};S:${safeSSID};P:${safePassword};;`;
 }
+
 function renderBigQR(){
   saveWifiConfig();
-  const ssid=document.getElementById('ssid').value.trim()||'--';
-  const password=document.getElementById('password').value;
-  const security=document.getElementById('security').value;
+  const ssid=(document.getElementById('ssid')?.value||'').trim()||'--';
+  const password=document.getElementById('password')?.value||'';
+  const security=document.getElementById('security')?.value||'WPA';
   document.getElementById('modalSSID').textContent=ssid;
   document.getElementById('modalPassword').textContent=security==='nopass'?'بدون كلمة مرور':(password||'--');
   const big=document.getElementById('bigQR');
@@ -613,8 +624,13 @@ function renderBigQR(){
     big.innerHTML='<p class="qr-hint">دخل كلمة السر باش يبان QR</p>';
     return;
   }
-  new QRCode(big,{text:qrText,width:280,height:280,colorDark:'#111',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.H});
+  if(typeof QRCode==='function'){
+    new QRCode(big,{text:qrText,width:280,height:280,colorDark:'#111',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.H});
+  }else{
+    big.innerHTML='<p class="qr-hint">جاري تحميل مولد QR، عاود ضغط بعد ثانية</p>';
+  }
 }
+
 function updateWifiLive(){renderBigQR()}
 function openBigQR(){renderBigQR();document.getElementById('qrModal').classList.add('show')}
 function closeBigQR(event){if(!event||event.target.id==='qrModal')document.getElementById('qrModal').classList.remove('show')}
@@ -624,7 +640,7 @@ function downloadQR(){
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
 }
 
-/* ================= CHARAFI CONTACTS (CALL + WHATSAPP) ================= */
+/* ================= CHARAFI CONTACTS ================= */
 const DEFAULT_CONTACTS=[
   {id:1,name:'طوارئ إسبانيا العامة',category:'🚨 طوارئ',phone:'+34112',note:'إسعاف / شرطة / مطافئ',waMsg:''},
   {id:2,name:'CHARAFI Direct / WhatsApp',category:'💼 عمل وخدمة',phone:'+34624047071',note:'رقم مباشر وواتساب',waMsg:'السلام عليكم'}
@@ -644,7 +660,7 @@ function getStoredContacts(){
 }
 
 function setStoredContacts(list){
-  localStorage.setItem(CONTACTS_STORAGE_KEY,JSON.stringify(list));
+  try{localStorage.setItem(CONTACTS_STORAGE_KEY,JSON.stringify(list))}catch(e){}
 }
 
 function normalizePhoneForTel(raw){
@@ -674,33 +690,21 @@ function addContactEntry(){
   const phone=document.getElementById('ctPhone').value.trim();
   const note=document.getElementById('ctNote').value.trim();
   const waMsg=document.getElementById('ctWaMsg').value.trim();
-
-  if(!name || !phone){
-    showToast('دخل الاسم ورقم الهاتف على الأقل');
-    return;
-  }
+  if(!name || !phone){showToast('دخل الاسم ورقم الهاتف على الأقل');return}
   const list=getStoredContacts();
-  list.unshift({
-    id:Date.now(),
-    name,
-    category,
-    phone,
-    note,
-    waMsg
-  });
+  list.unshift({id:Date.now(),name,category,phone,note,waMsg});
   setStoredContacts(list);
   document.getElementById('ctName').value='';
   document.getElementById('ctPhone').value='';
   document.getElementById('ctNote').value='';
   document.getElementById('ctWaMsg').value='';
   renderContacts();
-  showToast('تحفظ الرقم فـ CHARAFI CONTACTS 📞✓');
+  showToast('تحفظ الرقم 📞✓');
 }
 
 function deleteContactEntry(id){
   if(!confirm('بغيتي تحذف هاد الرقم؟'))return;
-  const filtered=getStoredContacts().filter(c=>c.id!==id);
-  setStoredContacts(filtered);
+  setStoredContacts(getStoredContacts().filter(c=>c.id!==id));
   renderContacts();
   showToast('تم حذف الرقم');
 }
@@ -718,37 +722,30 @@ function renderContacts(){
       (c.category||'').toLowerCase().includes(q);
     return catOk && searchOk;
   });
-
   if(!list.length){
-    container.innerHTML='<p class="qr-hint">ما كاين حتى رقم مطابق. زيد رقم جديد من الفوق.</p>';
+    container.innerHTML='<p class="qr-hint">ما كاين حتى رقم مطابق.</p>';
     return;
   }
-
   container.innerHTML='';
   list.forEach(c=>{
     const card=document.createElement('div');
     card.className='ct-card';
-
     const top=document.createElement('div');
     top.className='ct-top';
-
     const info=document.createElement('div');
     const nameEl=document.createElement('div');
     nameEl.className='ct-name';
     nameEl.textContent=c.name;
     info.appendChild(nameEl);
-
     if(c.note){
       const noteEl=document.createElement('div');
       noteEl.className='ct-role';
       noteEl.textContent=c.note;
       info.appendChild(noteEl);
     }
-
     const catEl=document.createElement('span');
     catEl.className='ct-cat';
     catEl.textContent=c.category||'📞 رقم';
-
     top.append(info,catEl);
 
     const phoneEl=document.createElement('div');
@@ -758,10 +755,9 @@ function renderContacts(){
     const actions=document.createElement('div');
     actions.className='ct-actions';
 
-    const telNum=normalizePhoneForTel(c.phone);
     const callLink=document.createElement('a');
     callLink.className='ct-call-btn';
-    callLink.href=`tel:${telNum}`;
+    callLink.href=`tel:${normalizePhoneForTel(c.phone)}`;
     callLink.textContent='📞 اتصال';
 
     const waNum=normalizePhoneForWa(c.phone);
@@ -769,9 +765,7 @@ function renderContacts(){
     waLink.className='ct-wa-btn';
     waLink.target='_blank';
     waLink.rel='noopener noreferrer';
-    waLink.href=c.waMsg
-      ? `https://wa.me/${waNum}?text=${encodeURIComponent(c.waMsg)}`
-      : `https://wa.me/${waNum}`;
+    waLink.href=c.waMsg?`https://wa.me/${waNum}?text=${encodeURIComponent(c.waMsg)}`:`https://wa.me/${waNum}`;
     waLink.textContent='💬 واتساب';
 
     const delBtn=document.createElement('button');
@@ -786,7 +780,7 @@ function renderContacts(){
   });
 }
 
-/* ================= CHARAFI PASSWORDS (AES-256-GCM + PBKDF2) ================= */
+/* ================= CHARAFI PASSWORDS ================= */
 let vaultKey=null;
 let vaultEntries=[];
 let visibleSecrets=new Set();
@@ -833,7 +827,6 @@ function refreshVaultScreenState(){
   const title=document.getElementById('vaultLockTitle');
   const desc=document.getElementById('vaultLockDesc');
   const btn=document.getElementById('vaultUnlockBtn');
-
   if(vaultKey){
     lockedView.style.display='none';
     unlockedView.style.display='block';
@@ -856,38 +849,25 @@ function refreshVaultScreenState(){
 }
 
 async function unlockOrCreateVault(){
-  if(!window.crypto?.subtle){
-    alert('المتصفح ما كيدعمش التشفير (خاص رابط HTTPS أو localhost)');
-    return;
-  }
+  if(!window.crypto?.subtle){alert('خاص رابط HTTPS باش يخدم التشفير');return}
   const pass=document.getElementById('vaultMasterInput').value;
   const confirmPass=document.getElementById('vaultMasterConfirm').value;
   const raw=localStorage.getItem(VAULT_STORAGE_KEY);
-
-  if(!pass || pass.length<4){
-    showToast('دخل كلمة سر رئيسية (4 حروف على الأقل)');
-    return;
-  }
-
+  if(!pass || pass.length<4){showToast('دخل كلمة سر (4 حروف على الأقل)');return}
   if(!raw){
-    if(pass!==confirmPass){
-      showToast('كلمتي السر ما متطابقينش!');
-      return;
-    }
+    if(pass!==confirmPass){showToast('كلمتي السر ما متطابقينش');return}
     const salt=crypto.getRandomValues(new Uint8Array(16));
     const saltB64=bufToB64(salt);
     const key=await deriveVaultKey(pass,salt);
     vaultEntries=[];
-    const encrypted=await encryptVaultData(key,saltB64,vaultEntries);
-    localStorage.setItem(VAULT_STORAGE_KEY,encrypted);
+    localStorage.setItem(VAULT_STORAGE_KEY,await encryptVaultData(key,saltB64,vaultEntries));
     vaultKey={key,saltB64};
     document.getElementById('vaultMasterInput').value='';
     document.getElementById('vaultMasterConfirm').value='';
     refreshVaultScreenState();
-    showToast('تم إنشاء الخزنة المشفّرة بنجاح 🛡️');
+    showToast('تم إنشاء الخزنة 🛡️');
     return;
   }
-
   try{
     const payload=JSON.parse(raw);
     const key=await deriveVaultKey(pass,b64ToBuf(payload.salt));
@@ -896,16 +876,12 @@ async function unlockOrCreateVault(){
     vaultKey={key,saltB64:payload.salt};
     document.getElementById('vaultMasterInput').value='';
     refreshVaultScreenState();
-    showToast('تم فتح الخزنة بنجاح 🔓');
-  }catch(e){
-    showToast('❌ كلمة السر الرئيسية غالطة');
-  }
+    showToast('تم فتح الخزنة 🔓');
+  }catch(e){showToast('❌ كلمة السر الرئيسية غالطة')}
 }
 
 function lockVault(){
-  vaultKey=null;
-  vaultEntries=[];
-  visibleSecrets.clear();
+  vaultKey=null;vaultEntries=[];visibleSecrets.clear();
   document.getElementById('vaultMasterInput').value='';
   refreshVaultScreenState();
   showToast('تم قفل الخزنة 🔐');
@@ -913,8 +889,7 @@ function lockVault(){
 
 async function persistVault(){
   if(!vaultKey)return;
-  const encrypted=await encryptVaultData(vaultKey.key,vaultKey.saltB64,vaultEntries);
-  localStorage.setItem(VAULT_STORAGE_KEY,encrypted);
+  localStorage.setItem(VAULT_STORAGE_KEY,await encryptVaultData(vaultKey.key,vaultKey.saltB64,vaultEntries));
 }
 
 function generateStrongPassword(){
@@ -933,26 +908,15 @@ async function addPasswordEntry(){
   const user=document.getElementById('pwUser').value.trim();
   const secret=document.getElementById('pwSecret').value;
   const note=document.getElementById('pwNote').value.trim();
-
-  if(!title || !secret){
-    showToast('كتب اسم التطبيق وكلمة السر على الأقل');
-    return;
-  }
-  vaultEntries.unshift({
-    id:Date.now(),
-    title,
-    category,
-    user,
-    secret,
-    note
-  });
+  if(!title || !secret){showToast('كتب اسم التطبيق وكلمة السر');return}
+  vaultEntries.unshift({id:Date.now(),title,category,user,secret,note});
   await persistVault();
   document.getElementById('pwTitle').value='';
   document.getElementById('pwUser').value='';
   document.getElementById('pwSecret').value='';
   document.getElementById('pwNote').value='';
   renderVaultList();
-  showToast('تحفظ الحساب وتشفّر بنجاح 🔐');
+  showToast('تحفظ الحساب وتشفّر 🔐');
 }
 
 function toggleSecretVisibility(id){
@@ -979,90 +943,52 @@ function renderVaultList(){
   const countEl=document.getElementById('vaultCountBadge');
   if(!listEl)return;
   if(countEl)countEl.textContent=String(vaultEntries.length);
-
   const q=(document.getElementById('pwSearch')?.value||'').trim().toLowerCase();
   const filtered=vaultEntries.filter(e=>
     e.title.toLowerCase().includes(q) ||
     (e.user||'').toLowerCase().includes(q) ||
     (e.category||'').toLowerCase().includes(q)
   );
-
   if(!filtered.length){
-    listEl.innerHTML='<p class="qr-hint">ما كاين حتى حساب محفوظ هنا. زيد أول حساب ديالك الفوق.</p>';
+    listEl.innerHTML='<p class="qr-hint">ما كاين حتى حساب محفوظ هنا.</p>';
     return;
   }
-
   listEl.innerHTML='';
   filtered.forEach(item=>{
-    const card=document.createElement('div');
-    card.className='pw-item';
-
-    const head=document.createElement('div');
-    head.className='pw-head';
-    const titleEl=document.createElement('div');
-    titleEl.className='pw-service';
-    titleEl.textContent=item.title;
-    const catEl=document.createElement('span');
-    catEl.className='pw-cat';
-    catEl.textContent=item.category||'🔑 أخرى';
-    head.append(titleEl,catEl);
-    card.appendChild(head);
+    const card=document.createElement('div');card.className='pw-item';
+    const head=document.createElement('div');head.className='pw-head';
+    const titleEl=document.createElement('div');titleEl.className='pw-service';titleEl.textContent=item.title;
+    const catEl=document.createElement('span');catEl.className='pw-cat';catEl.textContent=item.category||'🔑 أخرى';
+    head.append(titleEl,catEl);card.appendChild(head);
 
     if(item.user){
-      const userRow=document.createElement('div');
-      userRow.className='pw-field';
-      const userCode=document.createElement('code');
-      userCode.textContent=item.user;
-      const uBtns=document.createElement('div');
-      uBtns.className='pw-mini-actions';
-      const copyUBtn=document.createElement('button');
-      copyUBtn.type='button';
-      copyUBtn.className='pw-mini-btn';
-      copyUBtn.textContent='نسخ';
+      const userRow=document.createElement('div');userRow.className='pw-field';
+      const userCode=document.createElement('code');userCode.textContent=item.user;
+      const uBtns=document.createElement('div');uBtns.className='pw-mini-actions';
+      const copyUBtn=document.createElement('button');copyUBtn.type='button';copyUBtn.className='pw-mini-btn';copyUBtn.textContent='نسخ';
       copyUBtn.onclick=()=>copyVaultText(item.user,'اسم المستخدم');
-      uBtns.appendChild(copyUBtn);
-      userRow.append(userCode,uBtns);
-      card.appendChild(userRow);
+      uBtns.appendChild(copyUBtn);userRow.append(userCode,uBtns);card.appendChild(userRow);
     }
 
-    const passRow=document.createElement('div');
-    passRow.className='pw-field';
+    const passRow=document.createElement('div');passRow.className='pw-field';
     const passCode=document.createElement('code');
     const isShown=visibleSecrets.has(item.id);
     passCode.textContent=isShown?item.secret:'••••••••••••';
+    const pBtns=document.createElement('div');pBtns.className='pw-mini-actions';
 
-    const pBtns=document.createElement('div');
-    pBtns.className='pw-mini-actions';
-
-    const eyeBtn=document.createElement('button');
-    eyeBtn.type='button';
-    eyeBtn.className='pw-mini-btn';
-    eyeBtn.textContent=isShown?'🙈':'👁️';
+    const eyeBtn=document.createElement('button');eyeBtn.type='button';eyeBtn.className='pw-mini-btn';eyeBtn.textContent=isShown?'🙈':'👁️';
     eyeBtn.onclick=()=>toggleSecretVisibility(item.id);
-
-    const copyPBtn=document.createElement('button');
-    copyPBtn.type='button';
-    copyPBtn.className='pw-mini-btn';
-    copyPBtn.textContent='نسخ';
+    const copyPBtn=document.createElement('button');copyPBtn.type='button';copyPBtn.className='pw-mini-btn';copyPBtn.textContent='نسخ';
     copyPBtn.onclick=()=>copyVaultText(item.secret,'كلمة السر');
-
-    const delBtn=document.createElement('button');
-    delBtn.type='button';
-    delBtn.className='pw-mini-btn del';
-    delBtn.textContent='🗑️';
+    const delBtn=document.createElement('button');delBtn.type='button';delBtn.className='pw-mini-btn del';delBtn.textContent='🗑️';
     delBtn.onclick=()=>deletePasswordEntry(item.id);
 
-    pBtns.append(eyeBtn,copyPBtn,delBtn);
-    passRow.append(passCode,pBtns);
-    card.appendChild(passRow);
+    pBtns.append(eyeBtn,copyPBtn,delBtn);passRow.append(passCode,pBtns);card.appendChild(passRow);
 
     if(item.note){
-      const noteEl=document.createElement('div');
-      noteEl.className='pw-note';
-      noteEl.textContent=`📝 ${item.note}`;
+      const noteEl=document.createElement('div');noteEl.className='pw-note';noteEl.textContent=`📝 ${item.note}`;
       card.appendChild(noteEl);
     }
-
     listEl.appendChild(card);
   });
 }
@@ -1079,21 +1005,19 @@ function exportEncryptedVault(){
 }
 
 function resetVaultCompletely(){
-  if(!confirm('تحذير: غادي يتم مسح الخزنة وكاع كلمات السر اللي فيها نهائياً. واش متأكد؟'))return;
+  if(!confirm('غادي يتم مسح الخزنة نهائياً. واش متأكد؟'))return;
   localStorage.removeItem(VAULT_STORAGE_KEY);
   lockVault();
-  showToast('تم مسح الخزنة بالكامل');
+  showToast('تم مسح الخزنة');
 }
 
-/* ================= CHARAFI SCANNER (CAMERA TO PDF) ================= */
+/* ================= CHARAFI SCANNER ================= */
 let scannedPages=[];
 let activeScanFilter='doc';
 
 function setScanFilter(mode){
   activeScanFilter=mode;
-  document.querySelectorAll('.scan-filter-btn').forEach(b=>{
-    b.classList.toggle('active',b.dataset.filter===mode);
-  });
+  document.querySelectorAll('.scan-filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===mode));
   reprocessAllScannedPages();
 }
 
@@ -1101,19 +1025,16 @@ function processImageWithFilter(rawDataUrl,filterMode,rotationDeg=0){
   return new Promise(resolve=>{
     const img=new Image();
     img.onload=()=>{
-      const maxDim=1650;
+      const maxDim=1600;
       let w=img.width, h=img.height;
       if(w>maxDim || h>maxDim){
         const ratio=Math.min(maxDim/w,maxDim/h);
-        w=Math.round(w*ratio);
-        h=Math.round(h*ratio);
+        w=Math.round(w*ratio);h=Math.round(h*ratio);
       }
       const swap=(rotationDeg%180)!==0;
       const canvas=document.createElement('canvas');
-      canvas.width=swap?h:w;
-      canvas.height=swap?w:h;
+      canvas.width=swap?h:w;canvas.height=swap?w:h;
       const ctx=canvas.getContext('2d');
-
       ctx.save();
       ctx.translate(canvas.width/2,canvas.height/2);
       ctx.rotate((rotationDeg*Math.PI)/180);
@@ -1137,12 +1058,7 @@ function processImageWithFilter(rawDataUrl,filterMode,rotationDeg=0){
         }
         ctx.putImageData(imgData,0,0);
       }
-
-      resolve({
-        dataUrl:canvas.toDataURL('image/jpeg',0.88),
-        width:canvas.width,
-        height:canvas.height
-      });
+      resolve({dataUrl:canvas.toDataURL('image/jpeg',0.88),width:canvas.width,height:canvas.height});
     };
     img.src=rawDataUrl;
   });
@@ -1158,14 +1074,7 @@ async function handleScanFiles(fileList){
       reader.readAsDataURL(file);
     });
     const processed=await processImageWithFilter(rawDataUrl,activeScanFilter,0);
-    scannedPages.push({
-      id:Date.now()+Math.random(),
-      raw:rawDataUrl,
-      processed:processed.dataUrl,
-      width:processed.width,
-      height:processed.height,
-      rotation:0
-    });
+    scannedPages.push({id:Date.now()+Math.random(),raw:rawDataUrl,processed:processed.dataUrl,width:processed.width,height:processed.height,rotation:0});
   }
   document.getElementById('scanCameraInput').value='';
   document.getElementById('scanGalleryInput').value='';
@@ -1177,9 +1086,7 @@ async function reprocessAllScannedPages(){
   if(!scannedPages.length)return;
   for(const page of scannedPages){
     const processed=await processImageWithFilter(page.raw,activeScanFilter,page.rotation);
-    page.processed=processed.dataUrl;
-    page.width=processed.width;
-    page.height=processed.height;
+    page.processed=processed.dataUrl;page.width=processed.width;page.height=processed.height;
   }
   renderScanPages();
 }
@@ -1189,115 +1096,60 @@ async function rotateScanPage(idx){
   if(!page)return;
   page.rotation=(page.rotation+90)%360;
   const processed=await processImageWithFilter(page.raw,activeScanFilter,page.rotation);
-  page.processed=processed.dataUrl;
-  page.width=processed.width;
-  page.height=processed.height;
+  page.processed=processed.dataUrl;page.width=processed.width;page.height=processed.height;
   renderScanPages();
 }
 
 function moveScanPageUp(idx){
   if(idx<=0)return;
-  const tmp=scannedPages[idx-1];
-  scannedPages[idx-1]=scannedPages[idx];
-  scannedPages[idx]=tmp;
+  const tmp=scannedPages[idx-1];scannedPages[idx-1]=scannedPages[idx];scannedPages[idx]=tmp;
   renderScanPages();
 }
 
-function removeScanPage(idx){
-  scannedPages.splice(idx,1);
-  renderScanPages();
-}
-
-function clearScannedPages(){
-  if(!scannedPages.length)return;
-  scannedPages=[];
-  renderScanPages();
-  showToast('تم مسح جميع الصفحات');
-}
+function removeScanPage(idx){scannedPages.splice(idx,1);renderScanPages()}
+function clearScannedPages(){if(!scannedPages.length)return;scannedPages=[];renderScanPages();showToast('تم مسح جميع الصفحات')}
 
 function renderScanPages(){
   const box=document.getElementById('scanPagesContainer');
   if(!box)return;
   if(!scannedPages.length){
-    box.innerHTML='<div class="scan-empty">📄 مازال ما صورتي حتى وثيقة.<br>ضغط على <b>تصوير بالكاميرا</b> أو <b>اختيار من الصور</b>.</div>';
+    box.innerHTML='<div class="scan-empty">📄 مازال ما صورتي حتى وثيقة.</div>';
     return;
   }
-  const grid=document.createElement('div');
-  grid.className='scan-pages-grid';
+  const grid=document.createElement('div');grid.className='scan-pages-grid';
   scannedPages.forEach((p,idx)=>{
-    const card=document.createElement('div');
-    card.className='scan-page-card';
-
-    const badge=document.createElement('span');
-    badge.className='scan-page-num';
-    badge.textContent=`صفحة ${idx+1}`;
-
-    const img=document.createElement('img');
-    img.src=p.processed;
-    img.alt=`صفحة ${idx+1}`;
-
-    const tools=document.createElement('div');
-    tools.className='scan-page-tools';
-
-    const rotBtn=document.createElement('button');
-    rotBtn.type='button';
-    rotBtn.textContent='🔄 تدوير';
-    rotBtn.onclick=()=>rotateScanPage(idx);
-
-    const upBtn=document.createElement('button');
-    upBtn.type='button';
-    upBtn.textContent='⬆️ تقديم';
-    upBtn.disabled=idx===0;
-    upBtn.onclick=()=>moveScanPageUp(idx);
-
-    const delBtn=document.createElement('button');
-    delBtn.type='button';
-    delBtn.className='del';
-    delBtn.textContent='🗑️';
-    delBtn.onclick=()=>removeScanPage(idx);
-
-    tools.append(rotBtn,upBtn,delBtn);
-    card.append(badge,img,tools);
-    grid.appendChild(card);
+    const card=document.createElement('div');card.className='scan-page-card';
+    const badge=document.createElement('span');badge.className='scan-page-num';badge.textContent=`صفحة ${idx+1}`;
+    const img=document.createElement('img');img.src=p.processed;img.alt=`صفحة ${idx+1}`;
+    const tools=document.createElement('div');tools.className='scan-page-tools';
+    const rotBtn=document.createElement('button');rotBtn.type='button';rotBtn.textContent='🔄 تدوير';rotBtn.onclick=()=>rotateScanPage(idx);
+    const upBtn=document.createElement('button');upBtn.type='button';upBtn.textContent='⬆️ تقديم';upBtn.disabled=idx===0;upBtn.onclick=()=>moveScanPageUp(idx);
+    const delBtn=document.createElement('button');delBtn.type='button';delBtn.className='del';delBtn.textContent='🗑️';delBtn.onclick=()=>removeScanPage(idx);
+    tools.append(rotBtn,upBtn,delBtn);card.append(badge,img,tools);grid.appendChild(card);
   });
-  box.innerHTML='';
-  box.appendChild(grid);
+  box.innerHTML='';box.appendChild(grid);
 }
 
 function generateScannedPDF(){
-  if(!scannedPages.length){
-    showToast('صوّر وثيقة وحدة على الأقل قبل التحويل إلى PDF');
-    return;
-  }
+  if(!scannedPages.length){showToast('صوّر وثيقة وحدة على الأقل');return}
   const jsPDFClass=window.jspdf?.jsPDF;
-  if(!jsPDFClass){
-    alert('مكتبة PDF مازال ما تحملاتش، تأكد من الأنترنت وجرب مرة أخرى');
-    return;
-  }
+  if(!jsPDFClass){alert('مكتبة PDF مازال ما تحملاتش');return}
   const doc=new jsPDFClass({orientation:'p',unit:'mm',format:'a4',compress:true});
-  const pageW=doc.internal.pageSize.getWidth();
-  const pageH=doc.internal.pageSize.getHeight();
-  const margin=6;
-  const maxW=pageW-margin*2;
-  const maxH=pageH-margin*2;
-
+  const pageW=doc.internal.pageSize.getWidth(), pageH=doc.internal.pageSize.getHeight();
+  const margin=6, maxW=pageW-margin*2, maxH=pageH-margin*2;
   scannedPages.forEach((p,idx)=>{
     if(idx>0)doc.addPage();
     const ratio=Math.min(maxW/p.width,maxH/p.height);
-    const drawW=p.width*ratio;
-    const drawH=p.height*ratio;
-    const x=(pageW-drawW)/2;
-    const y=(pageH-drawH)/2;
-    doc.addImage(p.processed,'JPEG',x,y,drawW,drawH,undefined,'FAST');
+    const drawW=p.width*ratio, drawH=p.height*ratio;
+    doc.addImage(p.processed,'JPEG',margin+(maxW-drawW)/2,margin+(maxH-drawH)/2,drawW,drawH,undefined,'FAST');
   });
-
   const rawName=(document.getElementById('pdfFileName').value.trim()||'CHARAFI-SCAN').replace(/[\\/:*?"<>|]/g,'-');
   const fileName=rawName.toLowerCase().endsWith('.pdf')?rawName:`${rawName}.pdf`;
   doc.save(fileName);
-  showToast(`تم تحميل ملف ${fileName} 📄✓`);
+  showToast(`تم تحميل ${fileName} 📄✓`);
 }
 
-/* ================= CHARAFI CHANGE (EUR <-> MAD + BUY/SELL) ================= */
+/* ================= CHARAFI CHANGE ================= */
 const CURRENCY_LABELS={EUR:'€',MAD:'DH',USD:'$',GBP:'£'};
 let fxRatesEUR={EUR:1,MAD:10.9921,USD:1.085,GBP:0.85};
 let fxLastUpdated='2026-12-14';
@@ -1315,9 +1167,7 @@ function loadFxCache(){
       }
     }
     const savedSpread=localStorage.getItem(FX_SPREAD_KEY);
-    if(savedSpread!==null){
-      document.getElementById('fxSpreadPct').value=savedSpread;
-    }
+    if(savedSpread!==null)document.getElementById('fxSpreadPct').value=savedSpread;
   }catch(e){}
 }
 
@@ -1335,25 +1185,18 @@ function saveSpreadSetting(){
 
 function setFxMode(mode){
   fxMode=mode;
-  document.querySelectorAll('.fx-mode-btn').forEach(btn=>{
-    btn.classList.toggle('active',btn.dataset.mode===mode);
-  });
+  document.querySelectorAll('.fx-mode-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.mode===mode));
   convertCurrency();
 }
 
 function getPairRates(from,to){
   if(from===to)return {mid:1,buy:1,sell:1,source:'auto'};
-  const rFrom=fxRatesEUR[from]||1;
-  const rTo=fxRatesEUR[to]||1;
+  const rFrom=fxRatesEUR[from]||1, rTo=fxRatesEUR[to]||1;
   const mid=rTo/rFrom;
-  const spreadPct=Math.max(0,parseFloat(document.getElementById('fxSpreadPct').value)||0);
-  let buy=mid*(1-spreadPct/100);
-  let sell=mid*(1+spreadPct/100);
+  const spreadPct=Math.max(0,parseFloat(document.getElementById('fxSpreadPct')?.value)||0);
+  let buy=mid*(1-spreadPct/100), sell=mid*(1+spreadPct/100);
   let source=spreadPct>0?'spread':'auto';
-
-  const board=getBoardMap();
-  const key=`${from}_${to}`;
-  const revKey=`${to}_${from}`;
+  const board=getBoardMap(), key=`${from}_${to}`, revKey=`${to}_${from}`;
   if(board[key]){
     if(board[key].buy>0){buy=board[key].buy;source='board';}
     if(board[key].sell>0){sell=board[key].sell;source='board';}
@@ -1370,65 +1213,44 @@ function formatMoney(val,decimals=2){
 }
 
 function onCurrencyPairChange(){
-  const from=document.getElementById('fxFrom').value;
-  const to=document.getElementById('fxTo').value;
-  if(from===to){
-    document.getElementById('fxTo').value=from==='EUR'?'MAD':'EUR';
-  }
-  syncBoardInputs();
-  renderQuickChips();
-  convertCurrency();
+  const from=document.getElementById('fxFrom').value, to=document.getElementById('fxTo').value;
+  if(from===to)document.getElementById('fxTo').value=from==='EUR'?'MAD':'EUR';
+  syncBoardInputs();renderQuickChips();convertCurrency();
 }
 
 function syncBoardInputs(){
-  const from=document.getElementById('fxFrom').value;
-  const to=document.getElementById('fxTo').value;
+  const from=document.getElementById('fxFrom').value, to=document.getElementById('fxTo').value;
   const entry=getBoardMap()[`${from}_${to}`];
   document.getElementById('fxBoardBuy').value=entry?.buy?entry.buy:'';
   document.getElementById('fxBoardSell').value=entry?.sell?entry.sell:'';
 }
 
 function swapCurrencies(){
-  const fromEl=document.getElementById('fxFrom');
-  const toEl=document.getElementById('fxTo');
-  const tmp=fromEl.value;
-  fromEl.value=toEl.value;
-  toEl.value=tmp;
-  syncBoardInputs();
-  renderQuickChips();
-  convertCurrency();
+  const fromEl=document.getElementById('fxFrom'), toEl=document.getElementById('fxTo');
+  const tmp=fromEl.value;fromEl.value=toEl.value;toEl.value=tmp;
+  syncBoardInputs();renderQuickChips();convertCurrency();
 }
 
 function renderQuickChips(){
-  const from=document.getElementById('fxFrom').value;
-  const sym=CURRENCY_LABELS[from]||from;
+  const from=document.getElementById('fxFrom').value, sym=CURRENCY_LABELS[from]||from;
   const presets=from==='MAD'?[10,50,100,200,500,1000]:[1,10,20,50,100,500];
   const box=document.getElementById('fxQuickChips');
   if(!box)return;
   box.innerHTML='';
   presets.forEach(num=>{
-    const btn=document.createElement('button');
-    btn.type='button';
-    btn.className='fx-chip';
-    btn.textContent=`${num} ${sym}`;
-    btn.onclick=()=>{
-      document.getElementById('fxAmount').value=num;
-      convertCurrency();
-    };
+    const btn=document.createElement('button');btn.type='button';btn.className='fx-chip';btn.textContent=`${num} ${sym}`;
+    btn.onclick=()=>{document.getElementById('fxAmount').value=num;convertCurrency();};
     box.appendChild(btn);
   });
 }
 
 function convertCurrency(){
-  const amountRaw=parseFloat(document.getElementById('fxAmount').value);
+  const amountRaw=parseFloat(document.getElementById('fxAmount')?.value);
   const amount=Number.isFinite(amountRaw)&&amountRaw>=0?amountRaw:0;
-  const from=document.getElementById('fxFrom').value;
-  const to=document.getElementById('fxTo').value;
+  const from=document.getElementById('fxFrom').value, to=document.getElementById('fxTo').value;
   const {mid,buy,sell,source}=getPairRates(from,to);
   const activeRate=fxMode==='buy'?buy:(fxMode==='sell'?sell:mid);
-  const converted=amount*activeRate;
-  const fromSym=CURRENCY_LABELS[from]||from;
-  const toSym=CURRENCY_LABELS[to]||to;
+  const fromSym=CURRENCY_LABELS[from]||from, toSym=CURRENCY_LABELS[to]||to;
   const dp=activeRate<1?4:2;
 
   document.getElementById('fxBuyRateText').textContent=`1 ${fromSym} = ${formatMoney(buy,buy<1?4:2)} ${toSym}`;
@@ -1438,29 +1260,14 @@ function convertCurrency(){
 
   document.getElementById('fxUnitRate').textContent=`1 ${fromSym} = ${formatMoney(activeRate,dp)} ${toSym}`;
   document.getElementById('fxResultLabel').textContent=fxMode==='buy'?'المقابل بسعر الشراء (الصرافة كتشتري)':(fxMode==='sell'?'المقابل بسعر البيع (الصرافة كتبيع)':'المقابل الصافي (سعر السوق)');
-  document.getElementById('fxResultValue').textContent=`${formatMoney(converted,2)} ${toSym}`;
+  document.getElementById('fxResultValue').textContent=`${formatMoney(amount*activeRate,2)} ${toSym}`;
   document.getElementById('fxReverseRate').textContent=`1 ${toSym} = ${formatMoney(1/activeRate,4)} ${fromSym}`;
 
-  const badge=document.getElementById('fxStatusBadge');
-  const meta=document.getElementById('fxUpdatedAt');
-  if(source==='board'){
-    badge.textContent='لوحة الصرافة';
-    badge.className='fx-status offline';
-    meta.textContent='محسوب بأسعار الشراء والبيع اللي دخلتي';
-  }else if(source==='spread' && fxMode!=='mid'){
-    const pct=parseFloat(document.getElementById('fxSpreadPct').value)||0;
-    badge.textContent=`هامش ${pct}%`;
-    badge.className='fx-status offline';
-    meta.textContent=fxIsLive?`سعر مباشر (${fxLastUpdated}) ± هامش ${pct}%`:`سعر مرجعي (${fxLastUpdated}) ± هامش ${pct}%`;
-  }else if(fxIsLive){
-    badge.textContent='مباشر ✓';
-    badge.className='fx-status';
-    meta.textContent=`آخر تحديث مباشر: ${fxLastUpdated}`;
-  }else{
-    badge.textContent='مرجعي';
-    badge.className='fx-status offline';
-    meta.textContent=`آخر سعر مرجعي محفوظ (${fxLastUpdated})`;
-  }
+  const badge=document.getElementById('fxStatusBadge'), meta=document.getElementById('fxUpdatedAt');
+  if(source==='board'){badge.textContent='لوحة الصرافة';badge.className='fx-status offline';meta.textContent='محسوب بأسعار الشراء والبيع اللي دخلتي';}
+  else if(source==='spread' && fxMode!=='mid'){const pct=parseFloat(document.getElementById('fxSpreadPct').value)||0;badge.textContent=`هامش ${pct}%`;badge.className='fx-status offline';meta.textContent=`سعر (${fxLastUpdated}) ± هامش ${pct}%`;}
+  else if(fxIsLive){badge.textContent='مباشر ✓';badge.className='fx-status';meta.textContent=`آخر تحديث مباشر: ${fxLastUpdated}`;}
+  else{badge.textContent='مرجعي';badge.className='fx-status offline';meta.textContent=`آخر سعر مرجعي محفوظ (${fxLastUpdated})`;}
 
   const table=document.getElementById('fxQuickTable');
   if(table){
@@ -1474,144 +1281,96 @@ async function fetchLiveRates(manual=false){
     const res=await fetch('https://open.er-api.com/v6/latest/EUR');
     const data=await res.json();
     if(data?.result==='success' && data.rates?.MAD){
-      fxRatesEUR={
-        EUR:1,
-        MAD:Number(data.rates.MAD),
-        USD:Number(data.rates.USD)||fxRatesEUR.USD,
-        GBP:Number(data.rates.GBP)||fxRatesEUR.GBP
-      };
-      const now=new Date();
-      fxLastUpdated=now.toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'});
+      fxRatesEUR={EUR:1,MAD:Number(data.rates.MAD),USD:Number(data.rates.USD)||fxRatesEUR.USD,GBP:Number(data.rates.GBP)||fxRatesEUR.GBP};
+      fxLastUpdated=new Date().toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'});
       fxIsLive=true;
       localStorage.setItem(FX_CACHE_KEY,JSON.stringify({rates:fxRatesEUR,updatedAt:fxLastUpdated}));
       convertCurrency();
-      if(manual)showToast('تم تحديث سعر السوق المباشر ✓');
+      if(manual)showToast('تم تحديث السعر ✓');
       return;
     }
   }catch(e){}
-  fxIsLive=false;
-  convertCurrency();
-  if(manual)showToast('تعذر التحديث، تم استعمال آخر سعر محفوظ');
+  fxIsLive=false;convertCurrency();
+  if(manual)showToast('تم استعمال السعر المرجعي');
 }
 
 function applyBoardRates(){
-  const buyVal=parseFloat(document.getElementById('fxBoardBuy').value);
-  const sellVal=parseFloat(document.getElementById('fxBoardSell').value);
-  const validBuy=Number.isFinite(buyVal)&&buyVal>0?buyVal:0;
-  const validSell=Number.isFinite(sellVal)&&sellVal>0?sellVal:0;
-  if(!validBuy && !validSell){
-    showToast('دخل سعر الشراء أو البيع على الأقل');
-    return;
-  }
-  const from=document.getElementById('fxFrom').value;
-  const to=document.getElementById('fxTo').value;
+  const buyVal=parseFloat(document.getElementById('fxBoardBuy').value), sellVal=parseFloat(document.getElementById('fxBoardSell').value);
+  const validBuy=Number.isFinite(buyVal)&&buyVal>0?buyVal:0, validSell=Number.isFinite(sellVal)&&sellVal>0?sellVal:0;
+  if(!validBuy && !validSell){showToast('دخل سعر الشراء أو البيع');return}
+  const from=document.getElementById('fxFrom').value, to=document.getElementById('fxTo').value;
   const board=getBoardMap();
-  delete board[`${to}_${from}`];
-  board[`${from}_${to}`]={buy:validBuy,sell:validSell};
+  delete board[`${to}_${from}`];board[`${from}_${to}`]={buy:validBuy,sell:validSell};
   localStorage.setItem(FX_BOARD_KEY,JSON.stringify(board));
   if(validBuy && fxMode==='mid')setFxMode('buy');
   else if(validSell && fxMode==='mid')setFxMode('sell');
   else convertCurrency();
-  showToast('تحفظت أسعار لوحة الصرافة ✓');
+  showToast('تحفظت أسعار الصرافة ✓');
 }
 
 function resetToAutoRate(){
-  const from=document.getElementById('fxFrom').value;
-  const to=document.getElementById('fxTo').value;
-  const board=getBoardMap();
-  delete board[`${from}_${to}`];
-  delete board[`${to}_${from}`];
+  const from=document.getElementById('fxFrom').value, to=document.getElementById('fxTo').value;
+  const board=getBoardMap();delete board[`${from}_${to}`];delete board[`${to}_${from}`];
   localStorage.setItem(FX_BOARD_KEY,JSON.stringify(board));
-  document.getElementById('fxBoardBuy').value='';
-  document.getElementById('fxBoardSell').value='';
-  document.getElementById('fxSpreadPct').value='0';
+  document.getElementById('fxBoardBuy').value='';document.getElementById('fxBoardSell').value='';document.getElementById('fxSpreadPct').value='0';
   localStorage.setItem(FX_SPREAD_KEY,'0');
-  setFxMode('mid');
-  showToast('رجعتي للسعر المباشر ✓');
+  setFxMode('mid');showToast('رجعتي للسعر المباشر ✓');
 }
 
 function copyFxResult(){
-  const amount=document.getElementById('fxAmount').value||'0';
-  const from=document.getElementById('fxFrom').value;
-  const fromSym=CURRENCY_LABELS[from]||from;
-  const resText=document.getElementById('fxResultValue').textContent;
-  const tag=fxMode==='buy'?' (شراء)':(fxMode==='sell'?' (بيع)':'');
-  const line=`${amount} ${fromSym} = ${resText}${tag}`;
+  const amount=document.getElementById('fxAmount').value||'0', fromSym=CURRENCY_LABELS[document.getElementById('fxFrom').value]||document.getElementById('fxFrom').value;
+  const line=`${amount} ${fromSym} = ${document.getElementById('fxResultValue').textContent}`;
   navigator.clipboard?.writeText(line).then(()=>showToast(`تم النسخ: ${line}`)).catch(()=>showToast(line));
 }
 
-/* ================= CHARAFI LOCATIONS (GOOGLE MAPS STYLE + FREQUENT BOX) ================= */
+/* ================= CHARAFI LOCATIONS ================= */
 let map=null, selectedMarker=null, myMarker=null, routeLayer=null;
 let selectedPlace=null, myCoords=null, lastRouteDest=null;
 
 function getFrequentLocations(){
-  try{
-    const list=JSON.parse(localStorage.getItem(FREQ_LOC_STORAGE_KEY)||'[]');
-    return Array.isArray(list)?list:[];
-  }catch(e){return []}
+  try{const list=JSON.parse(localStorage.getItem(FREQ_LOC_STORAGE_KEY)||'[]');return Array.isArray(list)?list:[];}
+  catch(e){return []}
 }
-
 function setFrequentLocations(list){
-  localStorage.setItem(FREQ_LOC_STORAGE_KEY,JSON.stringify(list));
+  try{localStorage.setItem(FREQ_LOC_STORAGE_KEY,JSON.stringify(list))}catch(e){}
 }
-
 function parseCoordsFromInput(raw){
   const m=String(raw||'').match(/(-?\d{1,2}\.\d{3,})\s*[,،\s]\s*(-?\d{1,3}\.\d{3,})/);
   if(!m)return null;
   const lat=parseFloat(m[1]), lon=parseFloat(m[2]);
-  if(Math.abs(lat)<=90 && Math.abs(lon)<=180)return {lat,lon};
-  return null;
+  return (Math.abs(lat)<=90 && Math.abs(lon)<=180)?{lat,lon}:null;
 }
 
 async function pasteFromClipboardToFreq(){
   try{
     const txt=await navigator.clipboard?.readText();
-    if(txt){
-      document.getElementById('freqPasteInput').value=txt.trim();
-      showToast('تم اللصق من الحافظة 📋');
-    }else{
-      showToast('الحافظة خاوية، لصق بيدك هنا');
-    }
-  }catch(e){
-    showToast('ضغط مطوّل داخل الخانة ولصق مباشرة');
-  }
+    if(txt){document.getElementById('freqPasteInput').value=txt.trim();showToast('تم اللصق 📋');}
+    else showToast('الحافظة خاوية');
+  }catch(e){showToast('لصق بيدك داخل الخانة')}
 }
 
 function addFrequentLocation(){
-  const aliasInput=document.getElementById('freqAliasInput');
-  const pasteInput=document.getElementById('freqPasteInput');
+  const aliasInput=document.getElementById('freqAliasInput'), pasteInput=document.getElementById('freqPasteInput');
   const rawValue=pasteInput.value.trim();
-  if(!rawValue){
-    showToast('كوبي أو لصق رابط أو إحداثيات أو اسم بلاصة أولا');
-    return;
-  }
+  if(!rawValue){showToast('كوبي أو لصق رابط أو إحداثيات أو اسم بلاصة');return}
   const coords=parseCoordsFromInput(rawValue);
   const label=(aliasInput.value.trim()||rawValue).slice(0,90);
   const list=getFrequentLocations();
-  list.unshift({
-    id:Date.now(),
-    name:label,
-    raw:rawValue,
-    lat:coords?coords.lat:null,
-    lon:coords?coords.lon:null,
-    visits:1
-  });
+  list.unshift({id:Date.now(),name:label,raw:rawValue,lat:coords?coords.lat:null,lon:coords?coords.lon:null,visits:1});
   setFrequentLocations(list);
-  aliasInput.value='';
-  pasteInput.value='';
+  aliasInput.value='';pasteInput.value='';
   renderFrequentLocations();
-  showToast('تضاف المكان للقائمة السريعة 📌✓');
+  showToast('تضاف المكان 📌✓');
 }
 
 function deleteFrequentLocation(id){
   setFrequentLocations(getFrequentLocations().filter(item=>item.id!==id));
   renderFrequentLocations();
-  showToast('تم حذف المكان من القائمة السريعة');
+  showToast('تم الحذف');
 }
 
 async function openFrequentPlace(id){
-  const list=getFrequentLocations();
-  const item=list.find(x=>x.id===id);
+  const list=getFrequentLocations(), item=list.find(x=>x.id===id);
   if(!item)return;
   item.visits=(item.visits||0)+1;
   setFrequentLocations(list);
@@ -1619,25 +1378,22 @@ async function openFrequentPlace(id){
 
   if(Number.isFinite(item.lat)&&Number.isFinite(item.lon)){
     initMap();
-    if(map)map.invalidateSize();
-    selectedPlace={lat:item.lat,lon:item.lon,name:item.name};
-    map?.setView([item.lat,item.lon],15);
-    setSelectedMarker([item.lat,item.lon],item.name);
-    await drawRealRoute(item.lat,item.lon,item.name);
-    return;
+    if(map){
+      map.invalidateSize();
+      selectedPlace={lat:item.lat,lon:item.lon,name:item.name};
+      map.setView([item.lat,item.lon],15);
+      setSelectedMarker([item.lat,item.lon],item.name);
+      await drawRealRoute(item.lat,item.lon,item.name);
+      return;
+    }
   }
-
   document.getElementById('placeSearch').value=item.raw;
   await searchPlace();
 }
 
 function buildFrequentMapsUrl(item){
-  if(Number.isFinite(item.lat)&&Number.isFinite(item.lon)){
-    return `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}`;
-  }
-  if(/^https?:\/\//i.test(item.raw)){
-    return item.raw;
-  }
+  if(Number.isFinite(item.lat)&&Number.isFinite(item.lon))return `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}`;
+  if(/^https?:\/\//i.test(item.raw))return item.raw;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.raw)}`;
 }
 
@@ -1646,57 +1402,25 @@ function renderFrequentLocations(){
   if(!container)return;
   const list=getFrequentLocations();
   if(!list.length){
-    container.innerHTML='<p class="qr-hint">مازال ما زدتي حتى بلاصة متكررة. لصق رابط أو إحداثيات هنا باش توصل ليها فثانية.</p>';
+    container.innerHTML='<p class="qr-hint">مازال ما زدتي حتى بلاصة متكررة.</p>';
     return;
   }
   container.innerHTML='';
   list.forEach(item=>{
-    const card=document.createElement('div');
-    card.className='saved-item frequent';
-
-    const top=document.createElement('div');
-    top.className='saved-top';
-
+    const card=document.createElement('div');card.className='saved-item frequent';
+    const top=document.createElement('div');top.className='saved-top';
     const info=document.createElement('div');
-    const title=document.createElement('div');
-    title.className='saved-title';
-    title.textContent=`📌 ${item.name}`;
-    const sub=document.createElement('div');
-    sub.className='saved-coords';
-    sub.textContent=item.raw;
+    const title=document.createElement('div');title.className='saved-title';title.textContent=`📌 ${item.name}`;
+    const sub=document.createElement('div');sub.className='saved-coords';sub.textContent=item.raw;
     info.append(title,sub);
-
-    const badge=document.createElement('span');
-    badge.className='freq-badge';
-    badge.textContent=`${item.visits||1} مرات`;
-
+    const badge=document.createElement('span');badge.className='freq-badge';badge.textContent=`${item.visits||1} مرات`;
     top.append(info,badge);
 
-    const actions=document.createElement('div');
-    actions.className='saved-actions';
-
-    const goBtn=document.createElement('button');
-    goBtn.className='route-btn';
-    goBtn.textContent='🧭 الطريق';
-    goBtn.onclick=()=>openFrequentPlace(item.id);
-
-    const gmLink=document.createElement('a');
-    gmLink.className='gmaps-btn';
-    gmLink.textContent='Google Maps';
-    gmLink.target='_blank';
-    gmLink.rel='noopener noreferrer';
-    gmLink.href=buildFrequentMapsUrl(item);
-
-    const copyBtn=document.createElement('button');
-    copyBtn.textContent='نسخ';
-    copyBtn.onclick=()=>{
-      navigator.clipboard?.writeText(item.raw).then(()=>showToast('تم نسخ العنوان/الرابط 📋')).catch(()=>showToast(item.raw));
-    };
-
-    const delBtn=document.createElement('button');
-    delBtn.className='delete';
-    delBtn.textContent='حذف';
-    delBtn.onclick=()=>deleteFrequentLocation(item.id);
+    const actions=document.createElement('div');actions.className='saved-actions';
+    const goBtn=document.createElement('button');goBtn.type='button';goBtn.className='route-btn';goBtn.textContent='🧭 الطريق';goBtn.onclick=()=>openFrequentPlace(item.id);
+    const gmLink=document.createElement('a');gmLink.className='gmaps-btn';gmLink.textContent='Google Maps';gmLink.target='_blank';gmLink.rel='noopener noreferrer';gmLink.href=buildFrequentMapsUrl(item);
+    const copyBtn=document.createElement('button');copyBtn.type='button';copyBtn.textContent='نسخ';copyBtn.onclick=()=>navigator.clipboard?.writeText(item.raw).then(()=>showToast('تم النسخ 📋')).catch(()=>showToast(item.raw));
+    const delBtn=document.createElement('button');delBtn.type='button';delBtn.className='delete';delBtn.textContent='حذف';delBtn.onclick=()=>deleteFrequentLocation(item.id);
 
     actions.append(goBtn,gmLink,copyBtn,delBtn);
     card.append(top,actions);
@@ -1710,61 +1434,41 @@ function getStoredLocations(){
     list=JSON.parse(localStorage.getItem(LOC_STORAGE_KEY)||'[]');
     if(!list.length){
       const legacy=JSON.parse(localStorage.getItem(LEGACY_LOC_KEY)||'[]');
-      if(Array.isArray(legacy)&&legacy.length){
-        list=legacy;
-        localStorage.setItem(LOC_STORAGE_KEY,JSON.stringify(list));
-      }
+      if(Array.isArray(legacy)&&legacy.length){list=legacy;localStorage.setItem(LOC_STORAGE_KEY,JSON.stringify(list));}
     }
   }catch(e){list=[]}
   return Array.isArray(list)?list:[];
 }
 
 function setStoredLocations(list){
-  localStorage.setItem(LOC_STORAGE_KEY,JSON.stringify(list));
-  localStorage.setItem(LEGACY_LOC_KEY,JSON.stringify(list));
+  try{localStorage.setItem(LOC_STORAGE_KEY,JSON.stringify(list));localStorage.setItem(LEGACY_LOC_KEY,JSON.stringify(list));}catch(e){}
 }
 
 function initMap(){
-  if(map)return;
-  const startLat=41.6488, startLon=-0.8891;
-  map=L.map('map').setView([startLat,startLon],12);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-    maxZoom:19,
-    attribution:'&copy; OpenStreetMap'
-  }).addTo(map);
-
-  map.on('click',async e=>{
-    const customName=document.getElementById('customPlaceName').value.trim();
-    selectedPlace={
-      lat:e.latlng.lat,
-      lon:e.latlng.lng,
-      name:customName||'مكان محدد على الخريطة'
-    };
-    setSelectedMarker([e.latlng.lat,e.latlng.lng],selectedPlace.name);
-    if(!customName){
-      await getPlaceName(e.latlng.lat,e.latlng.lng);
-    }
-  });
-
-  renderSavedMarkersOnMap();
-  fetchCurrentCoords(false);
+  if(map || typeof L==='undefined')return;
+  try{
+    map=L.map('map').setView([41.6488,-0.8891],12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(map);
+    map.on('click',async e=>{
+      const customName=document.getElementById('customPlaceName').value.trim();
+      selectedPlace={lat:e.latlng.lat,lon:e.latlng.lng,name:customName||'مكان محدد على الخريطة'};
+      setSelectedMarker([e.latlng.lat,e.latlng.lng],selectedPlace.name);
+      if(!customName)await getPlaceName(e.latlng.lat,e.latlng.lng);
+    });
+    renderSavedMarkersOnMap();
+    fetchCurrentCoords(false);
+  }catch(e){}
 }
 
 function renderSavedMarkersOnMap(){
-  if(!map)return;
+  if(!map || typeof L==='undefined')return;
   getStoredLocations().forEach(p=>{
-    L.circleMarker([p.lat,p.lon],{
-      radius:7,
-      color:'#171006',
-      weight:2,
-      fillColor:'#ffc52e',
-      fillOpacity:0.95
-    }).addTo(map).bindPopup(`⭐ <b>${escapeHtml(p.name)}</b>`);
+    L.circleMarker([p.lat,p.lon],{radius:7,color:'#171006',weight:2,fillColor:'#ffc52e',fillOpacity:0.95}).addTo(map).bindPopup(`⭐ <b>${escapeHtml(p.name)}</b>`);
   });
 }
 
 function setSelectedMarker(position,label=''){
-  if(!map)return;
+  if(!map || typeof L==='undefined')return;
   if(selectedMarker)map.removeLayer(selectedMarker);
   selectedMarker=L.marker(position).addTo(map);
   if(label)selectedMarker.bindPopup(escapeHtml(label)).openPopup();
@@ -1782,74 +1486,47 @@ async function getPlaceName(lat,lon){
 }
 
 async function searchPlace(){
-  const query=document.getElementById('placeSearch').value.trim();
-  const box=document.getElementById('searchResults');
-  if(!query){alert('كتب اسم المدينة أو المكان اللي كتقلب عليه');return}
+  const query=document.getElementById('placeSearch').value.trim(), box=document.getElementById('searchResults');
+  if(!query){alert('كتب اسم المدينة أو المكان');return}
   box.innerHTML='<p class="qr-hint">جاري البحث...</p>';
   try{
     const res=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&q=${encodeURIComponent(query)}`);
     const results=await res.json();
-    if(!results.length){
-      box.innerHTML='<p class="qr-hint">ما لقيناش هاد المكان، جرب سمية أخرى.</p>';
-      return;
-    }
+    if(!results.length){box.innerHTML='<p class="qr-hint">ما لقيناش هاد المكان.</p>';return}
     box.innerHTML='';
     results.forEach((place,idx)=>{
       const lat=parseFloat(place.lat), lon=parseFloat(place.lon);
-      const row=document.createElement('div');
-      row.className='search-hit';
-      const title=document.createElement('span');
-      title.textContent=place.display_name;
-      const pickBtn=document.createElement('button');
-      pickBtn.textContent='اختيار + طريق';
+      const row=document.createElement('div');row.className='search-hit';
+      const title=document.createElement('span');title.textContent=place.display_name;
+      const pickBtn=document.createElement('button');pickBtn.type='button';pickBtn.textContent='اختيار + طريق';
       pickBtn.onclick=()=>{
         selectedPlace={lat,lon,name:place.display_name};
-        map.setView([lat,lon],15);
-        setSelectedMarker([lat,lon],place.display_name);
+        if(map){map.setView([lat,lon],15);setSelectedMarker([lat,lon],place.display_name);}
         drawRealRoute(lat,lon,place.display_name);
       };
-      row.append(title,pickBtn);
-      box.appendChild(row);
+      row.append(title,pickBtn);box.appendChild(row);
       if(idx===0){
         selectedPlace={lat,lon,name:place.display_name};
-        map.setView([lat,lon],15);
-        setSelectedMarker([lat,lon],place.display_name);
+        if(map){map.setView([lat,lon],15);setSelectedMarker([lat,lon],place.display_name);}
       }
     });
-  }catch(e){
-    box.innerHTML='<p class="qr-hint">وقع مشكل في الاتصال بالبحث.</p>';
-  }
+  }catch(e){box.innerHTML='<p class="qr-hint">وقع مشكل في الاتصال.</p>';}
 }
 
 function fetchCurrentCoords(withRoute=false){
   return new Promise(resolve=>{
-    if(!navigator.geolocation){
-      if(withRoute)alert('الموقع الجغرافي غير متوفر فهاد الجهاز');
-      resolve(null);
-      return;
-    }
+    if(!navigator.geolocation){if(withRoute)alert('الموقع الجغرافي غير متوفر');resolve(null);return}
     navigator.geolocation.getCurrentPosition(async pos=>{
       const lat=pos.coords.latitude, lon=pos.coords.longitude;
       myCoords={lat,lon};
-      if(map){
+      if(map && typeof L!=='undefined'){
         if(myMarker)map.removeLayer(myMarker);
-        myMarker=L.circleMarker([lat,lon],{
-          radius:9,
-          color:'#ffffff',
-          weight:2.5,
-          fillColor:'#3b82f6',
-          fillOpacity:1
-        }).addTo(map).bindPopup('📍 موقعي الحالي');
+        myMarker=L.circleMarker([lat,lon],{radius:9,color:'#ffffff',weight:2.5,fillColor:'#3b82f6',fillOpacity:1}).addTo(map).bindPopup('📍 موقعي الحالي');
         map.setView([lat,lon],14);
       }
-      if(withRoute && selectedPlace){
-        await drawRealRoute(selectedPlace.lat,selectedPlace.lon,selectedPlace.name);
-      }
+      if(withRoute && selectedPlace)await drawRealRoute(selectedPlace.lat,selectedPlace.lon,selectedPlace.name);
       resolve(myCoords);
-    },()=>{
-      if(withRoute)alert('فعل الموقع الجغرافي (GPS) باش نحسب ليك الطريق من بلاصتك');
-      resolve(null);
-    },{enableHighAccuracy:true,timeout:10000});
+    },()=>{if(withRoute)alert('فعل GPS باش نحسب الطريق');resolve(null);},{enableHighAccuracy:true,timeout:8000});
   });
 }
 
@@ -1863,5 +1540,123 @@ async function myLocation(drawRouteIfPossible=false){
 }
 
 async function routeToSelectedPlace(){
-  if(!selectedPlace){
-    alert('اختار بلاصة من الخريطة
+  if(!selectedPlace){alert('اختار بلاصة أولا');return}
+  await drawRealRoute(selectedPlace.lat,selectedPlace.lon,selectedPlace.name);
+}
+
+async function drawRealRoute(destLat,destLon,destName='الوجهة'){
+  initMap();
+  if(!myCoords)await fetchCurrentCoords(false);
+  const start=myCoords || (map?map.getCenter():{lat:41.6488,lng:-0.8891});
+  const sLon=start.lng ?? start.lon;
+  const mode=document.getElementById('travelMode').value||'driving';
+  const osrmProfile=mode==='walking'?'foot':(mode==='cycling'?'bike':'driving');
+  lastRouteDest={lat:destLat,lon:destLon,name:destName};
+
+  const gmapsMode=mode==='walking'?'walking':(mode==='cycling'?'bicycling':'driving');
+  document.getElementById('openGoogleMapsLink').href=`https://www.google.com/maps/dir/?api=1&origin=${start.lat},${sLon}&destination=${destLat},${destLon}&travelmode=${gmapsMode}`;
+  document.getElementById('routeDestText').textContent=`🧭 الطريق إلى: ${destName}`;
+  document.getElementById('routeBox').classList.add('show');
+  document.getElementById('routeDist').textContent='...';
+  document.getElementById('routeTime').textContent='...';
+
+  try{
+    const res=await fetch(`https://router.project-osrm.org/route/v1/${osrmProfile}/${sLon},${start.lat};${destLon},${destLat}?overview=full&geometries=geojson`);
+    const data=await res.json();
+    if(data.code==='Ok' && data.routes?.length){
+      const route=data.routes[0];
+      if(map && typeof L!=='undefined'){
+        const coords=route.geometry.coordinates.map(([lon,lat])=>[lat,lon]);
+        if(routeLayer)map.removeLayer(routeLayer);
+        routeLayer=L.polyline(coords,{color:'#ffc52e',weight:6,opacity:0.92}).addTo(map);
+        map.fitBounds(routeLayer.getBounds(),{padding:[28,28]});
+      }
+      const km=(route.distance/1000).toFixed(route.distance>=10000?0:1);
+      const totalMins=Math.max(1,Math.round(route.duration/60));
+      const hrs=Math.floor(totalMins/60), mins=totalMins%60;
+      document.getElementById('routeDist').textContent=`${km} km`;
+      document.getElementById('routeTime').textContent=hrs>0?`${hrs} س و ${mins} د`:`${mins} دقيقة`;
+    }else{
+      document.getElementById('routeDist').textContent='غير متوفر';
+      document.getElementById('routeTime').textContent='استعمل Google Maps';
+    }
+  }catch(e){
+    document.getElementById('routeDist').textContent='خطأ في الشبكة';
+    document.getElementById('routeTime').textContent='استعمل Google Maps';
+  }
+}
+
+function clearRoute(){
+  if(routeLayer && map){map.removeLayer(routeLayer);routeLayer=null}
+  lastRouteDest=null;
+  document.getElementById('routeBox').classList.remove('show');
+}
+
+function saveCurrentLocation(){
+  if(!selectedPlace){alert('حدد بلاصة أولا');return}
+  const customInput=document.getElementById('customPlaceName');
+  const finalName=(customInput.value.trim()||selectedPlace.name||'مكان محفوظ').trim();
+  const locations=getStoredLocations();
+  locations.unshift({id:Date.now(),name:finalName,lat:selectedPlace.lat,lon:selectedPlace.lon});
+  setStoredLocations(locations);
+  customInput.value='';
+  renderSavedMarkersOnMap();
+  loadSavedLocations();
+  alert('تحفظت البلاصة ⭐');
+}
+
+function loadSavedLocations(){
+  const container=document.getElementById('savedLocations');
+  if(!container)return;
+  const locations=getStoredLocations();
+  container.innerHTML='';
+  if(!locations.length){
+    container.innerHTML='<p style="color:#aaa;text-align:center;font-size:13px">مازال ما حفظتي حتى بلاصة.</p>';
+    return;
+  }
+  locations.forEach(place=>{
+    const item=document.createElement('div');item.className='saved-item';
+    const top=document.createElement('div');top.className='saved-top';
+    const info=document.createElement('div');
+    const title=document.createElement('div');title.className='saved-title';title.textContent=`⭐ ${place.name}`;
+    const coords=document.createElement('div');coords.className='saved-coords';coords.textContent=`${Number(place.lat).toFixed(5)}, ${Number(place.lon).toFixed(5)}`;
+    info.append(title,coords);top.append(info);
+
+    const actions=document.createElement('div');actions.className='saved-actions';
+    const routeBtn=document.createElement('button');routeBtn.type='button';routeBtn.className='route-btn';routeBtn.textContent='🧭 الطريق';
+    routeBtn.onclick=()=>{
+      showPage('locations');
+      selectedPlace={lat:place.lat,lon:place.lon,name:place.name};
+      setTimeout(()=>{
+        if(map){map.setView([place.lat,place.lon],15);setSelectedMarker([place.lat,place.lon],place.name);}
+        drawRealRoute(place.lat,place.lon,place.name);
+      },250);
+    };
+    const gmapsBtn=document.createElement('a');gmapsBtn.className='gmaps-btn';gmapsBtn.textContent='Google Maps';gmapsBtn.target='_blank';gmapsBtn.rel='noopener noreferrer';gmapsBtn.href=`https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lon}`;
+    const removeBtn=document.createElement('button');removeBtn.type='button';removeBtn.className='delete';removeBtn.textContent='حذف';removeBtn.onclick=()=>deleteLocation(place.id);
+
+    actions.append(routeBtn,gmapsBtn,removeBtn);item.append(top,actions);container.appendChild(item);
+  });
+}
+
+function deleteLocation(id){
+  setStoredLocations(getStoredLocations().filter(p=>p.id!==id));
+  loadSavedLocations();
+}
+
+function escapeHtml(str){
+  return String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+}
+
+window.addEventListener('load',()=>{
+  try{loadWifiConfig()}catch(e){}
+  try{loadSavedLocations()}catch(e){}
+  try{renderFrequentLocations()}catch(e){}
+  try{loadFxCache();syncBoardInputs();renderQuickChips();convertCurrency();fetchLiveRates(false);}catch(e){}
+  try{refreshVaultScreenState()}catch(e){}
+  try{renderScanPages()}catch(e){}
+  try{renderContacts()}catch(e){}
+});
+</script>
+</body>
+</html>
