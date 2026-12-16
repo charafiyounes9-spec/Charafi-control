@@ -11,23 +11,6 @@
 <title>CHARAFI WIFI ROYAL</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-/* CHARAFI CHANGE - FORCE SHOW */
-#home .home-grid{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:13px!important;
-}
-#home .home-grid .tile{
-  display:flex!important;
-  visibility:visible!important;
-  opacity:1!important;
-}
-#home .home-grid .tile:nth-child(3){
-  display:flex!important;
-  visibility:visible!important;
-  order:3!important;
-}
-
 :root{--bg:#090909;--gold:#ffc52e;--orange:#f97316;--border:#5b3b0a;--soft:#1b160b;--text:#fff;--muted:#b9b1a1;--ok:#22c55e}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at top,#29200c 0,#090909 42%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
@@ -41,6 +24,7 @@ header{position:relative;padding:18px 16px 20px;text-align:center;background:lin
 header h1{margin:10px 0 0;font-size:22px;font-weight:900;color:var(--gold);letter-spacing:.5px}
 .container{padding:16px;max-width:680px;margin:auto}.page{display:none}.page.active{display:block}
 .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:5px}
+.home-grid .tile:last-child{grid-column:span 2;min-height:105px}
 .tile{background:linear-gradient(145deg,#211a0d,#0d0d0d);border:1px solid #9a6b16;border-radius:20px;padding:20px 10px;min-height:120px;text-align:center;box-shadow:0 8px 22px #0008;color:white;font-weight:800;transition:.15s;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .tile:active{transform:scale(.96);border-color:var(--gold)}.tile .emoji{font-size:35px;display:block;margin-bottom:9px}.tile small{font-size:12px;color:#ffe4a0}
 .qr-tile-badge{width:54px;height:54px;border-radius:16px;border:1.5px solid var(--gold);background:linear-gradient(145deg,#ffcf45,#d97706);color:#171006;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;margin-bottom:9px;box-shadow:0 6px 16px #f59e0b36}
@@ -49,8 +33,9 @@ h2{font-size:19px;margin:0 0 14px;color:var(--gold)}h3{font-size:15px;margin:16p
 input,select,textarea{width:100%;border:1px solid #6b4a12;border-radius:12px;padding:13px;background:#100e09;margin:6px 0;outline:none;color:white}
 input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .btn{width:100%;border:0;border-radius:13px;padding:12px 14px;background:linear-gradient(135deg,#ffcf45,#e88b09);color:#171006;font-weight:900;margin-top:8px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn.secondary{background:#211a0d;color:#ffda78;border:1px solid #805b16}.btn.dark{background:#374151;color:white}.btn.danger{background:#7f1d1d;color:#fff}
+.btn.secondary{background:#211a0d;color:#ffda78;border:1px solid #805b16}.btn.dark{background:#374151;color:white}.btn.danger{background:#7f1d1d;color:#fff}.btn.wa{background:#16a34a;color:#fff}
 .btn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.btn-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
 .back{display:inline-flex;align-items:center;gap:6px;border:1px solid #805b16;background:#17130b;color:var(--gold);padding:9px 14px;border-radius:12px;font-weight:800;margin-bottom:12px}
 .qr-hint{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
 .route-box{background:#151109;border:1px solid #9a6b16;border-radius:15px;padding:12px;margin-top:12px;display:none}
@@ -78,6 +63,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .social-link:active{transform:scale(.93)}.social-link svg{width:62%;height:62%;display:block}
 .whatsapp{background:#25D366}.instagram{background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 78%,#4f5bd5)}
 .facebook{background:#1877F2}.messenger{background:linear-gradient(135deg,#00B2FF,#006AFF 55%,#A033FF)}
+.quick-apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.quick-app-btn{border:1px solid #805b16;background:#191308;color:#ffe4a0;border-radius:12px;padding:10px;font-weight:800;font-size:12.5px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.quick-app-btn:active{transform:scale(.97);border-color:var(--gold)}
 footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .modal{display:none;position:fixed;inset:0;z-index:9999;background:#000d;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}.modal-content{background:#111;border:1px solid var(--gold);border-radius:20px;padding:18px;width:100%;max-width:360px;text-align:center}
@@ -89,7 +77,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .wifi-edit-box{margin-top:10px;background:#171209;border:1px solid #5b3b0a;border-radius:13px;padding:10px;text-align:right;font-size:12px}
 .wifi-edit-box summary{color:#ffe4a0;font-weight:800;cursor:pointer;list-style:none}
 
-/* === CHARAFI CHANGE (Currency Converter + Buy/Sell Desk) === */
+/* === CHARAFI CHANGE === */
 .fx-rate-banner{background:linear-gradient(135deg,#241907,#120d05);border:1px solid #9a6b16;border-radius:15px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .fx-rate-main{font-size:16px;font-weight:900;color:var(--gold);direction:ltr;unicode-bidi:embed}
 .fx-rate-meta{font-size:11px;color:var(--muted);margin-top:3px}
@@ -122,7 +110,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .fx-table-row{display:flex;justify-content:space-between;align-items:center;background:#151109;border:1px solid #4d3309;border-radius:11px;padding:9px 12px;font-size:13px;direction:ltr}
 .fx-table-row strong{color:var(--gold)}
 
-/* === CHARAFI PASSWORDS (Encrypted Vault) === */
+/* === CHARAFI PASSWORDS === */
 .vault-lock-card{background:linear-gradient(145deg,#241907,#0f0b05);border:1.5px solid #9a6b16;border-radius:18px;padding:18px 14px;text-align:center}
 .vault-shield{width:64px;height:64px;border-radius:20px;margin:0 auto 10px;background:linear-gradient(145deg,#ffcf45,#b45309);color:#171006;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 20px #f59e0b33}
 .vault-topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#141008;border:1px solid #6b4a12;border-radius:13px;padding:9px 12px;margin-bottom:10px}
@@ -139,7 +127,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .pw-mini-btn.del{background:#7f1d1d;border-color:#991b1b;color:#fff}
 .pw-note{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
 
-/* === CHARAFI SCANNER (Camera to PDF) === */
+/* === CHARAFI SCANNER === */
 .scan-capture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px}
 .scan-capture-btn{background:linear-gradient(145deg,#241908,#120d06);border:1.5px dashed #b47d1a;border-radius:16px;padding:15px 10px;color:#ffe4a0;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
 .scan-capture-btn:active{transform:scale(.97);border-color:var(--gold)}
@@ -156,7 +144,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .scan-page-tools button.del{background:#7f1d1d;border-color:#991b1b;color:#fff}
 .scan-empty{background:#120e07;border:1px dashed #5b3b0a;border-radius:14px;padding:20px 12px;text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
 
-/* === CHARAFI CONTACTS (Quick Call + WhatsApp) === */
+/* === CHARAFI CONTACTS === */
 .ct-filter-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:6px 0 10px}
 .ct-chip{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}
 .ct-chip.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
@@ -320,13 +308,14 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 
     <input id="pdfFileName" placeholder="اسم ملف PDF (مثال: DNI-Charafi أو Factura)" value="CHARAFI-SCAN">
 
-    <div class="btn-row">
-      <button type="button" class="btn" onclick="generateScannedPDF()">📥 تحويل وتحميل PDF</button>
-      <button type="button" class="btn secondary" onclick="clearScannedPages()">🗑️ مسح الكل</button>
+    <div class="btn-row-3">
+      <button type="button" class="btn" onclick="generateScannedPDF('download')">📥 تحميل PDF</button>
+      <button type="button" class="btn wa" onclick="generateScannedPDF('share')">📤 مشاركة</button>
+      <button type="button" class="btn secondary" onclick="clearScannedPages()">🗑️ مسح</button>
     </div>
 
     <div id="scanPagesContainer"></div>
-    <p class="qr-hint">تقدر تصور بزاف ديال الصفحات وحدة مورا وحدة وتجمعهم فملف PDF واحد بجودة عالية.</p>
+    <p class="qr-hint">تقدر تصور بزاف ديال الصفحات وحدة مورا وحدة وتجمعهم فملف PDF واحد وتشاركه مباشرة.</p>
   </div>
 </section>
 
@@ -425,7 +414,6 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 <section id="locations" class="page">
   <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
 
-  <!-- خانة مخصصة للأماكن المتكررة -->
   <div class="panel">
     <h2>⚡ الأماكن اللي كتمشي ليها بزاف</h2>
     <input id="freqAliasInput" placeholder="سمية البلاصة (مثال: الخدمة، الدار، محطة الكازوال...)">
@@ -479,20 +467,38 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 <!-- ================= PAGE: CHARAFI SOCIAL ================= -->
 <section id="social" class="page">
   <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
-  <div class="panel"><div class="social-grid">
-    <a class="social-link whatsapp" href="https://wa.me/34624047071" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 4.5A19 19 0 0 0 7.7 33.3L5 43l10-2.6A19 19 0 1 0 24 4.5Z"/><path fill="#25D366" d="M24 8a15.7 15.7 0 0 0-13.4 23.9l.5.8-1.6 5.8 6-1.6.7.4A15.7 15.7 0 1 0 24 8Z"/><path fill="#fff" d="M32.8 27.8c-.5-.3-3-1.5-3.5-1.7-.5-.2-.8-.3-1.1.3-.3.5-1.3 1.7-1.6 2-.3.3-.6.4-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.2-.3.3-.5.5-.8.2-.3.1-.6 0-.9-.1-.3-1.1-2.7-1.5-3.7-.4-1-.8-.8-1.1-.8h-.9c-.3 0-.9.1-1.4.6-.5.5-1.8 1.7-1.8 4.1s1.9 4.8 2.1 5.1c.3.3 3.7 5.7 9 8 1.2.5 2.1.8 2.8 1 1.2.4 2.3.3 3.2.2 1-.2 3-1.2 3.5-2.4.4-1.2.4-2.2.3-2.4-.2-.2-.5-.4-1-.7Z"/></svg>
-    </a>
-    <a class="social-link instagram" href="https://www.instagram.com/charafi_mohamed?evlk=MWxtZ3I2c2I3cHg3bg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="34.5" cy="13.8" r="2.3" fill="#fff"/></svg>
-    </a>
-    <a class="social-link facebook" href="https://www.facebook.com/share/1CxzaRwaer/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M27.5 42V26h5.4l.8-6.3h-6.2v-4c0-1.8.5-3 3.1-3h3.3V7.1c-.6-.1-2.6-.3-4.9-.3-4.9 0-8.3 3-8.3 8.5v4.4h-5.5V26h5.5v16h6.8Z"/></svg>
-    </a>
-    <a class="social-link messenger" href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer" aria-label="Messenger">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 5C13.1 5 5 12.9 5 23.5c0 5.6 2.5 10.4 6.6 13.7.3.2.5.6.5 1v4.1c0 .8.8 1.3 1.5.9l4.6-2.1c.4-.2.8-.2 1.2-.1 1.5.4 3.1.6 4.6.6 10.9 0 19-7.9 19-18.5S34.9 5 24 5Z"/><path fill="#087BFF" d="m13.5 27.5 8.2-8.7c.8-.8 2-1 3-.4l5 3.1c.5.3 1.1.3 1.6 0l4.3-2.6c.7-.4 1.4.4.9 1l-8.2 8.7c-.8.8-2 1-3 .4l-5-3.1c-.5-.3-1.1-.3-1.6 0l-4.3 2.6c-.7.4-1.4-.4-.9-1Z"/></svg>
-    </a>
-  </div></div>
+  <div class="panel">
+    <div class="social-grid">
+      <a class="social-link whatsapp" href="https://wa.me/34624047071" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 4.5A19 19 0 0 0 7.7 33.3L5 43l10-2.6A19 19 0 1 0 24 4.5Z"/><path fill="#25D366" d="M24 8a15.7 15.7 0 0 0-13.4 23.9l.5.8-1.6 5.8 6-1.6.7.4A15.7 15.7 0 1 0 24 8Z"/><path fill="#fff" d="M32.8 27.8c-.5-.3-3-1.5-3.5-1.7-.5-.2-.8-.3-1.1.3-.3.5-1.3 1.7-1.6 2-.3.3-.6.4-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.2-.3.3-.5.5-.8.2-.3.1-.6 0-.9-.1-.3-1.1-2.7-1.5-3.7-.4-1-.8-.8-1.1-.8h-.9c-.3 0-.9.1-1.4.6-.5.5-1.8 1.7-1.8 4.1s1.9 4.8 2.1 5.1c.3.3 3.7 5.7 9 8 1.2.5 2.1.8 2.8 1 1.2.4 2.3.3 3.2.2 1-.2 3-1.2 3.5-2.4.4-1.2.4-2.2.3-2.4-.2-.2-.5-.4-1-.7Z"/></svg>
+      </a>
+      <a class="social-link instagram" href="https://www.instagram.com/charafi_mohamed?evlk=MWxtZ3I2c2I3cHg3bg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="34.5" cy="13.8" r="2.3" fill="#fff"/></svg>
+      </a>
+      <a class="social-link facebook" href="https://www.facebook.com/share/1CxzaRwaer/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M27.5 42V26h5.4l.8-6.3h-6.2v-4c0-1.8.5-3 3.1-3h3.3V7.1c-.6-.1-2.6-.3-4.9-.3-4.9 0-8.3 3-8.3 8.5v4.4h-5.5V26h5.5v16h6.8Z"/></svg>
+      </a>
+      <a class="social-link messenger" href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer" aria-label="Messenger">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 5C13.1 5 5 12.9 5 23.5c0 5.6 2.5 10.4 6.6 13.7.3.2.5.6.5 1v4.1c0 .8.8 1.3 1.5.9l4.6-2.1c.4-.2.8-.2 1.2-.1 1.5.4 3.1.6 4.6.6 10.9 0 19-7.9 19-18.5S34.9 5 24 5Z"/><path fill="#087BFF" d="m13.5 27.5 8.2-8.7c.8-.8 2-1 3-.4l5 3.1c.5.3 1.1.3 1.6 0l4.3-2.6c.7-.4 1.4.4.9 1l-8.2 8.7c-.8.8-2 1-3 .4l-5-3.1c-.5-.3-1.1-.3-1.6 0l-4.3 2.6c-.7.4-1.4-.4-.9-1Z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>⚡ تشغيل سريع للتطبيقات</h2>
+    <div class="quick-apps-grid" id="quickAppsGrid"></div>
+    <details class="wifi-edit-box">
+      <summary>⚙️ تعديل روابط التشغيل السريع</summary>
+      <label style="display:block;margin-top:6px">رابط واتساب مباشر (wa.me أو whatsapp://)</label>
+      <input id="qaWaUrl" style="direction:ltr;text-align:left">
+      <label style="display:block;margin-top:6px">رابط مسنجر مباشر</label>
+      <input id="qaMsgUrl" style="direction:ltr;text-align:left">
+      <label style="display:block;margin-top:6px">رابط إضافي مخصص (مثلاً بنك أو اختصار)</label>
+      <input id="qaCustomName" placeholder="سمية الاختصار (مثال: ING)">
+      <input id="qaCustomUrl" placeholder="https://..." style="direction:ltr;text-align:left">
+      <button type="button" class="btn" onclick="saveQuickAppsConfig()">💾 حفظ الاختصارات</button>
+    </details>
+  </div>
 </section>
 </div>
 <footer>CHARAFI ROYAL 👑</footer>
@@ -530,6 +536,7 @@ const FX_BOARD_KEY='charafi_fx_board_v1';
 const FX_SPREAD_KEY='charafi_fx_spread_v1';
 const VAULT_STORAGE_KEY='charafi_passwords_vault_v1';
 const CONTACTS_STORAGE_KEY='charafi_contacts_v1';
+const QUICK_APPS_KEY='charafi_quick_apps_v1';
 
 let toastTimer=null;
 function showToast(msg){
@@ -553,18 +560,11 @@ function showPage(id){
       if(map)map.invalidateSize();
     },200);
   }
-  if(id==='currency'){
-    convertCurrency();
-  }
-  if(id==='passwords'){
-    refreshVaultScreenState();
-  }
-  if(id==='scanner'){
-    renderScanPages();
-  }
-  if(id==='contacts'){
-    renderContacts();
-  }
+  if(id==='currency')convertCurrency();
+  if(id==='passwords')refreshVaultScreenState();
+  if(id==='scanner')renderScanPages();
+  if(id==='contacts')renderContacts();
+  if(id==='social')renderQuickApps();
 }
 
 function refreshPage(){
@@ -638,6 +638,66 @@ function downloadQR(){
   const canvas=document.querySelector('#bigQR canvas'),img=document.querySelector('#bigQR img'),source=canvas?canvas.toDataURL('image/png'):img?.src;
   if(!source){alert('ما كاينش QR للتحميل');return}
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
+}
+
+/* ================= QUICK APPS (SOCIAL) ================= */
+const DEFAULT_QUICK_APPS={
+  waUrl:'https://wa.me/34624047071',
+  msgUrl:'https://m.me/',
+  customName:'',
+  customUrl:''
+};
+
+function getQuickAppsConfig(){
+  try{
+    const parsed=JSON.parse(localStorage.getItem(QUICK_APPS_KEY)||'null');
+    return {...DEFAULT_QUICK_APPS,...(parsed||{})};
+  }catch(e){return {...DEFAULT_QUICK_APPS};}
+}
+
+function saveQuickAppsConfig(){
+  const cfg={
+    waUrl:(document.getElementById('qaWaUrl').value||'').trim()||DEFAULT_QUICK_APPS.waUrl,
+    msgUrl:(document.getElementById('qaMsgUrl').value||'').trim()||DEFAULT_QUICK_APPS.msgUrl,
+    customName:(document.getElementById('qaCustomName').value||'').trim(),
+    customUrl:(document.getElementById('qaCustomUrl').value||'').trim()
+  };
+  try{localStorage.setItem(QUICK_APPS_KEY,JSON.stringify(cfg));}catch(e){}
+  renderQuickApps();
+  showToast('تحفظت الاختصارات ⚡✓');
+}
+
+function renderQuickApps(){
+  const cfg=getQuickAppsConfig();
+  const waInput=document.getElementById('qaWaUrl');
+  const msgInput=document.getElementById('qaMsgUrl');
+  const cNameInput=document.getElementById('qaCustomName');
+  const cUrlInput=document.getElementById('qaCustomUrl');
+  if(waInput)waInput.value=cfg.waUrl;
+  if(msgInput)msgInput.value=cfg.msgUrl;
+  if(cNameInput)cNameInput.value=cfg.customName;
+  if(cUrlInput)cUrlInput.value=cfg.customUrl;
+
+  const grid=document.getElementById('quickAppsGrid');
+  if(!grid)return;
+  grid.innerHTML='';
+
+  const addLink=(label,href)=>{
+    if(!href)return;
+    const a=document.createElement('a');
+    a.className='quick-app-btn';
+    a.href=href;
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+    a.textContent=label;
+    grid.appendChild(a);
+  };
+
+  addLink('💬 فتح واتساب',cfg.waUrl);
+  addLink('⚡ فتح مسنجر',cfg.msgUrl);
+  if(cfg.customName && cfg.customUrl){
+    addLink(`🔗 ${cfg.customName}`,cfg.customUrl);
+  }
 }
 
 /* ================= CHARAFI CONTACTS ================= */
@@ -1130,7 +1190,7 @@ function renderScanPages(){
   box.innerHTML='';box.appendChild(grid);
 }
 
-function generateScannedPDF(){
+async function generateScannedPDF(mode='download'){
   if(!scannedPages.length){showToast('صوّر وثيقة وحدة على الأقل');return}
   const jsPDFClass=window.jspdf?.jsPDF;
   if(!jsPDFClass){alert('مكتبة PDF مازال ما تحملاتش');return}
@@ -1145,6 +1205,24 @@ function generateScannedPDF(){
   });
   const rawName=(document.getElementById('pdfFileName').value.trim()||'CHARAFI-SCAN').replace(/[\\/:*?"<>|]/g,'-');
   const fileName=rawName.toLowerCase().endsWith('.pdf')?rawName:`${rawName}.pdf`;
+
+  if(mode==='share'){
+    try{
+      const blob=doc.output('blob');
+      const file=new File([blob],fileName,{type:'application/pdf'});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({title:fileName,files:[file]});
+        showToast('تمت مشاركة ملف PDF 📤✓');
+        return;
+      }
+    }catch(e){
+      if(e?.name==='AbortError')return;
+    }
+    doc.save(fileName);
+    showToast('تحمّل الملف؛ شاركه من واتساب 📥');
+    return;
+  }
+
   doc.save(fileName);
   showToast(`تم تحميل ${fileName} 📄✓`);
 }
@@ -1656,6 +1734,7 @@ window.addEventListener('load',()=>{
   try{refreshVaultScreenState()}catch(e){}
   try{renderScanPages()}catch(e){}
   try{renderContacts()}catch(e){}
+  try{renderQuickApps()}catch(e){}
 });
 </script>
 </body>
