@@ -24,7 +24,6 @@ header{position:relative;padding:18px 16px 20px;text-align:center;background:lin
 header h1{margin:10px 0 0;font-size:22px;font-weight:900;color:var(--gold);letter-spacing:.5px}
 .container{padding:16px;max-width:680px;margin:auto}.page{display:none}.page.active{display:block}
 .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:5px}
-.home-grid .tile:last-child{grid-column:span 2;min-height:105px}
 .tile{background:linear-gradient(145deg,#211a0d,#0d0d0d);border:1px solid #9a6b16;border-radius:20px;padding:20px 10px;min-height:120px;text-align:center;box-shadow:0 8px 22px #0008;color:white;font-weight:800;transition:.15s;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .tile:active{transform:scale(.96);border-color:var(--gold)}.tile .emoji{font-size:35px;display:block;margin-bottom:9px}.tile small{font-size:12px;color:#ffe4a0}
 .qr-tile-badge{width:54px;height:54px;border-radius:16px;border:1.5px solid var(--gold);background:linear-gradient(145deg,#ffcf45,#d97706);color:#171006;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;margin-bottom:9px;box-shadow:0 6px 16px #f59e0b36}
@@ -73,6 +72,32 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .qr-detail-row strong{color:#ffe4a0;direction:ltr;unicode-bidi:embed;word-break:break-all}
 .wifi-edit-box{margin-top:10px;background:#171209;border:1px solid #5b3b0a;border-radius:13px;padding:10px;text-align:right;font-size:12px}
 .wifi-edit-box summary{color:#ffe4a0;font-weight:800;cursor:pointer;list-style:none}
+
+/* === CHARAFI WEATHER === */
+.wx-cities-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:8px 0 12px}
+.wx-city-chip{border:1px solid #6b4a12;background:#141008;color:#ffe4a0;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.wx-city-chip.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
+.wx-hero{background:linear-gradient(145deg,#241907,#0f0b05);border:1.5px solid #9a6b16;border-radius:18px;padding:16px;margin-top:8px}
+.wx-hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wx-city-name{font-size:18px;font-weight:900;color:var(--gold)}
+.wx-cond-text{font-size:13px;color:#ffe4a0;margin-top:3px}
+.wx-temp-main{font-size:34px;font-weight:900;color:#fff;direction:ltr;unicode-bidi:embed;text-align:left}
+.wx-icon-big{font-size:42px;line-height:1}
+.wx-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.wx-metric-box{background:#120e07;border:1px solid #5b3b0a;border-radius:12px;padding:9px 8px;text-align:center}
+.wx-metric-lbl{font-size:11px;color:var(--muted)}
+.wx-metric-val{font-size:13.5px;font-weight:900;color:var(--gold);margin-top:3px;direction:ltr;unicode-bidi:embed}
+.wx-days-list{display:grid;gap:7px;margin-top:10px}
+.wx-day-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#151109;border:1px solid #5b3b0a;border-radius:12px;padding:10px 12px;font-size:13px}
+.wx-day-name{font-weight:800;color:#ffe4a0;min-width:85px}
+.wx-day-cond{color:var(--muted);font-size:12px;flex:1;text-align:center}
+.wx-day-temps{font-weight:900;color:var(--gold);direction:ltr;unicode-bidi:embed;white-space:nowrap}
+.wx-all-spain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.wx-mini-card{background:#141008;border:1px solid #5b3b0a;border-radius:13px;padding:10px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.wx-mini-card:active{border-color:var(--gold)}
+.wx-mini-city{font-weight:800;color:#ffe4a0;font-size:13px}
+.wx-mini-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.wx-mini-temp{font-size:16px;font-weight:900;color:var(--gold);direction:ltr;unicode-bidi:embed}
 
 /* === CHARAFI CHANGE === */
 .fx-rate-banner{background:linear-gradient(135deg,#241907,#120d05);border:1px solid #9a6b16;border-radius:15px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
@@ -157,11 +182,75 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
       <span class="qr-tile-badge">▦</span>
       <small>QR</small>
     </button>
+    <button type="button" class="tile" onclick="showPage('weather')"><span class="emoji">🌤️</span><small>CHARAFI WEATHER</small></button>
     <button type="button" class="tile" onclick="showPage('locations')"><span class="emoji">📍</span><small>CHARAFI LOCATIONS</small></button>
     <button type="button" class="tile" onclick="showPage('currency')"><span class="emoji">💱</span><small>CHARAFI CHANGE</small></button>
     <button type="button" class="tile" onclick="showPage('scanner')"><span class="emoji">📄</span><small>CHARAFI SCANNER</small></button>
     <button type="button" class="tile" onclick="showPage('contacts')"><span class="emoji">📞</span><small>CHARAFI CONTACTS</small></button>
     <button type="button" class="tile" onclick="showPage('social')"><span class="emoji">🌐</span><small>CHARAFI SOCIAL</small></button>
+  </div>
+</section>
+
+<!-- ================= PAGE: CHARAFI WEATHER ================= -->
+<section id="weather" class="page">
+  <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
+  <div class="panel">
+    <h2>🌤️ طقس إسبانيا المباشر</h2>
+
+    <div class="wx-cities-bar" id="wxQuickCities">
+      <button type="button" class="wx-city-chip active" data-city="Zaragoza" onclick="selectSpainCity('Zaragoza',41.6488,-0.8891,'سرقسطة (Zaragoza)')">سرقسطة</button>
+      <button type="button" class="wx-city-chip" data-city="Madrid" onclick="selectSpainCity('Madrid',40.4168,-3.7038,'مدريد (Madrid)')">مدريد</button>
+      <button type="button" class="wx-city-chip" data-city="Barcelona" onclick="selectSpainCity('Barcelona',41.3874,2.1686,'برشلونة (Barcelona)')">برشلونة</button>
+      <button type="button" class="wx-city-chip" data-city="Sevilla" onclick="selectSpainCity('Sevilla',37.3891,-5.9845,'إشبيلية (Sevilla)')">إشبيلية</button>
+      <button type="button" class="wx-city-chip" data-city="Valencia" onclick="selectSpainCity('Valencia',39.4699,-0.3763,'فالنسيا (Valencia)')">فالنسيا</button>
+      <button type="button" class="wx-city-chip" data-city="Malaga" onclick="selectSpainCity('Malaga',36.7213,-4.4214,'ملقة (Málaga)')">ملقة</button>
+      <button type="button" class="wx-city-chip" data-city="Bilbao" onclick="selectSpainCity('Bilbao',43.2630,-2.9350,'بلباو (Bilbao)')">بلباو</button>
+      <button type="button" class="wx-city-chip" data-city="Granada" onclick="selectSpainCity('Granada',37.1773,-3.5986,'غرناطة (Granada)')">غرناطة</button>
+    </div>
+
+    <input id="wxSearchInput" placeholder="قلب على أي مدينة أو منطقة فإسبانيا (مثال: Huesca, Murcia, Córdoba...)" onkeydown="if(event.key==='Enter')searchSpainWeather()">
+    <div class="btn-row">
+      <button type="button" class="btn" onclick="searchSpainWeather()">🔎 بحث فإسبانيا</button>
+      <button type="button" class="btn secondary" onclick="useGpsSpainWeather()">📍 موقعي الحالي</button>
+    </div>
+
+    <div id="wxHeroBox" class="wx-hero">
+      <div class="wx-hero-top">
+        <div>
+          <div class="wx-city-name" id="wxCityTitle">سرقسطة (Zaragoza)</div>
+          <div class="wx-cond-text" id="wxConditionText">جاري جلب حالة الطقس الحقيقية...</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="wx-icon-big" id="wxIcon">🌡️</span>
+          <div class="wx-temp-main" id="wxTempMain">--°</div>
+        </div>
+      </div>
+
+      <div class="wx-metrics">
+        <div class="wx-metric-box">
+          <div class="wx-metric-lbl">الإحساس</div>
+          <div class="wx-metric-val" id="wxFeelsVal">--°</div>
+        </div>
+        <div class="wx-metric-box">
+          <div class="wx-metric-lbl">الرطوبة</div>
+          <div class="wx-metric-val" id="wxHumidityVal">--%</div>
+        </div>
+        <div class="wx-metric-box">
+          <div class="wx-metric-lbl">الرياح</div>
+          <div class="wx-metric-val" id="wxWindVal">-- km/h</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>📅 توقعات 5 أيام</h3>
+    <div id="wxForecastList" class="wx-days-list">
+      <p class="qr-hint">جاري التحميل...</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>🇪🇸 مدن إسبانيا الرئيسية دابا</h2>
+    <div id="wxAllSpainGrid" class="wx-all-spain-grid"></div>
   </div>
 </section>
 
@@ -464,6 +553,10 @@ function showPage(id){
   if(id==='currency')convertCurrency();
   if(id==='scanner')renderScanPages();
   if(id==='contacts')renderContacts();
+  if(id==='weather'){
+    loadSelectedWeather();
+    renderAllSpainWeatherGrid();
+  }
 }
 
 function refreshPage(){
@@ -537,6 +630,185 @@ function downloadQR(){
   const canvas=document.querySelector('#bigQR canvas'),img=document.querySelector('#bigQR img'),source=canvas?canvas.toDataURL('image/png'):img?.src;
   if(!source){alert('ما كاينش QR للتحميل');return}
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
+}
+
+/* ================= CHARAFI WEATHER (SPAIN REAL-TIME) ================= */
+const SPAIN_MAJOR_CITIES=[
+  {key:'Zaragoza',label:'سرقسطة',title:'سرقسطة (Zaragoza)',lat:41.6488,lon:-0.8891},
+  {key:'Madrid',label:'مدريد',title:'مدريد (Madrid)',lat:40.4168,lon:-3.7038},
+  {key:'Barcelona',label:'برشلونة',title:'برشلونة (Barcelona)',lat:41.3874,lon:2.1686},
+  {key:'Sevilla',label:'إشبيلية',title:'إشبيلية (Sevilla)',lat:37.3891,lon:-5.9845},
+  {key:'Valencia',label:'فالنسيا',title:'فالنسيا (Valencia)',lat:39.4699,lon:-0.3763},
+  {key:'Malaga',label:'ملقة',title:'ملقة (Málaga)',lat:36.7213,lon:-4.4214},
+  {key:'Bilbao',label:'بلباو',title:'بلباو (Bilbao)',lat:43.2630,lon:-2.9350},
+  {key:'Granada',label:'غرناطة',title:'غرناطة (Granada)',lat:37.1773,lon:-3.5986},
+  {key:'Murcia',label:'مرسية',title:'مرسية (Murcia)',lat:37.9922,lon:-1.1307},
+  {key:'Alicante',label:'أليكانتي',title:'أليكانتي (Alicante)',lat:38.3452,lon:-0.4810}
+];
+
+let activeWxCity={key:'Zaragoza',lat:41.6488,lon:-0.8891,title:'سرقسطة (Zaragoza)'};
+
+function decodeWeatherCode(code){
+  if(code===0)return {icon:'☀️',text:'صافي ومشمس'};
+  if(code===1)return {icon:'🌤️',text:'قليل السحب'};
+  if(code===2)return {icon:'⛅',text:'غائم جزئياً'};
+  if(code===3)return {icon:'☁️',text:'غائم كلياً'};
+  if(code===45 || code===48)return {icon:'🌫️',text:'ضباب'};
+  if(code>=51 && code<=57)return {icon:'🌦️',text:'رذاذ خفيف'};
+  if(code>=61 && code<=67)return {icon:'🌧️',text:'أمطار'};
+  if(code>=71 && code<=77)return {icon:'❄️',text:'ثلوج'};
+  if(code>=80 && code<=82)return {icon:'🌦️',text:'زخات مطرية'};
+  if(code>=95)return {icon:'⛈️',text:'عواصف رعدية'};
+  return {icon:'🌡️',text:'طقس متقلب'};
+}
+
+function formatArabicDay(isoDate,idx){
+  if(idx===0)return 'اليوم';
+  if(idx===1)return 'غداً';
+  try{
+    const d=new Date(isoDate+'T12:00:00');
+    return d.toLocaleDateString('ar-MA',{weekday:'short',day:'numeric',month:'short'});
+  }catch(e){return isoDate;}
+}
+
+function selectSpainCity(key,lat,lon,title){
+  activeWxCity={key,lat,lon,title};
+  document.querySelectorAll('#wxQuickCities .wx-city-chip').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.city===key);
+  });
+  loadSelectedWeather();
+}
+
+async function loadSelectedWeather(){
+  document.getElementById('wxCityTitle').textContent=activeWxCity.title;
+  document.getElementById('wxConditionText').textContent='جاري تحديث البيانات الحقيقية...';
+  try{
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${activeWxCity.lat}&longitude=${activeWxCity.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FMadrid&forecast_days=5`;
+    const res=await fetch(url);
+    const data=await res.json();
+    const cur=data?.current;
+    if(!cur)throw new Error('no current');
+
+    const cond=decodeWeatherCode(cur.weather_code);
+    document.getElementById('wxIcon').textContent=cond.icon;
+    document.getElementById('wxConditionText').textContent=cond.text;
+    document.getElementById('wxTempMain').textContent=`${Math.round(cur.temperature_2m)}°`;
+    document.getElementById('wxFeelsVal').textContent=`${Math.round(cur.apparent_temperature)}°`;
+    document.getElementById('wxHumidityVal').textContent=`${Math.round(cur.relative_humidity_2m)}%`;
+    document.getElementById('wxWindVal').textContent=`${Math.round(cur.wind_speed_10m)} km/h`;
+
+    const daily=data?.daily;
+    const listEl=document.getElementById('wxForecastList');
+    if(daily?.time?.length && listEl){
+      listEl.innerHTML='';
+      daily.time.forEach((iso,idx)=>{
+        const dCond=decodeWeatherCode(daily.weather_code[idx]);
+        const row=document.createElement('div');
+        row.className='wx-day-row';
+        const dayEl=document.createElement('span');
+        dayEl.className='wx-day-name';
+        dayEl.textContent=formatArabicDay(iso,idx);
+        const condEl=document.createElement('span');
+        condEl.className='wx-day-cond';
+        condEl.textContent=`${dCond.icon} ${dCond.text}`;
+        const tempsEl=document.createElement('span');
+        tempsEl.className='wx-day-temps';
+        tempsEl.textContent=`${Math.round(daily.temperature_2m_max[idx])}° / ${Math.round(daily.temperature_2m_min[idx])}°`;
+        row.append(dayEl,condEl,tempsEl);
+        listEl.appendChild(row);
+      });
+    }
+  }catch(e){
+    document.getElementById('wxConditionText').textContent='تعذر الاتصال بمصدر الطقس حالياً';
+  }
+}
+
+async function searchSpainWeather(){
+  const rawQuery=(document.getElementById('wxSearchInput')?.value||'').trim();
+  if(!rawQuery){showToast('دخل اسم مدينة أو منطقة فإسبانيا');return}
+  showToast('جاري البحث فإسبانيا...');
+  try{
+    const geoUrl=`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(rawQuery)}&count=5&language=ar&format=json`;
+    const res=await fetch(geoUrl);
+    const data=await res.json();
+    const spainHits=(data?.results||[]).filter(item=>item.country_code==='ES');
+    if(!spainHits.length){
+      showToast('ما لقيناش هاد البلاصة داخل إسبانيا');
+      return;
+    }
+    const hit=spainHits[0];
+    const adminPart=hit.admin1?` (${hit.admin1})`:'';
+    activeWxCity={
+      key:hit.name,
+      lat:hit.latitude,
+      lon:hit.longitude,
+      title:`${hit.name}${adminPart}`
+    };
+    document.querySelectorAll('#wxQuickCities .wx-city-chip').forEach(b=>b.classList.remove('active'));
+    await loadSelectedWeather();
+    showToast(`تم عرض طقس ${hit.name} ✓`);
+  }catch(e){
+    showToast('وقع مشكل أثناء البحث');
+  }
+}
+
+function useGpsSpainWeather(){
+  if(!navigator.geolocation){showToast('GPS غير متوفر');return}
+  showToast('جاري تحديد موقعك...');
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    const lat=pos.coords.latitude, lon=pos.coords.longitude;
+    let placeTitle='موقعي الحالي (إسبانيا)';
+    try{
+      const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`);
+      const d=await r.json();
+      const city=d?.address?.city || d?.address?.town || d?.address?.village || d?.address?.county;
+      if(city)placeTitle=`${city} (موقعي)`;
+    }catch(e){}
+    activeWxCity={key:'GPS',lat,lon,title:placeTitle};
+    document.querySelectorAll('#wxQuickCities .wx-city-chip').forEach(b=>b.classList.remove('active'));
+    await loadSelectedWeather();
+    showToast('تم تحديث طقس موقعك ✓');
+  },()=>showToast('فعل GPS باش نلقاو موقعك'),{enableHighAccuracy:true,timeout:8000});
+}
+
+async function renderAllSpainWeatherGrid(){
+  const grid=document.getElementById('wxAllSpainGrid');
+  if(!grid)return;
+  try{
+    const lats=SPAIN_MAJOR_CITIES.map(c=>c.lat).join(',');
+    const lons=SPAIN_MAJOR_CITIES.map(c=>c.lon).join(',');
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code&timezone=Europe%2FMadrid`;
+    const res=await fetch(url);
+    const list=await res.json();
+    const arr=Array.isArray(list)?list:[list];
+    grid.innerHTML='';
+    SPAIN_MAJOR_CITIES.forEach((city,i)=>{
+      const item=arr[i];
+      const temp=item?.current?.temperature_2m!=null?`${Math.round(item.current.temperature_2m)}°`:'--°';
+      const cond=item?.current?.weather_code!=null?decodeWeatherCode(item.current.weather_code):{icon:'🌡️',text:'--'};
+      const card=document.createElement('div');
+      card.className='wx-mini-card';
+      card.onclick=()=>{
+        selectSpainCity(city.key,city.lat,city.lon,city.title);
+        document.getElementById('wxHeroBox')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+      };
+      const left=document.createElement('div');
+      const cName=document.createElement('div');
+      cName.className='wx-mini-city';
+      cName.textContent=`${cond.icon} ${city.label}`;
+      const cSub=document.createElement('div');
+      cSub.className='wx-mini-sub';
+      cSub.textContent=cond.text;
+      left.append(cName,cSub);
+
+      const tEl=document.createElement('div');
+      tEl.className='wx-mini-temp';
+      tEl.textContent=temp;
+
+      card.append(left,tEl);
+      grid.appendChild(card);
+    });
+  }catch(e){}
 }
 
 /* ================= CHARAFI CONTACTS ================= */
@@ -1341,6 +1613,7 @@ window.addEventListener('load',()=>{
   try{loadFxCache();syncBoardInputs();renderQuickChips();convertCurrency();fetchLiveRates(false);}catch(e){}
   try{renderScanPages()}catch(e){}
   try{renderContacts()}catch(e){}
+  try{loadSelectedWeather();renderAllSpainWeatherGrid();}catch(e){}
 });
 </script>
 </body>
