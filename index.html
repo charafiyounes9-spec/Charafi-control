@@ -63,9 +63,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .social-link:active{transform:scale(.93)}.social-link svg{width:62%;height:62%;display:block}
 .whatsapp{background:#25D366}.instagram{background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 78%,#4f5bd5)}
 .facebook{background:#1877F2}.messenger{background:linear-gradient(135deg,#00B2FF,#006AFF 55%,#A033FF)}
-.quick-apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
-.quick-app-btn{border:1px solid #805b16;background:#191308;color:#ffe4a0;border-radius:12px;padding:10px;font-weight:800;font-size:12.5px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
-.quick-app-btn:active{transform:scale(.97);border-color:var(--gold)}
 footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .modal{display:none;position:fixed;inset:0;z-index:9999;background:#000d;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}.modal-content{background:#111;border:1px solid var(--gold);border-radius:20px;padding:18px;width:100%;max-width:360px;text-align:center}
@@ -467,38 +464,20 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 <!-- ================= PAGE: CHARAFI SOCIAL ================= -->
 <section id="social" class="page">
   <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
-  <div class="panel">
-    <div class="social-grid">
-      <a class="social-link whatsapp" href="https://wa.me/34624047071" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 4.5A19 19 0 0 0 7.7 33.3L5 43l10-2.6A19 19 0 1 0 24 4.5Z"/><path fill="#25D366" d="M24 8a15.7 15.7 0 0 0-13.4 23.9l.5.8-1.6 5.8 6-1.6.7.4A15.7 15.7 0 1 0 24 8Z"/><path fill="#fff" d="M32.8 27.8c-.5-.3-3-1.5-3.5-1.7-.5-.2-.8-.3-1.1.3-.3.5-1.3 1.7-1.6 2-.3.3-.6.4-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.2-.3.3-.5.5-.8.2-.3.1-.6 0-.9-.1-.3-1.1-2.7-1.5-3.7-.4-1-.8-.8-1.1-.8h-.9c-.3 0-.9.1-1.4.6-.5.5-1.8 1.7-1.8 4.1s1.9 4.8 2.1 5.1c.3.3 3.7 5.7 9 8 1.2.5 2.1.8 2.8 1 1.2.4 2.3.3 3.2.2 1-.2 3-1.2 3.5-2.4.4-1.2.4-2.2.3-2.4-.2-.2-.5-.4-1-.7Z"/></svg>
-      </a>
-      <a class="social-link instagram" href="https://www.instagram.com/charafi_mohamed?evlk=MWxtZ3I2c2I3cHg3bg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="34.5" cy="13.8" r="2.3" fill="#fff"/></svg>
-      </a>
-      <a class="social-link facebook" href="https://www.facebook.com/share/1CxzaRwaer/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M27.5 42V26h5.4l.8-6.3h-6.2v-4c0-1.8.5-3 3.1-3h3.3V7.1c-.6-.1-2.6-.3-4.9-.3-4.9 0-8.3 3-8.3 8.5v4.4h-5.5V26h5.5v16h6.8Z"/></svg>
-      </a>
-      <a class="social-link messenger" href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer" aria-label="Messenger">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 5C13.1 5 5 12.9 5 23.5c0 5.6 2.5 10.4 6.6 13.7.3.2.5.6.5 1v4.1c0 .8.8 1.3 1.5.9l4.6-2.1c.4-.2.8-.2 1.2-.1 1.5.4 3.1.6 4.6.6 10.9 0 19-7.9 19-18.5S34.9 5 24 5Z"/><path fill="#087BFF" d="m13.5 27.5 8.2-8.7c.8-.8 2-1 3-.4l5 3.1c.5.3 1.1.3 1.6 0l4.3-2.6c.7-.4 1.4.4.9 1l-8.2 8.7c-.8.8-2 1-3 .4l-5-3.1c-.5-.3-1.1-.3-1.6 0l-4.3 2.6c-.7.4-1.4-.4-.9-1Z"/></svg>
-      </a>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h2>⚡ تشغيل سريع للتطبيقات</h2>
-    <div class="quick-apps-grid" id="quickAppsGrid"></div>
-    <details class="wifi-edit-box">
-      <summary>⚙️ تعديل روابط التشغيل السريع</summary>
-      <label style="display:block;margin-top:6px">رابط واتساب مباشر (wa.me أو whatsapp://)</label>
-      <input id="qaWaUrl" style="direction:ltr;text-align:left">
-      <label style="display:block;margin-top:6px">رابط مسنجر مباشر</label>
-      <input id="qaMsgUrl" style="direction:ltr;text-align:left">
-      <label style="display:block;margin-top:6px">رابط إضافي مخصص (مثلاً بنك أو اختصار)</label>
-      <input id="qaCustomName" placeholder="سمية الاختصار (مثال: ING)">
-      <input id="qaCustomUrl" placeholder="https://..." style="direction:ltr;text-align:left">
-      <button type="button" class="btn" onclick="saveQuickAppsConfig()">💾 حفظ الاختصارات</button>
-    </details>
-  </div>
+  <div class="panel"><div class="social-grid">
+    <a class="social-link whatsapp" href="https://wa.me/34624047071" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 4.5A19 19 0 0 0 7.7 33.3L5 43l10-2.6A19 19 0 1 0 24 4.5Z"/><path fill="#25D366" d="M24 8a15.7 15.7 0 0 0-13.4 23.9l.5.8-1.6 5.8 6-1.6.7.4A15.7 15.7 0 1 0 24 8Z"/><path fill="#fff" d="M32.8 27.8c-.5-.3-3-1.5-3.5-1.7-.5-.2-.8-.3-1.1.3-.3.5-1.3 1.7-1.6 2-.3.3-.6.4-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.2-.3.3-.5.5-.8.2-.3.1-.6 0-.9-.1-.3-1.1-2.7-1.5-3.7-.4-1-.8-.8-1.1-.8h-.9c-.3 0-.9.1-1.4.6-.5.5-1.8 1.7-1.8 4.1s1.9 4.8 2.1 5.1c.3.3 3.7 5.7 9 8 1.2.5 2.1.8 2.8 1 1.2.4 2.3.3 3.2.2 1-.2 3-1.2 3.5-2.4.4-1.2.4-2.2.3-2.4-.2-.2-.5-.4-1-.7Z"/></svg>
+    </a>
+    <a class="social-link instagram" href="https://www.instagram.com/charafi_mohamed?evlk=MWxtZ3I2c2I3cHg3bg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="34.5" cy="13.8" r="2.3" fill="#fff"/></svg>
+    </a>
+    <a class="social-link facebook" href="https://www.facebook.com/share/1CxzaRwaer/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M27.5 42V26h5.4l.8-6.3h-6.2v-4c0-1.8.5-3 3.1-3h3.3V7.1c-.6-.1-2.6-.3-4.9-.3-4.9 0-8.3 3-8.3 8.5v4.4h-5.5V26h5.5v16h6.8Z"/></svg>
+    </a>
+    <a class="social-link messenger" href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer" aria-label="Messenger">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 5C13.1 5 5 12.9 5 23.5c0 5.6 2.5 10.4 6.6 13.7.3.2.5.6.5 1v4.1c0 .8.8 1.3 1.5.9l4.6-2.1c.4-.2.8-.2 1.2-.1 1.5.4 3.1.6 4.6.6 10.9 0 19-7.9 19-18.5S34.9 5 24 5Z"/><path fill="#087BFF" d="m13.5 27.5 8.2-8.7c.8-.8 2-1 3-.4l5 3.1c.5.3 1.1.3 1.6 0l4.3-2.6c.7-.4 1.4.4.9 1l-8.2 8.7c-.8.8-2 1-3 .4l-5-3.1c-.5-.3-1.1-.3-1.6 0l-4.3 2.6c-.7.4-1.4-.4-.9-1Z"/></svg>
+    </a>
+  </div></div>
 </section>
 </div>
 <footer>CHARAFI ROYAL 👑</footer>
@@ -536,7 +515,6 @@ const FX_BOARD_KEY='charafi_fx_board_v1';
 const FX_SPREAD_KEY='charafi_fx_spread_v1';
 const VAULT_STORAGE_KEY='charafi_passwords_vault_v1';
 const CONTACTS_STORAGE_KEY='charafi_contacts_v1';
-const QUICK_APPS_KEY='charafi_quick_apps_v1';
 
 let toastTimer=null;
 function showToast(msg){
@@ -564,7 +542,6 @@ function showPage(id){
   if(id==='passwords')refreshVaultScreenState();
   if(id==='scanner')renderScanPages();
   if(id==='contacts')renderContacts();
-  if(id==='social')renderQuickApps();
 }
 
 function refreshPage(){
@@ -638,66 +615,6 @@ function downloadQR(){
   const canvas=document.querySelector('#bigQR canvas'),img=document.querySelector('#bigQR img'),source=canvas?canvas.toDataURL('image/png'):img?.src;
   if(!source){alert('ما كاينش QR للتحميل');return}
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
-}
-
-/* ================= QUICK APPS (SOCIAL) ================= */
-const DEFAULT_QUICK_APPS={
-  waUrl:'https://wa.me/34624047071',
-  msgUrl:'https://m.me/',
-  customName:'',
-  customUrl:''
-};
-
-function getQuickAppsConfig(){
-  try{
-    const parsed=JSON.parse(localStorage.getItem(QUICK_APPS_KEY)||'null');
-    return {...DEFAULT_QUICK_APPS,...(parsed||{})};
-  }catch(e){return {...DEFAULT_QUICK_APPS};}
-}
-
-function saveQuickAppsConfig(){
-  const cfg={
-    waUrl:(document.getElementById('qaWaUrl').value||'').trim()||DEFAULT_QUICK_APPS.waUrl,
-    msgUrl:(document.getElementById('qaMsgUrl').value||'').trim()||DEFAULT_QUICK_APPS.msgUrl,
-    customName:(document.getElementById('qaCustomName').value||'').trim(),
-    customUrl:(document.getElementById('qaCustomUrl').value||'').trim()
-  };
-  try{localStorage.setItem(QUICK_APPS_KEY,JSON.stringify(cfg));}catch(e){}
-  renderQuickApps();
-  showToast('تحفظت الاختصارات ⚡✓');
-}
-
-function renderQuickApps(){
-  const cfg=getQuickAppsConfig();
-  const waInput=document.getElementById('qaWaUrl');
-  const msgInput=document.getElementById('qaMsgUrl');
-  const cNameInput=document.getElementById('qaCustomName');
-  const cUrlInput=document.getElementById('qaCustomUrl');
-  if(waInput)waInput.value=cfg.waUrl;
-  if(msgInput)msgInput.value=cfg.msgUrl;
-  if(cNameInput)cNameInput.value=cfg.customName;
-  if(cUrlInput)cUrlInput.value=cfg.customUrl;
-
-  const grid=document.getElementById('quickAppsGrid');
-  if(!grid)return;
-  grid.innerHTML='';
-
-  const addLink=(label,href)=>{
-    if(!href)return;
-    const a=document.createElement('a');
-    a.className='quick-app-btn';
-    a.href=href;
-    a.target='_blank';
-    a.rel='noopener noreferrer';
-    a.textContent=label;
-    grid.appendChild(a);
-  };
-
-  addLink('💬 فتح واتساب',cfg.waUrl);
-  addLink('⚡ فتح مسنجر',cfg.msgUrl);
-  if(cfg.customName && cfg.customUrl){
-    addLink(`🔗 ${cfg.customName}`,cfg.customUrl);
-  }
 }
 
 /* ================= CHARAFI CONTACTS ================= */
@@ -1734,7 +1651,6 @@ window.addEventListener('load',()=>{
   try{refreshVaultScreenState()}catch(e){}
   try{renderScanPages()}catch(e){}
   try{renderContacts()}catch(e){}
-  try{renderQuickApps()}catch(e){}
 });
 </script>
 </body>
