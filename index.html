@@ -73,6 +73,26 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .wifi-edit-box{margin-top:10px;background:#171209;border:1px solid #5b3b0a;border-radius:13px;padding:10px;text-align:right;font-size:12px}
 .wifi-edit-box summary{color:#ffe4a0;font-weight:800;cursor:pointer;list-style:none}
 
+/* === CHARAFI GOLD === */
+.gold-karat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.gold-karat-card{background:#120e07;border:1px solid #6b4a12;border-radius:14px;padding:10px 8px;text-align:center}
+.gold-karat-card.active{border-color:var(--gold);background:linear-gradient(145deg,#241907,#120d05)}
+.gold-karat-name{font-size:12px;color:#ffe4a0;font-weight:800}
+.gold-karat-val{font-size:16px;font-weight:900;color:var(--gold);margin-top:4px;direction:ltr;unicode-bidi:embed}
+.gold-karat-sub{font-size:10.5px;color:var(--muted);margin-top:2px;direction:ltr;unicode-bidi:embed}
+.gold-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.gold-tab{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:11px;padding:9px 6px;font-size:12px;font-weight:800}
+.gold-tab.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
+.gold-example-card{background:#151109;border:1px solid #5b3b0a;border-radius:14px;padding:11px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gold-ex-title{font-weight:900;color:#ffe4a0;font-size:13.5px}
+.gold-ex-desc{font-size:11.5px;color:var(--muted);margin-top:2px}
+.gold-ex-price{text-align:left;direction:ltr;unicode-bidi:embed;white-space:nowrap}
+.gold-ex-main{font-size:15px;font-weight:900;color:var(--gold)}
+.gold-ex-alt{font-size:11px;color:#ffe4a0;margin-top:2px}
+.gold-calc-box{background:#120e07;border:1px solid #6b4a12;border-radius:15px;padding:12px;margin-top:10px}
+.gold-calc-out{background:linear-gradient(145deg,#241908,#0f0b05);border:1.5px solid var(--gold);border-radius:14px;padding:12px;text-align:center;margin-top:8px}
+.gold-calc-val{font-size:24px;font-weight:900;color:var(--gold);direction:ltr;unicode-bidi:embed}
+
 /* === CHARAFI WEATHER === */
 .wx-cities-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
 .wx-city-card{background:linear-gradient(145deg,#1f1709,#0e0b06);border:1px solid #7c5814;border-radius:15px;padding:13px 12px;color:#ffe4a0;font-weight:900;font-size:14px;display:flex;justify-content:space-between;align-items:center;text-align:right;transition:.15s}
@@ -198,12 +218,83 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
       <span class="qr-tile-badge">▦</span>
       <small>QR</small>
     </button>
+    <button type="button" class="tile" onclick="showPage('gold')"><span class="emoji">🪙</span><small>CHARAFI GOLD</small></button>
     <button type="button" class="tile" onclick="showPage('weather')"><span class="emoji">🌤️</span><small>CHARAFI WEATHER</small></button>
     <button type="button" class="tile" onclick="showPage('locations')"><span class="emoji">📍</span><small>CHARAFI LOCATIONS</small></button>
     <button type="button" class="tile" onclick="showPage('currency')"><span class="emoji">💱</span><small>CHARAFI CHANGE</small></button>
     <button type="button" class="tile" onclick="showPage('scanner')"><span class="emoji">📄</span><small>CHARAFI SCANNER</small></button>
     <button type="button" class="tile" onclick="showPage('contacts')"><span class="emoji">📞</span><small>CHARAFI CONTACTS</small></button>
     <button type="button" class="tile" onclick="showPage('social')"><span class="emoji">🌐</span><small>CHARAFI SOCIAL</small></button>
+  </div>
+</section>
+
+<!-- ================= PAGE: CHARAFI GOLD ================= -->
+<section id="gold" class="page">
+  <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
+  <div class="panel">
+    <h2>🪙 أثمنة الذهب فالمغرب (الدرهم ⇄ الأورو)</h2>
+    <div class="fx-rate-banner">
+      <div>
+        <div class="fx-rate-main" id="goldMainDate">تاريخ اليوم: --</div>
+        <div class="fx-rate-meta" id="goldSourceMeta">تقدير مبني على السعر المرجعي + تعديل الصايغ</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button type="button" class="ct-chip active" id="goldUnitBtn" onclick="toggleGoldDisplayUnit()" style="margin:0">DH</button>
+        <button type="button" class="ct-chip" onclick="syncGoldWithFx(true)" style="margin:0">🔄</button>
+      </div>
+    </div>
+
+    <div class="gold-karat-grid">
+      <div class="gold-karat-card active" id="kCard18" onclick="selectGoldKarat(18)">
+        <div class="gold-karat-name">عيار 18 (750)</div>
+        <div class="gold-karat-val" id="gPrice18">--</div>
+        <div class="gold-karat-sub" id="gAlt18">--</div>
+      </div>
+      <div class="gold-karat-card" id="kCard21" onclick="selectGoldKarat(21)">
+        <div class="gold-karat-name">عيار 21 (875)</div>
+        <div class="gold-karat-val" id="gPrice21">--</div>
+        <div class="gold-karat-sub" id="gAlt21">--</div>
+      </div>
+      <div class="gold-karat-card" id="kCard24" onclick="selectGoldKarat(24)">
+        <div class="gold-karat-name">عيار 24 (999)</div>
+        <div class="gold-karat-val" id="gPrice24">--</div>
+        <div class="gold-karat-sub" id="gAlt24">--</div>
+      </div>
+    </div>
+
+    <h3>💎 أمثلة حسب النوع (عيار <span id="goldActiveKaratLabel">18</span>)</h3>
+    <div class="gold-tabs">
+      <button type="button" class="gold-tab active" data-gtab="snasl" onclick="setGoldTab('snasl')">⛓️ سلاسل (Snasl)</button>
+      <button type="button" class="gold-tab" data-gtab="brasli" onclick="setGoldTab('brasli')">⭕ براسلي (Brasli)</button>
+      <button type="button" class="gold-tab" data-gtab="khwatm" onclick="setGoldTab('khwatm')">💍 خواتم (Khwatm)</button>
+    </div>
+    <div id="goldExamplesList"></div>
+
+    <div class="gold-calc-box">
+      <label style="font-size:12px;color:#ffe4a0;font-weight:800">⚖️ حاسبة وزن مخصص (بالغرام):</label>
+      <div class="fx-row">
+        <input id="goldCustomGrams" type="number" inputmode="decimal" min="0.1" step="0.1" value="10" oninput="renderGoldSection()" style="margin:0">
+        <select id="goldIncludeMaking" onchange="renderGoldSection()" style="margin:0">
+          <option value="raw">ثمن الذهب الخام (بلا صياغة)</option>
+          <option value="making">مع تقدير الصياغة/المعلّم</option>
+        </select>
+      </div>
+      <div class="gold-calc-out">
+        <div class="fx-result-label" id="goldCalcDesc">10 غ • عيار 18</div>
+        <div class="gold-calc-val" id="goldCalcMain">--</div>
+        <div class="fx-result-sub" id="goldCalcAlt">--</div>
+      </div>
+    </div>
+
+    <details class="wifi-edit-box">
+      <summary>⚙️ ضبط ثمن الغرام 18k وصياغة السوق</summary>
+      <label style="display:block;margin-top:8px">ثمن غرام ذهب 18k بالدرهم (DH):</label>
+      <input id="goldCustom18Mad" type="number" inputmode="decimal" step="1" placeholder="مثال: 780" oninput="saveGoldCustomSettings()">
+      <label style="display:block;margin-top:6px">متوسط الصياغة / الثمن الإضافي للغرام (DH):</label>
+      <input id="goldMakingPerGramMad" type="number" inputmode="decimal" min="0" step="1" value="80" oninput="saveGoldCustomSettings()">
+      <button type="button" class="btn secondary" onclick="resetGoldCustomSettings()">رجوع للثمن التقديري الافتراضي</button>
+    </details>
+    <p class="qr-hint">ملاحظة: الأثمنة المعروضة تقديرية بحسب العيار والوزن والصياغة؛ يُفضّل تأكيد الثمن النهائي مع الصايغ حسب الموديل والمدينة.</p>
   </div>
 </section>
 
@@ -584,6 +675,7 @@ const FX_CACHE_KEY='charafi_fx_cache_v1';
 const FX_BOARD_KEY='charafi_fx_board_v1';
 const FX_SPREAD_KEY='charafi_fx_spread_v1';
 const CONTACTS_STORAGE_KEY='charafi_contacts_v1';
+const GOLD_SETTINGS_KEY='charafi_gold_settings_v1';
 
 let toastTimer=null;
 function showToast(msg){
@@ -599,6 +691,7 @@ function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const target=document.getElementById(id);
   if(target)target.classList.add('active');
+  if(id==='gold')renderGoldSection();
   if(id==='locations'){
     renderFrequentLocations();
     loadSavedLocations();
@@ -686,6 +779,185 @@ function downloadQR(){
   const canvas=document.querySelector('#bigQR canvas'),img=document.querySelector('#bigQR img'),source=canvas?canvas.toDataURL('image/png'):img?.src;
   if(!source){alert('ما كاينش QR للتحميل');return}
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
+}
+
+/* ================= CHARAFI GOLD (MOROCCO) ================= */
+let goldSelectedKarat=18;
+let goldActiveTab='snasl';
+let goldDisplayUnit='MAD'; // 'MAD' or 'EUR'
+let goldSettings={custom18Mad:null,makingPerGramMad:80};
+
+const GOLD_EXAMPLES={
+  snasl:[
+    {name:'سلسلة خفيفة (Snasl Fin)',grams:5,desc:'وزن تقريبي 5 غ • استعمال يومي خفيف'},
+    {name:'سلسلة متوسطة (Snasl Moyen)',grams:12,desc:'وزن تقريبي 12 غ • موديل كلاسيكي / مجدول'},
+    {name:'سلسلة ثقيلة / ملكية (Snasl Royal)',grams:24,desc:'وزن تقريبي 24 غ • حضور واضح وثقيل'}
+  ],
+  brasli:[
+    {name:'براسلي رقيق / ناعم (Brasli Fin)',grams:8,desc:'وزن تقريبي 8 غ • خفيف ومريح للمعصم'},
+    {name:'براسلي متوسط (Brasli Moyen)',grams:16,desc:'وزن تقريبي 16 غ • الأكثر طلباً'},
+    {name:'براسلي عريض / تقليدي (Brasli Large)',grams:30,desc:'وزن تقريبي 30 غ • عريض أو منقوش'}
+  ],
+  khwatm:[
+    {name:'خاتم خفيف (Khatm Léger)',grams:3,desc:'وزن تقريبي 3 غ • تصميم بسيط وناعم'},
+    {name:'خاتم متوسط (Khatm Moyen)',grams:6,desc:'وزن تقريبي 6 غ • مناسب للاستعمال اليومي'},
+    {name:'خاتم عريض / فخم (Khatm Royal)',grams:10,desc:'وزن تقريبي 10 غ • عريض أو بحجر'}
+  ]
+};
+
+function loadGoldSettings(){
+  try{
+    const raw=localStorage.getItem(GOLD_SETTINGS_KEY);
+    if(raw){
+      const p=JSON.parse(raw);
+      if(p && typeof p==='object'){
+        goldSettings.custom18Mad=(typeof p.custom18Mad==='number'&&p.custom18Mad>0)?p.custom18Mad:null;
+        goldSettings.makingPerGramMad=(typeof p.makingPerGramMad==='number'&&p.makingPerGramMad>=0)?p.makingPerGramMad:80;
+      }
+    }
+  }catch(e){}
+  const c18=document.getElementById('goldCustom18Mad');
+  const mk=document.getElementById('goldMakingPerGramMad');
+  if(c18)c18.value=goldSettings.custom18Mad??'';
+  if(mk)mk.value=goldSettings.makingPerGramMad;
+}
+
+function saveGoldCustomSettings(){
+  const c18Raw=parseFloat(document.getElementById('goldCustom18Mad')?.value);
+  const mkRaw=parseFloat(document.getElementById('goldMakingPerGramMad')?.value);
+  goldSettings.custom18Mad=(Number.isFinite(c18Raw)&&c18Raw>50)?c18Raw:null;
+  goldSettings.makingPerGramMad=(Number.isFinite(mkRaw)&&mkRaw>=0)?mkRaw:0;
+  try{localStorage.setItem(GOLD_SETTINGS_KEY,JSON.stringify(goldSettings))}catch(e){}
+  renderGoldSection();
+}
+
+function resetGoldCustomSettings(){
+  goldSettings={custom18Mad:null,makingPerGramMad:80};
+  try{localStorage.removeItem(GOLD_SETTINGS_KEY)}catch(e){}
+  const c18=document.getElementById('goldCustom18Mad');
+  const mk=document.getElementById('goldMakingPerGramMad');
+  if(c18)c18.value='';
+  if(mk)mk.value='80';
+  renderGoldSection();
+  showToast('رجع للثمن التقديري الافتراضي ✓');
+}
+
+function getEurToMadRate(){
+  const r=Number(fxRatesEUR?.MAD);
+  return (Number.isFinite(r)&&r>1)?r:10.9921;
+}
+
+function getGramPriceMad(karat){
+  // تقدير مرجعي مبني على عيار 18 (750) مع إمكانية الضبط اليدوي
+  const base18=goldSettings.custom18Mad || 780;
+  if(karat===18)return base18;
+  if(karat===21)return (base18/0.75)*0.875;
+  if(karat===24)return (base18/0.75)*0.999;
+  return base18;
+}
+
+function formatGoldAmount(madVal){
+  const eurPerMad=1/getEurToMadRate();
+  const eurVal=madVal*eurPerMad;
+  if(goldDisplayUnit==='EUR'){
+    return {
+      main:`${formatMoney(eurVal,2)} €`,
+      alt:`${formatMoney(madVal,0)} DH`
+    };
+  }
+  return {
+    main:`${formatMoney(madVal,0)} DH`,
+    alt:`${formatMoney(eurVal,2)} €`
+  };
+}
+
+function selectGoldKarat(k){
+  goldSelectedKarat=k;
+  document.querySelectorAll('.gold-karat-card').forEach(el=>el.classList.remove('active'));
+  document.getElementById(`kCard${k}`)?.classList.add('active');
+  renderGoldSection();
+}
+
+function setGoldTab(tab){
+  goldActiveTab=tab;
+  document.querySelectorAll('.gold-tab').forEach(btn=>btn.classList.toggle('active',btn.dataset.gtab===tab));
+  renderGoldSection();
+}
+
+function toggleGoldDisplayUnit(){
+  goldDisplayUnit=goldDisplayUnit==='MAD'?'EUR':'MAD';
+  const btn=document.getElementById('goldUnitBtn');
+  if(btn)btn.textContent=goldDisplayUnit==='MAD'?'DH':'€';
+  renderGoldSection();
+}
+
+async function syncGoldWithFx(showMsg=false){
+  await fetchLiveRates(false);
+  renderGoldSection();
+  if(showMsg)showToast('تحدّث تاريخ اليوم وسعر الصرف ✓');
+}
+
+function renderGoldSection(){
+  const dateEl=document.getElementById('goldMainDate');
+  if(dateEl){
+    const todayStr=new Date().toLocaleDateString('ar-MA',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    dateEl.textContent=`تاريخ اليوم: ${todayStr}`;
+  }
+  const srcEl=document.getElementById('goldSourceMeta');
+  if(srcEl){
+    srcEl.textContent=goldSettings.custom18Mad
+      ? 'ثمن مضبوط يدوياً حسب عيار 18k'
+      : `تقدير مرجعي (1 € ≈ ${formatMoney(getEurToMadRate(),2)} DH) — عدّل الثمن من الإعدادات أسفله`;
+  }
+
+  [18,21,24].forEach(k=>{
+    const pMad=getGramPriceMad(k);
+    const fmt=formatGoldAmount(pMad);
+    const valEl=document.getElementById(`gPrice${k}`);
+    const altEl=document.getElementById(`gAlt${k}`);
+    if(valEl)valEl.textContent=`${fmt.main} / غ`;
+    if(altEl)altEl.textContent=`${fmt.alt} / غ`;
+  });
+
+  const kLbl=document.getElementById('goldActiveKaratLabel');
+  if(kLbl)kLbl.textContent=`${goldSelectedKarat}k`;
+
+  const includeMaking=document.getElementById('goldIncludeMaking')?.value==='making';
+  const makingPerGram=includeMaking?(goldSettings.makingPerGramMad||0):0;
+  const unitGramMad=getGramPriceMad(goldSelectedKarat)+makingPerGram;
+
+  const listBox=document.getElementById('goldExamplesList');
+  if(listBox){
+    const items=GOLD_EXAMPLES[goldActiveTab]||GOLD_EXAMPLES.snasl;
+    listBox.innerHTML=items.map(item=>{
+      const totalMad=item.grams*unitGramMad;
+      const fmt=formatGoldAmount(totalMad);
+      const tag=includeMaking?'شامل تقدير الصياغة':'ذهب خام (بلا صياغة)';
+      return `
+        <div class="gold-example-card">
+          <div>
+            <div class="gold-ex-title">${escapeHtml(item.name)}</div>
+            <div class="gold-ex-desc">${escapeHtml(item.desc)} • ${tag}</div>
+          </div>
+          <div class="gold-ex-price">
+            <div class="gold-ex-main">${fmt.main}</div>
+            <div class="gold-ex-alt">${fmt.alt}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const gramsRaw=parseFloat(document.getElementById('goldCustomGrams')?.value);
+  const grams=(Number.isFinite(gramsRaw)&&gramsRaw>0)?gramsRaw:0;
+  const calcTotalMad=grams*unitGramMad;
+  const calcFmt=formatGoldAmount(calcTotalMad);
+  const descEl=document.getElementById('goldCalcDesc');
+  const mainEl=document.getElementById('goldCalcMain');
+  const altEl=document.getElementById('goldCalcAlt');
+  if(descEl)descEl.textContent=`${formatMoney(grams,1)} غ • عيار ${goldSelectedKarat}k (${includeMaking?'مع الصياغة':'بلا صياغة'})`;
+  if(mainEl)mainEl.textContent=calcFmt.main;
+  if(altEl)altEl.textContent=calcFmt.alt;
 }
 
 /* ================= CHARAFI WEATHER (ON-CLICK CITY + 24H + BACK) ================= */
@@ -1341,6 +1613,7 @@ async function fetchLiveRates(manual=false){
       fxIsLive=true;
       localStorage.setItem(FX_CACHE_KEY,JSON.stringify({rates:fxRatesEUR,updatedAt:fxLastUpdated}));
       convertCurrency();
+      renderGoldSection();
       if(manual)showToast('تم تحديث السعر ✓');
       return;
     }
@@ -1708,6 +1981,7 @@ window.addEventListener('load',()=>{
   try{loadSavedLocations()}catch(e){}
   try{renderFrequentLocations()}catch(e){}
   try{loadFxCache();syncBoardInputs();renderQuickChips();convertCurrency();fetchLiveRates(false);}catch(e){}
+  try{loadGoldSettings();renderGoldSection();}catch(e){}
   try{renderScanPages()}catch(e){}
   try{renderContacts()}catch(e){}
 });
