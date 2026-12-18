@@ -23,9 +23,18 @@ header{position:relative;padding:18px 16px 20px;text-align:center;background:lin
 header h1{margin:10px 0 0;font-size:22px;font-weight:900;color:var(--gold);letter-spacing:.5px}
 .container{padding:16px;max-width:680px;margin:auto}.page{display:none}.page.active{display:block}
 .home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:5px}
-.tile{background:linear-gradient(145deg,#211a0d,#0d0d0d);border:1px solid #9a6b16;border-radius:20px;padding:20px 10px;min-height:120px;text-align:center;color:white;font-weight:800;transition:transform .12s;display:flex;flex-direction:column;align-items:center;justify-content:center;content-visibility:auto}
-.tile:active{transform:scale(.96);border-color:var(--gold)}.tile .emoji{font-size:35px;display:block;margin-bottom:9px}.tile small{font-size:12px;color:#ffe4a0}
-.qr-tile-badge{width:54px;height:54px;border-radius:16px;border:1.5px solid var(--gold);background:linear-gradient(145deg,#ffcf45,#d97706);color:#171006;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;margin-bottom:9px}
+.tile{background:linear-gradient(145deg,#211a0d,#0d0d0d);border:1px solid #9a6b16;border-radius:20px;padding:20px 10px;min-height:126px;text-align:center;color:white;font-weight:800;transition:transform .12s;display:flex;flex-direction:column;align-items:center;justify-content:center;content-visibility:auto}
+.tile:active{transform:scale(.96);border-color:var(--gold)}.tile small{font-size:12px;color:#ffe4a0}
+.tile-badge{width:58px;height:58px;border-radius:17px;border:1.5px solid rgba(255,197,46,.75);display:flex;align-items:center;justify-content:center;margin-bottom:9px;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22)}
+.tile-badge svg{width:31px;height:31px;display:block}
+.badge-qr{background:linear-gradient(145deg,#ffcf45,#d97706);color:#171006}
+.badge-gold{background:linear-gradient(145deg,#f59e0b,#92400e);color:#fff7d6}
+.badge-weather{background:linear-gradient(145deg,#38bdf8,#1d4ed8);color:#fff}
+.badge-locations{background:linear-gradient(145deg,#ef4444,#991b1b);color:#fff}
+.badge-currency{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff}
+.badge-scanner{background:linear-gradient(145deg,#a855f7,#581c87);color:#fff}
+.badge-contacts{background:linear-gradient(145deg,#14b8a6,#0f766e);color:#fff}
+.badge-social{background:linear-gradient(135deg,#feda75,#d62976 55%,#4f5bd5);color:#fff}
 .panel{background:linear-gradient(145deg,#19150d,#0c0c0c);border:1px solid var(--border);border-radius:19px;padding:16px;margin-top:14px}
 h2{font-size:19px;margin:0 0 14px;color:var(--gold)}h3{font-size:15px;margin:16px 0 9px}
 input,select,textarea{width:100%;border:1px solid #6b4a12;border-radius:12px;padding:13px;background:#100e09;margin:6px 0;outline:none;color:white}
@@ -214,16 +223,83 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 <section id="home" class="page active">
   <div class="home-grid">
     <button type="button" class="tile" onclick="openBigQR()" aria-label="QR">
-      <span class="qr-tile-badge">▦</span>
+      <span class="tile-badge badge-qr" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm9-2h2v2h-2v-2zm4 0h3v3h-3v-3zm-4 4h3v3h-3v-3zm4 3h3v1h-3v-1z"/>
+        </svg>
+      </span>
       <small>QR</small>
     </button>
-    <button type="button" class="tile" onclick="showPage('gold')"><span class="emoji">🪙</span><small>CHARAFI GOLD</small></button>
-    <button type="button" class="tile" onclick="showPage('weather')"><span class="emoji">🌤️</span><small>CHARAFI WEATHER</small></button>
-    <button type="button" class="tile" onclick="showPage('locations')"><span class="emoji">📍</span><small>CHARAFI LOCATIONS</small></button>
-    <button type="button" class="tile" onclick="showPage('currency')"><span class="emoji">💱</span><small>CHARAFI CHANGE</small></button>
-    <button type="button" class="tile" onclick="showPage('scanner')"><span class="emoji">📄</span><small>CHARAFI SCANNER</small></button>
-    <button type="button" class="tile" onclick="showPage('contacts')"><span class="emoji">📞</span><small>CHARAFI CONTACTS</small></button>
-    <button type="button" class="tile" onclick="showPage('social')"><span class="emoji">🌐</span><small>CHARAFI SOCIAL</small></button>
+
+    <button type="button" class="tile" onclick="showPage('gold')" aria-label="CHARAFI GOLD">
+      <span class="tile-badge badge-gold" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6.5 5h11l3 5.5-9 10.5-9-10.5L6.5 5zm1.2 2-1.8 3.3L12 17.8l6.1-7.5L16.3 7H7.7zm2.3 2.5h4l1.3 1.6-3.3 4-3.3-4 1.3-1.6z"/>
+        </svg>
+      </span>
+      <small>CHARAFI GOLD</small>
+    </button>
+
+    <button type="button" class="tile" onclick="showPage('weather')" aria-label="CHARAFI WEATHER">
+      <span class="tile-badge badge-weather" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3a4.5 4.5 0 0 0-4.4 3.6A5.2 5.2 0 0 0 8 17h9.5a4.5 4.5 0 0 0 .5-8.98A5.5 5.5 0 0 0 12 3zm0 2a3.5 3.5 0 0 1 3.38 2.6l.2.76.78.08A2.5 2.5 0 0 1 17.5 15H8a3.2 3.2 0 0 1-.2-6.39l.63-.05.2-.6A2.5 2.5 0 0 1 12 5z"/>
+        </svg>
+      </span>
+      <small>CHARAFI WEATHER</small>
+    </button>
+
+    <button type="button" class="tile" onclick="showPage('locations')" aria-label="CHARAFI LOCATIONS">
+      <span class="tile-badge badge-locations" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+      </span>
+      <small>CHARAFI LOCATIONS</small>
+    </button>
+
+    <button type="button" class="tile" onclick="showPage('currency')" aria-label="CHARAFI CHANGE">
+      <span class="tile-badge badge-currency" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 4l4 4-4 4"/>
+          <path d="M3 8h18"/>
+          <path d="M7 20l-4-4 4-4"/>
+          <path d="M21 16H3"/>
+        </svg>
+      </span>
+      <small>CHARAFI CHANGE</small>
+    </button>
+
+    <button type="button" class="tile" onclick="showPage('scanner')" aria-label="CHARAFI SCANNER">
+      <span class="tile-badge badge-scanner" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 2h8l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm7 2H7v16h10V8h-4V4zm-4 9h6v2H9v-2zm0 3h4v2H9v-2z"/>
+        </svg>
+      </span>
+      <small>CHARAFI SCANNER</small>
+    </button>
+
+    <button type="button" class="tile" onclick="showPage('contacts')" aria-label="CHARAFI CONTACTS">
+      <span class="tile-badge badge-contacts" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.43a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.24 1l-2.16 2.2z"/>
+        </svg>
+      </span>
+      <small>CHARAFI CONTACTS</small>
+    </button>
+
+    <button type="button" class="tile" onclick="showPage('social')" aria-label="CHARAFI SOCIAL">
+      <span class="tile-badge badge-social" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3" fill="currentColor"/>
+          <circle cx="6" cy="12" r="3" fill="currentColor"/>
+          <circle cx="18" cy="19" r="3" fill="currentColor"/>
+          <line x1="8.6" y1="10.7" x2="15.4" y2="6.3"/>
+          <line x1="8.6" y1="13.3" x2="15.4" y2="17.7"/>
+        </svg>
+      </span>
+      <small>CHARAFI SOCIAL</small>
+    </button>
   </div>
 </section>
 
@@ -538,7 +614,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     <a class="social-link whatsapp" href="https://wa.me/34624047071" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 4.5A19 19 0 0 0 7.7 33.3L5 43l10-2.6A19 19 0 1 0 24 4.5Z"/><path fill="#25D366" d="M24 8a15.7 15.7 0 0 0-13.4 23.9l.5.8-1.6 5.8 6-1.6.7.4A15.7 15.7 0 1 0 24 8Z"/><path fill="#fff" d="M32.8 27.8c-.5-.3-3-1.5-3.5-1.7-.5-.2-.8-.3-1.1.3-.3.5-1.3 1.7-1.6 2-.3.3-.6.4-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.2-.3.3-.5.5-.8.2-.3.1-.6 0-.9-.1-.3-1.1-2.7-1.5-3.7-.4-1-.8-.8-1.1-.8h-.9c-.3 0-.9.1-1.4.6-.5.5-1.8 1.7-1.8 4.1s1.9 4.8 2.1 5.1c.3.3 3.7 5.7 9 8 1.2.5 2.1.8 2.8 1 1.2.4 2.3.3 3.2.2 1-.2 3-1.2 3.5-2.4.4-1.2.4-2.2.3-2.4-.2-.2-.5-.4-1-.7Z"/></svg></a>
     <a class="social-link instagram" href="https://www.instagram.com/charafi_mohamed?evlk=MWxtZ3I2c2I3cHg3bg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="34.5" cy="13.8" r="2.3" fill="#fff"/></svg></a>
     <a class="social-link facebook" href="https://www.facebook.com/share/1CxzaRwaer/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M27.5 42V26h5.4l.8-6.3h-6.2v-4c0-1.8.5-3 3.1-3h3.3V7.1c-.6-.1-2.6-.3-4.9-.3-4.9 0-8.3 3-8.3 8.5v4.4h-5.5V26h5.5v16h6.8Z"/></svg></a>
-    <a class="social-link messenger" href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer" aria-label="Messenger"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 5C13.1 5 5 12.9 5 23.5c0 5.6 2.5 10.4 6.6 13.7.3.2.5.6.5 1v4.1c0 .8.8 1.3 1.5.9l4.6-2.1c.4-.2.8-.2 1.2-.1 1.5.4 3.1.6 4.6.6 10.9 0 19-7.9 19-18.5S34.9 5 24 5Z"/><path fill="#087BFF" d="m13.5 27.5 8.2-8.7c.8-.8 2-1 3-.4l5 3.1c.5.3 1.1.3 1.6 0l4.3-2.6c.7-.4 1.4.4.9 1l-8.2 8.7c-.8.8-2 1-3 .4l-5-3.1c-.5-.3-1.1-.3-1.6 0l-4.3 2.6c-.7.4-1.4-.4-.9-1Z"/></svg></a>
+    <a class="social-link messenger" href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer" aria-label="Messenger"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 5C13.1 5 5 12.9 5 23.5c0 5.6 2.5 10.4 6.6 13.7.3.2.5.6.5 1v4.1c0 .8.8 1.3 1.5.9l4.6-2.1c.4-.2.8-.2 1.2-.1 1.5.4 3.1.6 4.6.6 10.9 0 19-7.9 19-18.5S34.9 5 24 5Z"/><path fill="#087BFF" d="m13.5 27.5 8.2-8.7c.8-.8 2-1 3-.4l5 3.1c.5.3 1.1.3 1.6 0l4.3-2.6c.7-.4 1.4.4.9 1l-8.2 8.7c-.8.8-2 1-3 .4l-5-3.1c-.5-.3-1.1-.3-1.6 0l-4.3 2.6c.7.4-1.4-.4-.9-1Z"/></svg></a>
   </div></div>
 </section>
 </div>
