@@ -229,10 +229,13 @@ function normalizePhoneForWa(r){
 }
 function openWhatsAppApp(e,rawPhone,msg=''){
   if(e)e.preventDefault();
-  // يفتح واتساب العادي مباشرة على الشاشة الرئيسية لتجنب ربط Business بـ send?phone
-  // إلا بغيتي ترجع للمحادثة مع الرقم، بدّل السطر اللي تحت بـ:
-  // const phone=normalizePhoneForWa(rawPhone); window.location.href=`whatsapp://send?phone=${phone}`;
+  const start=Date.now();
   window.location.href='whatsapp://';
+  setTimeout(()=>{
+    if(document.visibilityState==='visible'&&Date.now()-start<1800){
+      showToast('إلا فتح Business، بدّل افتراضيات الروابط فالتليفون');
+    }
+  },1200);
 }
 function openTikTokApp(e){
   const user=encodeURIComponent(TIKTOK_USER.replace(/^@/,''));
@@ -253,7 +256,7 @@ function loadScriptOnce(src){
   return qrScriptPromise;
 }
 function ensureQRCode(){return typeof QRCode==='function'?Promise.resolve():loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js');}
-function showToast(msg){const el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2000);}
+function showToast(msg){const el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
 function escapeHtml(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');}
 
 function showPage(id){
