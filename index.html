@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="charafi-wifi-royal-icon.png">
 <title>CHARAFI WIFI ROYAL</title>
 <style>
-:root{--bg:#090909;--gold:#ffc52e;--orange:#f97316;--border:#5b3b0a;--soft:#1b160b;--text:#fff;--muted:#b9b1a1;--ok:#22c55e}
+:root{--bg:#090909;--gold:#ffc52e;--border:#5b3b0a;--text:#fff;--muted:#b9b1a1}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(circle at top,#29200c 0,#090909 42%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -28,43 +28,16 @@ header h1{margin:10px 0 0;font-size:22px;font-weight:900;color:var(--gold);lette
 .tile-badge{width:58px;height:58px;border-radius:17px;border:1.5px solid rgba(255,197,46,.75);display:flex;align-items:center;justify-content:center;margin-bottom:9px;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22)}
 .tile-badge svg{width:31px;height:31px;display:block}
 .badge-qr{background:linear-gradient(145deg,#ffcf45,#d97706);color:#171006}
-.badge-gold{background:linear-gradient(145deg,#f59e0b,#92400e);color:#fff7d6}
-.badge-weather{background:linear-gradient(145deg,#38bdf8,#1d4ed8);color:#fff}
-.badge-locations{background:linear-gradient(145deg,#ef4444,#991b1b);color:#fff}
-.badge-currency{background:linear-gradient(145deg,#22c55e,#15803d);color:#fff}
-.badge-scanner{background:linear-gradient(145deg,#a855f7,#581c87);color:#fff}
 .badge-contacts{background:linear-gradient(145deg,#14b8a6,#0f766e);color:#fff}
 .badge-social{background:linear-gradient(135deg,#feda75,#d62976 55%,#4f5bd5);color:#fff}
 .panel{background:linear-gradient(145deg,#19150d,#0c0c0c);border:1px solid var(--border);border-radius:19px;padding:16px;margin-top:14px}
-h2{font-size:19px;margin:0 0 14px;color:var(--gold)}h3{font-size:15px;margin:16px 0 9px}
+h2{font-size:19px;margin:0 0 14px;color:var(--gold)}
 input,select,textarea{width:100%;border:1px solid #6b4a12;border-radius:12px;padding:13px;background:#100e09;margin:6px 0;outline:none;color:white}
 input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .btn{width:100%;border:0;border-radius:13px;padding:12px 14px;background:linear-gradient(135deg,#ffcf45,#e88b09);color:#171006;font-weight:900;margin-top:8px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn.secondary{background:#211a0d;color:#ffda78;border:1px solid #805b16}.btn.dark{background:#374151;color:white}.btn.danger{background:#7f1d1d;color:#fff}.btn.wa{background:#16a34a;color:#fff}
-.btn-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
-.btn-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.btn.secondary{background:#211a0d;color:#ffda78;border:1px solid #805b16}
 .back{display:inline-flex;align-items:center;gap:6px;border:1px solid #805b16;background:#17130b;color:var(--gold);padding:9px 14px;border-radius:12px;font-weight:800;margin-bottom:12px}
 .qr-hint{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
-.route-box{background:#151109;border:1px solid #9a6b16;border-radius:15px;padding:12px;margin-top:12px;display:none}
-.route-box.show{display:block}
-.route-stats{display:flex;justify-content:space-around;gap:8px;background:#0e0b06;border-radius:12px;padding:10px;margin:8px 0;font-weight:800}
-.route-stats span{color:var(--gold)}
-.route-dest{font-size:13px;color:#ffe4a0;line-height:1.45;word-break:break-word}
-.search-results{margin-top:8px}
-.search-hit{background:#141008;border:1px solid #5b3b0a;border-radius:11px;padding:9px 11px;margin-top:6px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.search-hit button{border:0;border-radius:8px;padding:6px 10px;background:#ffc52e;color:#171006;font-weight:800;white-space:nowrap}
-#map{width:100%;height:360px;border-radius:15px;margin-top:12px;z-index:1;background:#110e09}
-.saved-item{display:flex;flex-direction:column;gap:8px;background:#17130b;border:1px solid #5b3b0a;border-radius:14px;padding:11px;margin:9px 0;font-size:13px}
-.saved-item.frequent{border-color:#b47d1a;background:linear-gradient(145deg,#1d1609,#110d06)}
-.saved-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.saved-title{font-weight:800;color:#ffe4a0;line-height:1.35}
-.saved-coords{font-size:11px;color:var(--muted);direction:ltr;text-align:right;margin-top:2px;word-break:break-all}
-.freq-badge{font-size:11px;font-weight:800;color:var(--gold);background:#261b08;border:1px solid #8a5e12;border-radius:999px;padding:2px 8px;white-space:nowrap}
-.saved-actions{display:flex;flex-wrap:wrap;gap:6px}
-.saved-actions button,.saved-actions a{border:0;border-radius:9px;padding:7px 10px;background:#d99112;color:#171006;font-weight:800;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
-.saved-actions .route-btn{background:linear-gradient(135deg,#ffcf45,#e88b09)}
-.saved-actions .gmaps-btn{background:#1e3a8a;color:#fff}
-.saved-actions .delete{background:#7f1d1d;color:#fff}
 .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:20px 12px}
 .social-link{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:27px;text-decoration:none;transition:transform .15s;overflow:hidden}
 .social-link:active{transform:scale(.93)}.social-link svg{width:62%;height:62%;display:block}
@@ -80,120 +53,6 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .qr-detail-row strong{color:#ffe4a0;direction:ltr;unicode-bidi:embed;word-break:break-all}
 .wifi-edit-box{margin-top:10px;background:#171209;border:1px solid #5b3b0a;border-radius:13px;padding:10px;text-align:right;font-size:12px}
 .wifi-edit-box summary{color:#ffe4a0;font-weight:800;cursor:pointer;list-style:none}
-
-/* === CHARAFI GOLD === */
-.gold-karat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.gold-karat-card{background:#120e07;border:1px solid #6b4a12;border-radius:14px;padding:10px 8px;text-align:center}
-.gold-karat-card.active{border-color:var(--gold);background:linear-gradient(145deg,#241907,#120d05)}
-.gold-karat-name{font-size:12px;color:#ffe4a0;font-weight:800}
-.gold-karat-val{font-size:16px;font-weight:900;color:var(--gold);margin-top:4px;direction:ltr;unicode-bidi:embed}
-.gold-karat-sub{font-size:10.5px;color:var(--muted);margin-top:2px;direction:ltr;unicode-bidi:embed}
-.gold-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
-.gold-tab{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:11px;padding:9px 6px;font-size:12px;font-weight:800}
-.gold-tab.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
-.gold-example-card{background:#151109;border:1px solid #5b3b0a;border-radius:14px;padding:11px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.gold-ex-title{font-weight:900;color:#ffe4a0;font-size:13.5px}
-.gold-ex-desc{font-size:11.5px;color:var(--muted);margin-top:2px}
-.gold-ex-price{text-align:left;direction:ltr;unicode-bidi:embed;white-space:nowrap}
-.gold-ex-main{font-size:15px;font-weight:900;color:var(--gold)}
-.gold-ex-alt{font-size:11px;color:#ffe4a0;margin-top:2px}
-.gold-calc-box{background:#120e07;border:1px solid #6b4a12;border-radius:15px;padding:12px;margin-top:10px}
-.gold-calc-out{background:linear-gradient(145deg,#241908,#0f0b05);border:1.5px solid var(--gold);border-radius:14px;padding:12px;text-align:center;margin-top:8px}
-.gold-calc-val{font-size:24px;font-weight:900;color:var(--gold);direction:ltr;unicode-bidi:embed}
-
-/* === CHARAFI WEATHER === */
-.wx-cities-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
-.wx-city-card{background:linear-gradient(145deg,#1f1709,#0e0b06);border:1px solid #7c5814;border-radius:15px;padding:13px 12px;color:#ffe4a0;font-weight:900;font-size:14px;display:flex;justify-content:space-between;align-items:center;text-align:right;transition:.15s}
-.wx-city-card:active{transform:scale(.97);border-color:var(--gold)}
-.wx-city-card small{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-top:2px;direction:ltr;text-align:right}
-.wx-city-arrow{color:var(--gold);font-size:15px}
-.wx-detail-view{display:none;margin-top:8px}
-.wx-detail-view.active{display:block}
-.wx-back-cities{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--gold);background:#241907;color:var(--gold);padding:8px 14px;border-radius:12px;font-weight:900;font-size:13px;margin-bottom:10px}
-.wx-hero{background:linear-gradient(145deg,#241907,#0f0b05);border:1.5px solid #9a6b16;border-radius:18px;padding:16px;margin-top:4px}
-.wx-hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.wx-city-name{font-size:18px;font-weight:900;color:var(--gold)}
-.wx-cond-text{font-size:13px;color:#ffe4a0;margin-top:3px}
-.wx-temp-main{font-size:34px;font-weight:900;color:#fff;direction:ltr;unicode-bidi:embed;text-align:left}
-.wx-icon-big{font-size:42px;line-height:1}
-.wx-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.wx-metric-box{background:#120e07;border:1px solid #5b3b0a;border-radius:12px;padding:9px 8px;text-align:center}
-.wx-metric-lbl{font-size:11px;color:var(--muted)}
-.wx-metric-val{font-size:13.5px;font-weight:900;color:var(--gold);margin-top:3px;direction:ltr;unicode-bidi:embed}
-.wx-day-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
-.wx-day-tab{border:1px solid #6b4a12;background:#141008;color:#ffe4a0;border-radius:11px;padding:9px 8px;font-size:12px;font-weight:800}
-.wx-day-tab.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
-.wx-hourly-strip{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;margin-top:6px}
-.wx-hour-card{min-width:78px;background:#141008;border:1px solid #5b3b0a;border-radius:14px;padding:10px 7px;text-align:center;flex-shrink:0}
-.wx-hour-card.now{border-color:var(--gold);background:linear-gradient(145deg,#241907,#120d05)}
-.wx-hour-time{font-size:12px;font-weight:900;color:#ffe4a0;direction:ltr;unicode-bidi:embed}
-.wx-hour-icon{font-size:22px;margin:5px 0}
-.wx-hour-temp{font-size:15px;font-weight:900;color:#fff;direction:ltr;unicode-bidi:embed}
-.wx-hour-rain{font-size:10.5px;color:#60a5fa;font-weight:800;margin-top:3px;direction:ltr;unicode-bidi:embed}
-.wx-hourly-table{display:grid;gap:5px;max-height:300px;overflow-y:auto;padding-left:2px}
-.wx-hour-row{display:grid;grid-template-columns:56px 28px 1fr 56px 54px;align-items:center;gap:6px;background:#151109;border:1px solid #422c08;border-radius:10px;padding:7px 9px;font-size:12px}
-.wx-hour-row.now{border-color:var(--gold);background:#211707}
-.wx-hour-row .h-time{font-weight:900;color:var(--gold);direction:ltr;text-align:left}
-.wx-hour-row .h-desc{color:#ffe4a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wx-hour-row .h-pop{color:#60a5fa;font-weight:800;direction:ltr;text-align:left}
-.wx-hour-row .h-t{font-weight:900;color:#fff;direction:ltr;text-align:left}
-.wx-days-list{display:grid;gap:7px;margin-top:10px}
-.wx-day-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#151109;border:1px solid #5b3b0a;border-radius:12px;padding:10px 12px;font-size:13px}
-.wx-day-name{font-weight:800;color:#ffe4a0;min-width:85px}
-.wx-day-cond{color:var(--muted);font-size:12px;flex:1;text-align:center}
-.wx-day-temps{font-weight:900;color:var(--gold);direction:ltr;unicode-bidi:embed;white-space:nowrap}
-
-/* === CHARAFI CHANGE === */
-.fx-rate-banner{background:linear-gradient(135deg,#241907,#120d05);border:1px solid #9a6b16;border-radius:15px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.fx-rate-main{font-size:16px;font-weight:900;color:var(--gold);direction:ltr;unicode-bidi:embed}
-.fx-rate-meta{font-size:11px;color:var(--muted);margin-top:3px}
-.fx-status{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#142b1c;color:#4ade80;border:1px solid #166534;white-space:nowrap}
-.fx-status.offline{background:#2d1f0a;color:#fbbf24;border-color:#92400e}
-.fx-mode-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
-.fx-mode-btn{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:11px;padding:9px 6px;font-size:12px;font-weight:800;transition:.15s}
-.fx-mode-btn.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
-.fx-desk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.fx-desk-box{background:#120e07;border:1px solid #5b3b0a;border-radius:13px;padding:9px 10px;text-align:center}
-.fx-desk-box.selected{border-color:var(--gold);background:#1f1607}
-.fx-desk-label{font-size:11px;color:var(--muted)}
-.fx-desk-val{font-size:14.5px;font-weight:900;color:var(--gold);margin-top:3px;direction:ltr;unicode-bidi:embed}
-.fx-card{background:#120e07;border:1px solid #6b4a12;border-radius:15px;padding:11px 12px;margin:6px 0}
-.fx-card label{display:block;font-size:11.5px;color:#ffe4a0;font-weight:800;margin-bottom:4px}
-.fx-row{display:grid;grid-template-columns:1.15fr 1fr;gap:8px;align-items:center}
-.fx-amount{font-size:22px;font-weight:900;color:#fff;margin:0;padding:10px 12px;direction:ltr;text-align:left}
-.fx-select{margin:0;padding:11px 10px;font-weight:800;color:#ffe4a0}
-.fx-swap-wrap{display:flex;justify-content:center;margin:-10px 0;position:relative;z-index:2}
-.fx-swap{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;transition:transform .2s}
-.fx-swap:active{transform:rotate(180deg) scale(.94)}
-.fx-result-box{background:linear-gradient(145deg,#241908,#0f0b05);border:1.5px solid var(--gold);border-radius:16px;padding:14px;text-align:center;margin-top:10px}
-.fx-result-label{font-size:12px;color:var(--muted)}
-.fx-result-value{font-size:28px;font-weight:900;color:var(--gold);margin:4px 0;direction:ltr;unicode-bidi:embed;word-break:break-word}
-.fx-result-sub{font-size:12px;color:#ffe4a0;direction:ltr;unicode-bidi:embed}
-.fx-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
-.fx-chip{border:1px solid #7c5814;background:#191308;color:#ffe4a0;border-radius:11px;padding:9px 6px;font-weight:800;font-size:13px;direction:ltr}
-.fx-chip:active{background:#ffc52e;color:#171006;transform:scale(.96)}
-.fx-table{margin-top:10px;display:grid;gap:6px}
-.fx-table-row{display:flex;justify-content:space-between;align-items:center;background:#151109;border:1px solid #4d3309;border-radius:11px;padding:9px 12px;font-size:13px;direction:ltr}
-.fx-table-row strong{color:var(--gold)}
-
-/* === CHARAFI SCANNER === */
-.scan-capture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px}
-.scan-capture-btn{background:linear-gradient(145deg,#241908,#120d06);border:1.5px dashed #b47d1a;border-radius:16px;padding:15px 10px;color:#ffe4a0;font-weight:800;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
-.scan-capture-btn:active{transform:scale(.97);border-color:var(--gold)}
-.scan-capture-btn span{font-size:28px}
-.scan-filter-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
-.scan-filter-btn{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:10px;padding:8px 6px;font-size:12px;font-weight:800}
-.scan-filter-btn.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
-.scan-pages-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.scan-page-card{background:#120e07;border:1px solid #7c5814;border-radius:14px;padding:8px;position:relative}
-.scan-page-num{position:absolute;top:13px;right:13px;background:#090909dd;border:1px solid var(--gold);color:var(--gold);font-size:11px;font-weight:900;padding:2px 8px;border-radius:999px}
-.scan-page-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:#000;display:block}
-.scan-page-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
-.scan-page-tools button{border:1px solid #6b4a12;background:#1d160b;color:#ffe4a0;border-radius:8px;padding:5px 4px;font-size:11px;font-weight:800}
-.scan-page-tools button.del{background:#7f1d1d;border-color:#991b1b;color:#fff}
-.scan-empty{background:#120e07;border:1px dashed #5b3b0a;border-radius:14px;padding:20px 12px;text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
-
-/* === CHARAFI CONTACTS === */
 .ct-filter-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:6px 0 10px}
 .ct-chip{border:1px solid #6b4a12;background:#141008;color:#d6c7a8;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}
 .ct-chip.active{background:linear-gradient(135deg,#ffcf45,#d97706);color:#171006;border-color:var(--gold)}
@@ -207,7 +66,6 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .ct-call-btn{border:0;border-radius:11px;padding:9px 10px;background:linear-gradient(135deg,#ffcf45,#e88b09);color:#171006;font-weight:900;font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .ct-wa-btn{border:0;border-radius:11px;padding:9px 10px;background:#16a34a;color:#fff;font-weight:900;font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .ct-del-btn{border:0;border-radius:11px;padding:9px 10px;background:#7f1d1d;color:#fff;font-weight:800;font-size:12px}
-
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#1b1408;border:1px solid var(--gold);color:#ffe4a0;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:10000}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(min-width:520px){.social-grid{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -231,54 +89,6 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
       <small>QR</small>
     </button>
 
-    <button type="button" class="tile" onclick="showPage('gold')" aria-label="CHARAFI GOLD">
-      <span class="tile-badge badge-gold" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6.5 5h11l3 5.5-9 10.5-9-10.5L6.5 5zm1.2 2-1.8 3.3L12 17.8l6.1-7.5L16.3 7H7.7zm2.3 2.5h4l1.3 1.6-3.3 4-3.3-4 1.3-1.6z"/>
-        </svg>
-      </span>
-      <small>CHARAFI GOLD</small>
-    </button>
-
-    <button type="button" class="tile" onclick="showPage('weather')" aria-label="CHARAFI WEATHER">
-      <span class="tile-badge badge-weather" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 3a4.5 4.5 0 0 0-4.4 3.6A5.2 5.2 0 0 0 8 17h9.5a4.5 4.5 0 0 0 .5-8.98A5.5 5.5 0 0 0 12 3zm0 2a3.5 3.5 0 0 1 3.38 2.6l.2.76.78.08A2.5 2.5 0 0 1 17.5 15H8a3.2 3.2 0 0 1-.2-6.39l.63-.05.2-.6A2.5 2.5 0 0 1 12 5z"/>
-        </svg>
-      </span>
-      <small>CHARAFI WEATHER</small>
-    </button>
-
-    <button type="button" class="tile" onclick="showPage('locations')" aria-label="CHARAFI LOCATIONS">
-      <span class="tile-badge badge-locations" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
-        </svg>
-      </span>
-      <small>CHARAFI LOCATIONS</small>
-    </button>
-
-    <button type="button" class="tile" onclick="showPage('currency')" aria-label="CHARAFI CHANGE">
-      <span class="tile-badge badge-currency" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 4l4 4-4 4"/>
-          <path d="M3 8h18"/>
-          <path d="M7 20l-4-4 4-4"/>
-          <path d="M21 16H3"/>
-        </svg>
-      </span>
-      <small>CHARAFI CHANGE</small>
-    </button>
-
-    <button type="button" class="tile" onclick="showPage('scanner')" aria-label="CHARAFI SCANNER">
-      <span class="tile-badge badge-scanner" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M6 2h8l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm7 2H7v16h10V8h-4V4zm-4 9h6v2H9v-2zm0 3h4v2H9v-2z"/>
-        </svg>
-      </span>
-      <small>CHARAFI SCANNER</small>
-    </button>
-
     <button type="button" class="tile" onclick="showPage('contacts')" aria-label="CHARAFI CONTACTS">
       <span class="tile-badge badge-contacts" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor">
@@ -300,133 +110,6 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
       </span>
       <small>CHARAFI SOCIAL</small>
     </button>
-  </div>
-</section>
-
-<!-- ================= PAGE: CHARAFI GOLD ================= -->
-<section id="gold" class="page">
-  <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
-  <div class="panel">
-    <h2>🪙 أثمنة الذهب فالمغرب (الدرهم ⇄ الأورو)</h2>
-    <div class="fx-rate-banner">
-      <div>
-        <div class="fx-rate-main" id="goldMainDate">تاريخ اليوم: --</div>
-        <div class="fx-rate-meta" id="goldSourceMeta">تقدير مبني على السعر المرجعي + تعديل الصايغ</div>
-      </div>
-      <div style="display:flex;gap:6px;align-items:center">
-        <button type="button" class="ct-chip active" id="goldUnitBtn" onclick="toggleGoldDisplayUnit()" style="margin:0">DH</button>
-        <button type="button" class="ct-chip" onclick="syncGoldWithFx(true)" style="margin:0">🔄</button>
-      </div>
-    </div>
-
-    <div class="gold-karat-grid">
-      <div class="gold-karat-card active" id="kCard18" onclick="selectGoldKarat(18)">
-        <div class="gold-karat-name">عيار 18 (750)</div>
-        <div class="gold-karat-val" id="gPrice18">--</div>
-        <div class="gold-karat-sub" id="gAlt18">--</div>
-      </div>
-      <div class="gold-karat-card" id="kCard21" onclick="selectGoldKarat(21)">
-        <div class="gold-karat-name">عيار 21 (875)</div>
-        <div class="gold-karat-val" id="gPrice21">--</div>
-        <div class="gold-karat-sub" id="gAlt21">--</div>
-      </div>
-      <div class="gold-karat-card" id="kCard24" onclick="selectGoldKarat(24)">
-        <div class="gold-karat-name">عيار 24 (999)</div>
-        <div class="gold-karat-val" id="gPrice24">--</div>
-        <div class="gold-karat-sub" id="gAlt24">--</div>
-      </div>
-    </div>
-
-    <h3>💎 أمثلة حسب النوع (عيار <span id="goldActiveKaratLabel">18</span>)</h3>
-    <div class="gold-tabs">
-      <button type="button" class="gold-tab active" data-gtab="snasl" onclick="setGoldTab('snasl')">⛓️ سلاسل (Snasl)</button>
-      <button type="button" class="gold-tab" data-gtab="brasli" onclick="setGoldTab('brasli')">⭕ براسلي (Brasli)</button>
-      <button type="button" class="gold-tab" data-gtab="khwatm" onclick="setGoldTab('khwatm')">💍 خواتم (Khwatm)</button>
-    </div>
-    <div id="goldExamplesList"></div>
-
-    <div class="gold-calc-box">
-      <label style="font-size:12px;color:#ffe4a0;font-weight:800">⚖️ حاسبة وزن مخصص (بالغرام):</label>
-      <div class="fx-row">
-        <input id="goldCustomGrams" type="number" inputmode="decimal" min="0.1" step="0.1" value="10" oninput="renderGoldSection()" style="margin:0">
-        <select id="goldIncludeMaking" onchange="renderGoldSection()" style="margin:0">
-          <option value="raw">ثمن الذهب الخام (بلا صياغة)</option>
-          <option value="making">مع تقدير الصياغة/المعلّم</option>
-        </select>
-      </div>
-      <div class="gold-calc-out">
-        <div class="fx-result-label" id="goldCalcDesc">10 غ • عيار 18</div>
-        <div class="gold-calc-val" id="goldCalcMain">--</div>
-        <div class="fx-result-sub" id="goldCalcAlt">--</div>
-      </div>
-    </div>
-
-    <details class="wifi-edit-box">
-      <summary>⚙️ ضبط ثمن الغرام 18k وصياغة السوق</summary>
-      <label style="display:block;margin-top:8px">ثمن غرام ذهب 18k بالدرهم (DH):</label>
-      <input id="goldCustom18Mad" type="number" inputmode="decimal" step="1" placeholder="مثال: 780" oninput="saveGoldCustomSettings()">
-      <label style="display:block;margin-top:6px">متوسط الصياغة / الثمن الإضافي للغرام (DH):</label>
-      <input id="goldMakingPerGramMad" type="number" inputmode="decimal" min="0" step="1" value="80" oninput="saveGoldCustomSettings()">
-      <button type="button" class="btn secondary" onclick="resetGoldCustomSettings()">رجوع للثمن التقديري الافتراضي</button>
-    </details>
-    <p class="qr-hint">ملاحظة: الأثمنة المعروضة تقديرية بحسب العيار والوزن والصياغة؛ يُفضّل تأكيد الثمن النهائي مع الصايغ حسب الموديل والمدينة.</p>
-  </div>
-</section>
-
-<!-- ================= PAGE: CHARAFI WEATHER ================= -->
-<section id="weather" class="page">
-  <button type="button" class="back" onclick="showPage('home')">→ رجوع للقائمة</button>
-  <div id="wxCitiesPickerView" class="panel">
-    <h2>🇪🇸 اختار مدينة فإسبانيا</h2>
-    <p class="qr-hint" style="text-align:right;margin-top:0">برك على أي مدينة باش تشوف طقس النهار كامل (24 ساعة).</p>
-    <input id="wxSearchInput" placeholder="قلب على أي مدينة أو منطقة فإسبانيا (مثال: Zaragoza, Huesca, Murcia...)" onkeydown="if(event.key==='Enter')searchSpainWeather()">
-    <div class="btn-row">
-      <button type="button" class="btn" onclick="searchSpainWeather()">🔎 بحث فإسبانيا</button>
-      <button type="button" class="btn secondary" onclick="useGpsSpainWeather()">📍 موقعي الحالي</button>
-    </div>
-    <div class="wx-cities-grid">
-      <button type="button" class="wx-city-card" onclick="openCityWeather(41.6488,-0.8891,'سرقسطة (Zaragoza)')"><div>سرقسطة<small>Zaragoza</small></div><span class="wx-city-arrow">←</span></button>
-      <button type="button" class="wx-city-card" onclick="openCityWeather(40.4168,-3.7038,'مدريد (Madrid)')"><div>مدريد<small>Madrid</small></div><span class="wx-city-arrow">←</span></button>
-      <button type="button" class="wx-city-card" onclick="openCityWeather(41.3874,2.1686,'برشلونة (Barcelona)')"><div>برشلونة<small>Barcelona</small></div><span class="wx-city-arrow">←</span></button>
-      <button type="button" class="wx-city-card" onclick="openCityWeather(37.3891,-5.9845,'إشبيلية (Sevilla)')"><div>إشبيلية<small>Sevilla</small></div><span class="wx-city-arrow">←</span></button>
-      <button type="button" class="wx-city-card" onclick="openCityWeather(39.4699,-0.3763,'فالنسيا (Valencia)')"><div>فالنسيا<small>Valencia</small></div><span class="wx-city-arrow">←</span></button>
-      <button type="button" class="wx-city-card" onclick="openCityWeather(36.7213,-4.4214,'ملقة (Málaga)')"><div>ملقة<small>Málaga</small></div><span class="wx-city-arrow">←</span></button>
-      <button type="button" class="wx-city-card" onclick="openCityWeather(43.2630,-2.9350,'بلباو (Bilbao)')"><div>بلباو<small>Bilbao</small></div><span class="wx-city-arrow">←</span></button>
-      <button type="button" class="wx-city-card" onclick="openCityWeather(37.1773,-3.5986,'غرناطة (Granada)')"><div>غرناطة<small>Granada</small></div><span class="wx-city-arrow">←</span></button>
-      <button type="button" class="wx-city-card" onclick="openCityWeather(37.9922,-1.1307,'مرسية (Murcia)')"><div>مرسية<small>Murcia</small></div><span class="wx-city-arrow">←</span></button>
-      <button type="button" class="wx-city-card" onclick="openCityWeather(38.3452,-0.4810,'أليكانتي (Alicante)')"><div>أليكانتي<small>Alicante</small></div><span class="wx-city-arrow">←</span></button>
-    </div>
-  </div>
-  <div id="wxDetailView" class="wx-detail-view">
-    <div class="panel">
-      <button type="button" class="wx-back-cities" onclick="backToSpainCities()">← رجوع للمدن</button>
-      <div id="wxHeroBox" class="wx-hero">
-        <div class="wx-hero-top">
-          <div>
-            <div class="wx-city-name" id="wxCityTitle">--</div>
-            <div class="wx-cond-text" id="wxConditionText">جاري جلب حالة الطقس الحقيقية...</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px">
-            <span class="wx-icon-big" id="wxIcon">🌡️</span>
-            <div class="wx-temp-main" id="wxTempMain">--°</div>
-          </div>
-        </div>
-        <div class="wx-metrics">
-          <div class="wx-metric-box"><div class="wx-metric-lbl">الإحساس</div><div class="wx-metric-val" id="wxFeelsVal">--°</div></div>
-          <div class="wx-metric-box"><div class="wx-metric-lbl">الرطوبة</div><div class="wx-metric-val" id="wxHumidityVal">--%</div></div>
-          <div class="wx-metric-box"><div class="wx-metric-lbl">الرياح</div><div class="wx-metric-val" id="wxWindVal">-- km/h</div></div>
-        </div>
-      </div>
-      <h3>🕒 طقس النهار كامل (24 ساعة: 00h → 23h)</h3>
-      <div class="wx-day-tabs">
-        <button type="button" class="wx-day-tab active" id="wxDayTabToday" onclick="switchHourlyDay(0)">اليوم (24 ساعة)</button>
-        <button type="button" class="wx-day-tab" id="wxDayTabTomorrow" onclick="switchHourlyDay(1)">غداً (24 ساعة)</button>
-      </div>
-      <div id="wxHourlyStrip" class="wx-hourly-strip"></div>
-      <div id="wxHourlyTable" class="wx-hourly-table"></div>
-      <h3>📅 توقعات 5 أيام</h3>
-      <div id="wxForecastList" class="wx-days-list"></div>
-    </div>
   </div>
 </section>
 
@@ -459,152 +142,6 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     </details>
     <div id="contactsList" style="margin-top:10px"></div>
   </div>
-</section>
-
-<!-- ================= PAGE: CHARAFI SCANNER ================= -->
-<section id="scanner" class="page">
-  <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
-  <div class="panel">
-    <h2>📄 CHARAFI SCANNER → PDF</h2>
-    <input id="scanCameraInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="handleScanFiles(this.files)">
-    <input id="scanGalleryInput" type="file" accept="image/*" multiple style="display:none" onchange="handleScanFiles(this.files)">
-    <div class="scan-capture-grid">
-      <button type="button" class="scan-capture-btn" onclick="document.getElementById('scanCameraInput').click()"><span>📸</span><div>تصوير بالكاميرا</div></button>
-      <button type="button" class="scan-capture-btn" onclick="document.getElementById('scanGalleryInput').click()"><span>🖼️</span><div>اختيار من الصور</div></button>
-    </div>
-    <label style="font-size:12px;color:#ffe4a0;font-weight:800">وضع معالجة الوثيقة:</label>
-    <div class="scan-filter-bar">
-      <button type="button" class="scan-filter-btn active" data-filter="doc" onclick="setScanFilter('doc')">📄 وثيقة واضحة</button>
-      <button type="button" class="scan-filter-btn" data-filter="bw" onclick="setScanFilter('bw')">🖤 أبيض وأسود</button>
-      <button type="button" class="scan-filter-btn" data-filter="color" onclick="setScanFilter('color')">🎨 ألوان أصلية</button>
-    </div>
-    <input id="pdfFileName" placeholder="اسم ملف PDF (مثال: DNI-Charafi)" value="CHARAFI-SCAN">
-    <div class="btn-row-3">
-      <button type="button" class="btn" onclick="generateScannedPDF('download')">📥 تحميل PDF</button>
-      <button type="button" class="btn wa" onclick="generateScannedPDF('share')">📤 مشاركة</button>
-      <button type="button" class="btn secondary" onclick="clearScannedPages()">🗑️ مسح</button>
-    </div>
-    <div id="scanPagesContainer"></div>
-    <p class="qr-hint">تقدر تصور بزاف ديال الصفحات وحدة مورا وحدة وتجمعهم فملف PDF واحد وتشاركه مباشرة.</p>
-  </div>
-</section>
-
-<!-- ================= PAGE: CHARAFI CHANGE ================= -->
-<section id="currency" class="page">
-  <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
-  <div class="panel">
-    <h2>💱 صرف العملات (EUR ⇄ MAD)</h2>
-    <div class="fx-rate-banner">
-      <div>
-        <div class="fx-rate-main" id="fxUnitRate">1 € = 10.99 DH</div>
-        <div class="fx-rate-meta" id="fxUpdatedAt">جاري التحقق من السعر...</div>
-      </div>
-      <span class="fx-status" id="fxStatusBadge">مباشر</span>
-    </div>
-    <div class="fx-mode-tabs">
-      <button type="button" class="fx-mode-btn active" data-mode="mid" onclick="setFxMode('mid')">السوق المباشر</button>
-      <button type="button" class="fx-mode-btn" data-mode="buy" onclick="setFxMode('buy')">الصرافة كتشتري</button>
-      <button type="button" class="fx-mode-btn" data-mode="sell" onclick="setFxMode('sell')">الصرافة كتبيع</button>
-    </div>
-    <div class="fx-desk-grid">
-      <div class="fx-desk-box" id="fxBuyBox"><div class="fx-desk-label">سعر الشراء (كتعطي العملة)</div><div class="fx-desk-val" id="fxBuyRateText">--</div></div>
-      <div class="fx-desk-box" id="fxSellBox"><div class="fx-desk-label">سعر البيع (كتشري العملة)</div><div class="fx-desk-val" id="fxSellRateText">--</div></div>
-    </div>
-    <div class="fx-card">
-      <label for="fxAmount">المبلغ اللي بغيتي تحوّل</label>
-      <div class="fx-row">
-        <input id="fxAmount" class="fx-amount" type="number" inputmode="decimal" min="0" step="any" value="1" oninput="convertCurrency()">
-        <select id="fxFrom" class="fx-select" onchange="onCurrencyPairChange()">
-          <option value="EUR" selected>🇪🇺 EUR (€)</option>
-          <option value="MAD">🇲🇦 MAD (DH)</option>
-          <option value="USD">🇺🇸 USD ($)</option>
-          <option value="GBP">🇬🇧 GBP (£)</option>
-        </select>
-      </div>
-    </div>
-    <div class="fx-swap-wrap"><button type="button" class="fx-swap" onclick="swapCurrencies()" title="عكس العملتين" aria-label="عكس العملتين">⇅</button></div>
-    <div class="fx-card">
-      <label for="fxTo">العملة المقابلة</label>
-      <select id="fxTo" class="fx-select" onchange="onCurrencyPairChange()">
-        <option value="MAD" selected>🇲🇦 MAD (DH)</option>
-        <option value="EUR">🇪🇺 EUR (€)</option>
-        <option value="USD">🇺🇸 USD ($)</option>
-        <option value="GBP">🇬🇧 GBP (£)</option>
-      </select>
-    </div>
-    <div class="fx-result-box">
-      <div class="fx-result-label" id="fxResultLabel">المقابل الصافي</div>
-      <div class="fx-result-value" id="fxResultValue">10.99 DH</div>
-      <div class="fx-result-sub" id="fxReverseRate">1 DH = 0.0910 €</div>
-    </div>
-    <div class="fx-chips" id="fxQuickChips"></div>
-    <div class="btn-row">
-      <button type="button" class="btn" onclick="copyFxResult()">📋 نسخ النتيجة</button>
-      <button type="button" class="btn secondary" onclick="fetchLiveRates(true)">🔄 تحديث السعر</button>
-    </div>
-    <details class="wifi-edit-box">
-      <summary>🏦 إعدادات البيع والشراء الحقيقية (لوحة الصرافة)</summary>
-      <label for="fxSpreadPct" style="display:block;margin-top:8px">نسبة هامش الصرافة (%):</label>
-      <input id="fxSpreadPct" type="number" inputmode="decimal" min="0" max="25" step="0.1" value="0" oninput="saveSpreadSetting()">
-      <label for="fxBoardBuy" style="display:block;margin-top:6px">سعر الشراء فلوحة الصرافة:</label>
-      <input id="fxBoardBuy" type="number" inputmode="decimal" step="any" placeholder="مثال: 10.75">
-      <label for="fxBoardSell" style="display:block;margin-top:6px">سعر البيع فلوحة الصرافة:</label>
-      <input id="fxBoardSell" type="number" inputmode="decimal" step="any" placeholder="مثال: 11.15">
-      <div class="btn-row">
-        <button type="button" class="btn" onclick="applyBoardRates()">حفظ أسعار الصرافة</button>
-        <button type="button" class="btn secondary" onclick="resetToAutoRate()">رجوع للسعر المباشر</button>
-      </div>
-    </details>
-  </div>
-  <div class="panel"><h2>📊 جدول مقارنة سريع</h2><div id="fxQuickTable" class="fx-table"></div></div>
-</section>
-
-<!-- ================= PAGE: CHARAFI LOCATIONS ================= -->
-<section id="locations" class="page">
-  <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
-  <div class="panel">
-    <h2>⚡ الأماكن اللي كتمشي ليها بزاف</h2>
-    <input id="freqAliasInput" placeholder="سمية البلاصة (مثال: الخدمة، الدار، محطة الكازوال...)">
-    <input id="freqPasteInput" placeholder="كوبي/كولي هنا: رابط Google Maps أو إحداثيات أو عنوان..." style="direction:ltr;text-align:left">
-    <div class="btn-row">
-      <button type="button" class="btn" onclick="addFrequentLocation()">📌 إضافة للقائمة</button>
-      <button type="button" class="btn secondary" onclick="pasteFromClipboardToFreq()">📋 لصق تلقائي</button>
-    </div>
-    <div id="frequentLocationsList" style="margin-top:10px"></div>
-  </div>
-  <div class="panel">
-    <h2>📍 CHARAFI LOCATIONS</h2>
-    <input id="placeSearch" placeholder="قلب على مدينة، شارع أو بلاصة..." onkeydown="if(event.key==='Enter')searchPlace()">
-    <div class="btn-row">
-      <button type="button" class="btn" onclick="searchPlace()">🔎 بحث</button>
-      <button type="button" class="btn secondary" onclick="myLocation(true)">📍 موقعي + الطريق</button>
-    </div>
-    <div id="searchResults" class="search-results"></div>
-    <input id="customPlaceName" placeholder="سمية البلاصة باش تحفظها...">
-    <div class="btn-row">
-      <button type="button" class="btn" onclick="saveCurrentLocation()">💾 حفظ البلاصة</button>
-      <button type="button" class="btn secondary" onclick="routeToSelectedPlace()">🧭 الطريق للمكان المحدد</button>
-    </div>
-    <select id="travelMode" onchange="if(lastRouteDest)drawRealRoute(lastRouteDest.lat,lastRouteDest.lon,lastRouteDest.name)">
-      <option value="driving">🚗 سيارة / كاميو</option>
-      <option value="walking">🚶 مشي على الأقدام</option>
-      <option value="cycling">🚲 دراجة</option>
-    </select>
-    <div id="routeBox" class="route-box">
-      <div class="route-dest" id="routeDestText"></div>
-      <div class="route-stats">
-        <div>📏 المسافة: <span id="routeDist">--</span></div>
-        <div>⏱️ المدة: <span id="routeTime">--</span></div>
-      </div>
-      <div class="btn-row">
-        <a id="openGoogleMapsLink" class="btn" target="_blank" rel="noopener noreferrer">🗺️ فتح في Google Maps</a>
-        <button type="button" class="btn secondary" onclick="clearRoute()">✖️ مسح الخط</button>
-      </div>
-    </div>
-    <div id="map"></div>
-    <p class="qr-hint">ضغط على الخريطة باش تختار بلاصة، أو قلب عليها وحفظها باش تبقى عندك ديما.</p>
-  </div>
-  <div class="panel"><h2>⭐ الأماكن المحفوظة ديالي</h2><div id="savedLocations"></div></div>
 </section>
 
 <!-- ================= PAGE: CHARAFI SOCIAL ================= -->
@@ -642,244 +179,78 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 
 <script>
 const WIFI_STORAGE_KEY='charafi_wifi_config';
-const LOC_STORAGE_KEY='charafi_locations_v2';
-const LEGACY_LOC_KEY='charafi_locations';
-const FREQ_LOC_STORAGE_KEY='charafi_frequent_locations_v1';
-const FX_CACHE_KEY='charafi_fx_cache_v1';
-const FX_BOARD_KEY='charafi_fx_board_v1';
-const FX_SPREAD_KEY='charafi_fx_spread_v1';
 const CONTACTS_STORAGE_KEY='charafi_contacts_v1';
-const GOLD_SETTINGS_KEY='charafi_gold_settings_v1';
+let qrScriptPromise=null,toastTimer=null,contactsInitialized=false;
 
-const scriptPromises=new Map();
 function loadScriptOnce(src){
-  if(scriptPromises.has(src))return scriptPromises.get(src);
-  const p=new Promise((resolve,reject)=>{
+  if(qrScriptPromise)return qrScriptPromise;
+  qrScriptPromise=new Promise((resolve,reject)=>{
     const s=document.createElement('script');
     s.src=src;s.async=true;
     s.onload=()=>resolve();
-    s.onerror=()=>reject(new Error('Failed to load '+src));
+    s.onerror=()=>reject(new Error('QR failed'));
     document.head.appendChild(s);
   });
-  scriptPromises.set(src,p);
-  return p;
+  return qrScriptPromise;
 }
-
-let leafletCssLoaded=false;
-function ensureLeaflet(){
-  if(!leafletCssLoaded){
-    const l=document.createElement('link');
-    l.rel='stylesheet';
-    l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-    document.head.appendChild(l);
-    leafletCssLoaded=true;
-  }
-  return typeof L!=='undefined'?Promise.resolve():loadScriptOnce('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');
-}
-function ensureQRCode(){
-  return typeof QRCode==='function'?Promise.resolve():loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js');
-}
-function ensureJsPDF(){
-  return window.jspdf?.jsPDF?Promise.resolve():loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-}
-
-let toastTimer=null;
-function showToast(msg){
-  const el=document.getElementById('toast');
-  if(!el)return;
-  el.textContent=msg;el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.classList.remove('show'),2000);
-}
-
-let fxInitialized=false, goldInitialized=false, contactsInitialized=false, scannerInitialized=false, locationsInitialized=false;
+function ensureQRCode(){return typeof QRCode==='function'?Promise.resolve():loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js');}
+function showToast(msg){const el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2000);}
+function escapeHtml(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');}
 
 function showPage(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id)?.classList.add('active');
-  if(id==='gold'){
-    if(!fxInitialized){loadFxCache();fxInitialized=true;}
-    if(!goldInitialized){loadGoldSettings();goldInitialized=true;}
-    renderGoldSection();
-  }else if(id==='locations'){
-    if(!locationsInitialized){renderFrequentLocations();loadSavedLocations();locationsInitialized=true;}
-    ensureLeaflet().then(()=>{initMap();if(map)map.invalidateSize();});
-  }else if(id==='currency'){
-    if(!fxInitialized){loadFxCache();syncBoardInputs();renderQuickChips();fxInitialized=true;}
-    convertCurrency();
-    if(!fxIsLive)fetchLiveRates(false);
-  }else if(id==='scanner'){
-    if(!scannerInitialized){renderScanPages();scannerInitialized=true;}
-  }else if(id==='contacts'){
-    if(!contactsInitialized){renderContacts();contactsInitialized=true;}
-  }else if(id==='weather'){
-    backToSpainCities();
-  }
+  if(id==='contacts'&&!contactsInitialized){renderContacts();contactsInitialized=true;}
 }
-
 function refreshPage(){
   saveWifiConfig();
   document.getElementById('topRefreshBtn')?.classList.add('spinning');
-  const url=new URL(window.location.href);
-  url.searchParams.set('v',Date.now());
+  const url=new URL(window.location.href);url.searchParams.set('v',Date.now());
   setTimeout(()=>window.location.replace(url.toString()),180);
 }
-
 function saveWifiConfig(){
-  try{
-    localStorage.setItem(WIFI_STORAGE_KEY,JSON.stringify({
-      ssid:document.getElementById('ssid')?.value||'',
-      password:document.getElementById('password')?.value||'',
-      security:document.getElementById('security')?.value||'WPA'
-    }));
-  }catch(e){}
+  try{localStorage.setItem(WIFI_STORAGE_KEY,JSON.stringify({ssid:ssid.value||'',password:password.value||'',security:security.value||'WPA'}));}catch(e){}
 }
-
 function loadWifiConfig(){
   try{
     const raw=localStorage.getItem(WIFI_STORAGE_KEY);
     if(!raw){saveWifiConfig();return;}
     const c=JSON.parse(raw);
-    if(typeof c.ssid==='string')document.getElementById('ssid').value=c.ssid;
-    if(typeof c.password==='string')document.getElementById('password').value=c.password;
-    if(typeof c.security==='string')document.getElementById('security').value=c.security;
+    if(typeof c.ssid==='string')ssid.value=c.ssid;
+    if(typeof c.password==='string')password.value=c.password;
+    if(typeof c.security==='string')security.value=c.security;
   }catch(e){}
 }
-
 function buildQRText(){
-  const ssid=(document.getElementById('ssid')?.value||'').trim();
-  const password=document.getElementById('password')?.value||'';
-  const security=document.getElementById('security')?.value||'WPA';
-  if(!ssid)return null;
-  const s=ssid.replace(/([\\;,:"'])/g,'\\$1');
-  const p=password.replace(/([\\;,:"'])/g,'\\$1');
-  if(security==='nopass')return `WIFI:T:nopass;S:${s};;`;
-  return password?`WIFI:T:${security};S:${s};P:${p};;`:null;
+  const sVal=(ssid.value||'').trim(),pVal=password.value||'',sec=security.value||'WPA';
+  if(!sVal)return null;
+  const s=sVal.replace(/([\\;,:"'])/g,'\\$1'),p=pVal.replace(/([\\;,:"'])/g,'\\$1');
+  if(sec==='nopass')return `WIFI:T:nopass;S:${s};;`;
+  return pVal?`WIFI:T:${sec};S:${s};P:${p};;`:null;
 }
-
 async function renderBigQR(){
   saveWifiConfig();
-  const ssid=(document.getElementById('ssid')?.value||'').trim()||'--';
-  const password=document.getElementById('password')?.value||'';
-  const security=document.getElementById('security')?.value||'WPA';
-  document.getElementById('modalSSID').textContent=ssid;
-  document.getElementById('modalPassword').textContent=security==='nopass'?'بدون كلمة مرور':(password||'--');
-  const big=document.getElementById('bigQR');
+  const sVal=(ssid.value||'').trim()||'--',pVal=password.value||'',sec=security.value||'WPA';
+  modalSSID.textContent=sVal;
+  modalPassword.textContent=sec==='nopass'?'بدون كلمة مرور':(pVal||'--');
   const qrText=buildQRText();
-  if(!qrText){big.innerHTML='<p class="qr-hint">دخل كلمة السر باش يبان QR</p>';return;}
-  big.innerHTML='<p class="qr-hint">جاري التوليد...</p>';
+  if(!qrText){bigQR.innerHTML='<p class="qr-hint">دخل كلمة السر باش يبان QR</p>';return;}
+  bigQR.innerHTML='<p class="qr-hint">جاري التوليد...</p>';
   try{
     await ensureQRCode();
-    big.innerHTML='';
-    new QRCode(big,{text:qrText,width:280,height:280,colorDark:'#111',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.H});
-  }catch(e){
-    big.innerHTML='<p class="qr-hint">تعذر تحميل مولد QR</p>';
-  }
+    bigQR.innerHTML='';
+    new QRCode(bigQR,{text:qrText,width:280,height:280,colorDark:'#111',colorLight:'#fff',correctLevel:QRCode.CorrectLevel.H});
+  }catch(e){bigQR.innerHTML='<p class="qr-hint">تعذر تحميل مولد QR</p>';}
 }
-
 function updateWifiLive(){renderBigQR();}
-function openBigQR(){document.getElementById('qrModal').classList.add('show');renderBigQR();}
-function closeBigQR(event){if(!event||event.target.id==='qrModal')document.getElementById('qrModal').classList.remove('show');}
+function openBigQR(){qrModal.classList.add('show');renderBigQR();}
+function closeBigQR(e){if(!e||e.target.id==='qrModal')qrModal.classList.remove('show');}
 function downloadQR(){
   const canvas=document.querySelector('#bigQR canvas'),img=document.querySelector('#bigQR img'),source=canvas?canvas.toDataURL('image/png'):img?.src;
   if(!source){alert('ما كاينش QR للتحميل');return;}
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
 }
 
-/* ================= GOLD ================= */
-let goldSelectedKarat=18,goldActiveTab='snasl',goldDisplayUnit='MAD',goldSettings={custom18Mad:null,makingPerGramMad:80};
-const GOLD_EXAMPLES={
-  snasl:[{name:'سلسلة خفيفة (Snasl Fin)',grams:5,desc:'وزن تقريبي 5 غ • استعمال يومي خفيف'},{name:'سلسلة متوسطة (Snasl Moyen)',grams:12,desc:'وزن تقريبي 12 غ • موديل كلاسيكي / مجدول'},{name:'سلسلة ثقيلة / ملكية (Snasl Royal)',grams:24,desc:'وزن تقريبي 24 غ • حضور واضح وثقيل'}],
-  brasli:[{name:'براسلي رقيق / ناعم (Brasli Fin)',grams:8,desc:'وزن تقريبي 8 غ • خفيف ومريح للمعصم'},{name:'براسلي متوسط (Brasli Moyen)',grams:16,desc:'وزن تقريبي 16 غ • الأكثر طلباً'},{name:'براسلي عريض / تقليدي (Brasli Large)',grams:30,desc:'وزن تقريبي 30 غ • عريض أو منقوش'}],
-  khwatm:[{name:'خاتم خفيف (Khatm Léger)',grams:3,desc:'وزن تقريبي 3 غ • تصميم بسيط وناعم'},{name:'خاتم متوسط (Khatm Moyen)',grams:6,desc:'وزن تقريبي 6 غ • مناسب للاستعمال اليومي'},{name:'خاتم عريض / فخم (Khatm Royal)',grams:10,desc:'وزن تقريبي 10 غ • عريض أو بحجر'}]
-};
-function loadGoldSettings(){
-  try{
-    const p=JSON.parse(localStorage.getItem(GOLD_SETTINGS_KEY)||'null');
-    if(p){goldSettings.custom18Mad=(typeof p.custom18Mad==='number'&&p.custom18Mad>0)?p.custom18Mad:null;goldSettings.makingPerGramMad=(typeof p.makingPerGramMad==='number'&&p.makingPerGramMad>=0)?p.makingPerGramMad:80;}
-  }catch(e){}
-  document.getElementById('goldCustom18Mad').value=goldSettings.custom18Mad??'';
-  document.getElementById('goldMakingPerGramMad').value=goldSettings.makingPerGramMad;
-}
-function saveGoldCustomSettings(){
-  const c18=parseFloat(document.getElementById('goldCustom18Mad')?.value),mk=parseFloat(document.getElementById('goldMakingPerGramMad')?.value);
-  goldSettings.custom18Mad=(Number.isFinite(c18)&&c18>50)?c18:null;
-  goldSettings.makingPerGramMad=(Number.isFinite(mk)&&mk>=0)?mk:0;
-  try{localStorage.setItem(GOLD_SETTINGS_KEY,JSON.stringify(goldSettings));}catch(e){}
-  renderGoldSection();
-}
-function resetGoldCustomSettings(){
-  goldSettings={custom18Mad:null,makingPerGramMad:80};
-  try{localStorage.removeItem(GOLD_SETTINGS_KEY);}catch(e){}
-  document.getElementById('goldCustom18Mad').value='';document.getElementById('goldMakingPerGramMad').value='80';
-  renderGoldSection();showToast('رجع للثمن التقديري الافتراضي ✓');
-}
-function getEurToMadRate(){const r=Number(fxRatesEUR?.MAD);return (Number.isFinite(r)&&r>1)?r:10.9921;}
-function getGramPriceMad(k){const b=goldSettings.custom18Mad||780;return k===21?(b/0.75)*0.875:k===24?(b/0.75)*0.999:b;}
-function formatGoldAmount(mad){const eur=mad/getEurToMadRate();return goldDisplayUnit==='EUR'?{main:`${formatMoney(eur,2)} €`,alt:`${formatMoney(mad,0)} DH`}:{main:`${formatMoney(mad,0)} DH`,alt:`${formatMoney(eur,2)} €`};}
-function selectGoldKarat(k){goldSelectedKarat=k;document.querySelectorAll('.gold-karat-card').forEach(e=>e.classList.remove('active'));document.getElementById(`kCard${k}`)?.classList.add('active');renderGoldSection();}
-function setGoldTab(t){goldActiveTab=t;document.querySelectorAll('.gold-tab').forEach(b=>b.classList.toggle('active',b.dataset.gtab===t));renderGoldSection();}
-function toggleGoldDisplayUnit(){goldDisplayUnit=goldDisplayUnit==='MAD'?'EUR':'MAD';document.getElementById('goldUnitBtn').textContent=goldDisplayUnit==='MAD'?'DH':'€';renderGoldSection();}
-async function syncGoldWithFx(m=false){await fetchLiveRates(false);renderGoldSection();if(m)showToast('تحدّث تاريخ اليوم وسعر الصرف ✓');}
-function renderGoldSection(){
-  document.getElementById('goldMainDate').textContent=`تاريخ اليوم: ${new Date().toLocaleDateString('ar-MA',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}`;
-  document.getElementById('goldSourceMeta').textContent=goldSettings.custom18Mad?'ثمن مضبوط يدوياً حسب عيار 18k':`تقدير مرجعي (1 € ≈ ${formatMoney(getEurToMadRate(),2)} DH)`;
-  [18,21,24].forEach(k=>{const f=formatGoldAmount(getGramPriceMad(k));document.getElementById(`gPrice${k}`).textContent=`${f.main} / غ`;document.getElementById(`gAlt${k}`).textContent=`${f.alt} / غ`;});
-  document.getElementById('goldActiveKaratLabel').textContent=`${goldSelectedKarat}k`;
-  const inc=document.getElementById('goldIncludeMaking')?.value==='making';
-  const unit=getGramPriceMad(goldSelectedKarat)+(inc?(goldSettings.makingPerGramMad||0):0);
-  document.getElementById('goldExamplesList').innerHTML=(GOLD_EXAMPLES[goldActiveTab]||GOLD_EXAMPLES.snasl).map(i=>{const f=formatGoldAmount(i.grams*unit);return `<div class="gold-example-card"><div><div class="gold-ex-title">${escapeHtml(i.name)}</div><div class="gold-ex-desc">${escapeHtml(i.desc)} • ${inc?'شامل تقدير الصياغة':'ذهب خام'}</div></div><div class="gold-ex-price"><div class="gold-ex-main">${f.main}</div><div class="gold-ex-alt">${f.alt}</div></div></div>`;}).join('');
-  const g=Math.max(0,parseFloat(document.getElementById('goldCustomGrams')?.value)||0);
-  const cf=formatGoldAmount(g*unit);
-  document.getElementById('goldCalcDesc').textContent=`${formatMoney(g,1)} غ • عيار ${goldSelectedKarat}k`;
-  document.getElementById('goldCalcMain').textContent=cf.main;document.getElementById('goldCalcAlt').textContent=cf.alt;
-}
-
-/* ================= WEATHER ================= */
-let activeWxCity=null,latestWxHourly=null,latestWxDaily=null,activeHourlyDayOffset=0;
-function backToSpainCities(){activeWxCity=null;document.getElementById('wxDetailView')?.classList.remove('active');document.getElementById('wxCitiesPickerView').style.display='block';}
-function openCityWeather(lat,lon,title){activeWxCity={lat,lon,title};activeHourlyDayOffset=0;document.getElementById('wxDayTabToday')?.classList.add('active');document.getElementById('wxDayTabTomorrow')?.classList.remove('active');document.getElementById('wxCitiesPickerView').style.display='none';document.getElementById('wxDetailView')?.classList.add('active');loadSelectedWeather();}
-function decodeWeatherCode(c){if(c===0)return{icon:'☀️',text:'صافي ومشمس'};if(c===1)return{icon:'🌤️',text:'قليل السحب'};if(c===2)return{icon:'⛅',text:'غائم جزئياً'};if(c===3)return{icon:'☁️',text:'غائم كلياً'};if(c===45||c===48)return{icon:'🌫️',text:'ضباب'};if(c>=51&&c<=57)return{icon:'🌦️',text:'رذاذ خفيف'};if(c>=61&&c<=67)return{icon:'🌧️',text:'أمطار'};if(c>=80&&c<=82)return{icon:'🌦️',text:'زخات مطرية'};if(c>=95)return{icon:'⛈️',text:'عواصف رعدية'};return{icon:'🌡️',text:'طقس متقلب'};}
-function formatArabicDay(iso,i){if(i===0)return'اليوم';if(i===1)return'غداً';try{return new Date(iso+'T12:00:00').toLocaleDateString('ar-MA',{weekday:'short',day:'numeric',month:'short'});}catch(e){return iso;}}
-function getCurrentSpainHour(){try{return parseInt(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',hour:'2-digit',hour12:false}).formatToParts(new Date()).find(p=>p.type==='hour')?.value||'0',10);}catch(e){return new Date().getHours();}}
-function switchHourlyDay(o){activeHourlyDayOffset=o;document.getElementById('wxDayTabToday')?.classList.toggle('active',o===0);document.getElementById('wxDayTabTomorrow')?.classList.toggle('active',o===1);render24HourWeather();}
-function render24HourWeather(){
-  const strip=document.getElementById('wxHourlyStrip'),table=document.getElementById('wxHourlyTable');
-  if(!latestWxHourly?.time?.length||!latestWxDaily?.time?.length)return;
-  const target=latestWxDaily.time[activeHourlyDayOffset]||latestWxDaily.time[0],curH=getCurrentSpainHour();
-  strip.innerHTML='';table.innerHTML='';
-  for(let i=0;i<latestWxHourly.time.length;i++){
-    const ts=latestWxHourly.time[i];if(!ts.startsWith(target))continue;
-    const hh=parseInt(ts.slice(11,13),10),cond=decodeWeatherCode(latestWxHourly.weather_code[i]),temp=Math.round(latestWxHourly.temperature_2m[i]),pop=latestWxHourly.precipitation_probability?.[i]!=null?`${Math.round(latestWxHourly.precipitation_probability[i])}%`:'0%',isNow=activeHourlyDayOffset===0&&hh===curH,lbl=`${String(hh).padStart(2,'0')}:00`;
-    strip.insertAdjacentHTML('beforeend',`<div class="wx-hour-card${isNow?' now':''}"><div class="wx-hour-time">${isNow?'الآن':lbl}</div><div class="wx-hour-icon">${cond.icon}</div><div class="wx-hour-temp">${temp}°</div><div class="wx-hour-rain">💧 ${pop}</div></div>`);
-    table.insertAdjacentHTML('beforeend',`<div class="wx-hour-row${isNow?' now':''}"><span class="h-time">${isNow?lbl+' •':lbl}</span><span>${cond.icon}</span><span class="h-desc">${cond.text}</span><span class="h-pop">💧 ${pop}</span><span class="h-t">${temp}°C</span></div>`);
-  }
-}
-async function loadSelectedWeather(){
-  if(!activeWxCity)return;
-  document.getElementById('wxCityTitle').textContent=activeWxCity.title;
-  document.getElementById('wxConditionText').textContent='جاري جلب طقس 24 ساعة...';
-  try{
-    const res=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${activeWxCity.lat}&longitude=${activeWxCity.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FMadrid&forecast_days=5`);
-    const data=await res.json(),cur=data?.current;if(!cur)throw 0;
-    const cond=decodeWeatherCode(cur.weather_code);
-    document.getElementById('wxIcon').textContent=cond.icon;document.getElementById('wxConditionText').textContent=cond.text;
-    document.getElementById('wxTempMain').textContent=`${Math.round(cur.temperature_2m)}°`;document.getElementById('wxFeelsVal').textContent=`${Math.round(cur.apparent_temperature)}°`;
-    document.getElementById('wxHumidityVal').textContent=`${Math.round(cur.relative_humidity_2m)}%`;document.getElementById('wxWindVal').textContent=`${Math.round(cur.wind_speed_10m)} km/h`;
-    latestWxHourly=data.hourly;latestWxDaily=data.daily;render24HourWeather();
-    document.getElementById('wxForecastList').innerHTML=data.daily.time.map((iso,i)=>{const dc=decodeWeatherCode(data.daily.weather_code[i]);return `<div class="wx-day-row"><span class="wx-day-name">${formatArabicDay(iso,i)}</span><span class="wx-day-cond">${dc.icon} ${dc.text}</span><span class="wx-day-temps">${Math.round(data.daily.temperature_2m_max[i])}° / ${Math.round(data.daily.temperature_2m_min[i])}°</span></div>`;}).join('');
-  }catch(e){document.getElementById('wxConditionText').textContent='تعذر الاتصال بمصدر الطقس حالياً';}
-}
-async function searchSpainWeather(){
-  const q=(document.getElementById('wxSearchInput')?.value||'').trim();if(!q){showToast('دخل اسم مدينة');return;}
-  try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=ar&format=json`);const d=await r.json();const h=(d?.results||[]).filter(x=>x.country_code==='ES')[0];if(!h){showToast('ما لقيناش هاد البلاصة فإسبانيا');return;}openCityWeather(h.latitude,h.longitude,`${h.name}${h.admin1?` (${h.admin1})`:''}`);}catch(e){showToast('وقع مشكل أثناء البحث');}
-}
-function useGpsSpainWeather(){
-  if(!navigator.geolocation){showToast('GPS غير متوفر');return;}
-  navigator.geolocation.getCurrentPosition(async p=>{let t='موقعي الحالي (إسبانيا)';try{const d=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${p.coords.latitude}&lon=${p.coords.longitude}`)).json();const c=d?.address?.city||d?.address?.town||d?.address?.village;if(c)t=`${c} (موقعي)`;}catch(e){}openCityWeather(p.coords.latitude,p.coords.longitude,t);},()=>showToast('فعل GPS'),{enableHighAccuracy:true,timeout:8000});
-}
-
-/* ================= CONTACTS ================= */
 const DEFAULT_CONTACTS=[{id:1,name:'طوارئ إسبانيا العامة',category:'🚨 طوارئ',phone:'+34112',note:'إسعاف / شرطة / مطافئ',waMsg:''},{id:2,name:'CHARAFI Direct / WhatsApp',category:'💼 عمل وخدمة',phone:'+34624047071',note:'رقم مباشر وواتساب',waMsg:'السلام عليكم'}];
 let activeContactFilter='ALL';
 function getStoredContacts(){try{const r=localStorage.getItem(CONTACTS_STORAGE_KEY);if(r===null){localStorage.setItem(CONTACTS_STORAGE_KEY,JSON.stringify(DEFAULT_CONTACTS));return[...DEFAULT_CONTACTS];}const p=JSON.parse(r);return Array.isArray(p)?p:[];}catch(e){return[...DEFAULT_CONTACTS];}}
@@ -897,113 +268,6 @@ function renderContacts(){
   const q=(ctSearch?.value||'').trim().toLowerCase(),list=getStoredContacts().filter(c=>(activeContactFilter==='ALL'||c.category===activeContactFilter)&&(!q||[c.name,c.phone,c.note,c.category].some(x=>(x||'').toLowerCase().includes(q))));
   contactsList.innerHTML=list.length?list.map(c=>`<div class="ct-card"><div class="ct-top"><div><div class="ct-name">${escapeHtml(c.name)}</div>${c.note?`<div class="ct-role">${escapeHtml(c.note)}</div>`:''}</div><span class="ct-cat">${escapeHtml(c.category||'📞')}</span></div><div class="ct-phone">${escapeHtml(c.phone)}</div><div class="ct-actions"><a class="ct-call-btn" href="tel:${normalizePhoneForTel(c.phone)}">📞 اتصال</a><a class="ct-wa-btn" target="_blank" rel="noopener noreferrer" href="${c.waMsg?`https://wa.me/${normalizePhoneForWa(c.phone)}?text=${encodeURIComponent(c.waMsg)}`:`https://wa.me/${normalizePhoneForWa(c.phone)}`}">💬 واتساب</a><button type="button" class="ct-del-btn" onclick="deleteContactEntry(${c.id})">🗑️</button></div></div>`).join(''):'<p class="qr-hint">ما كاين حتى رقم مطابق.</p>';
 }
-
-/* ================= SCANNER ================= */
-let scannedPages=[],activeScanFilter='doc';
-function setScanFilter(m){activeScanFilter=m;document.querySelectorAll('.scan-filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.filter===m));reprocessAllScannedPages();}
-function processImageWithFilter(raw,mode,rot=0){
-  return new Promise(res=>{const img=new Image();img.onload=()=>{const max=1400;let w=img.width,h=img.height;if(w>max||h>max){const r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r);}const swap=(rot%180)!==0,c=document.createElement('canvas');c.width=swap?h:w;c.height=swap?w:h;const ctx=c.getContext('2d');ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(rot*Math.PI/180);ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore();if(mode!=='color'){const id=ctx.getImageData(0,0,c.width,c.height),d=id.data;for(let i=0;i<d.length;i+=4){if(mode==='bw'){const g=Math.min(255,Math.max(0,(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]-128)*1.55+136));d[i]=d[i+1]=d[i+2]=g;}else{d[i]=Math.min(255,Math.max(0,(d[i]-128)*1.28+135));d[i+1]=Math.min(255,Math.max(0,(d[i+1]-128)*1.28+135));d[i+2]=Math.min(255,Math.max(0,(d[i+2]-128)*1.28+135));}}ctx.putImageData(id,0,0);}res({dataUrl:c.toDataURL('image/jpeg',.85),width:c.width,height:c.height});};img.src=raw;});
-}
-async function handleScanFiles(fl){
-  if(!fl?.length)return;showToast('جاري المعالجة...');
-  for(const f of Array.from(fl)){const raw=await new Promise(r=>{const fr=new FileReader();fr.onload=e=>r(e.target.result);fr.readAsDataURL(f);});const p=await processImageWithFilter(raw,activeScanFilter,0);scannedPages.push({id:Date.now()+Math.random(),raw,processed:p.dataUrl,width:p.width,height:p.height,rotation:0});}
-  scanCameraInput.value=scanGalleryInput.value='';renderScanPages();
-}
-async function reprocessAllScannedPages(){for(const p of scannedPages){const x=await processImageWithFilter(p.raw,activeScanFilter,p.rotation);p.processed=x.dataUrl;p.width=x.width;p.height=x.height;}renderScanPages();}
-async function rotateScanPage(i){const p=scannedPages[i];if(!p)return;p.rotation=(p.rotation+90)%360;const x=await processImageWithFilter(p.raw,activeScanFilter,p.rotation);p.processed=x.dataUrl;p.width=x.width;p.height=x.height;renderScanPages();}
-function moveScanPageUp(i){if(i<=0)return;[scannedPages[i-1],scannedPages[i]]=[scannedPages[i],scannedPages[i-1]];renderScanPages();}
-function removeScanPage(i){scannedPages.splice(i,1);renderScanPages();}
-function clearScannedPages(){scannedPages=[];renderScanPages();}
-function renderScanPages(){
-  if(!scannedPages.length){scanPagesContainer.innerHTML='<div class="scan-empty">📄 مازال ما صورتي حتى وثيقة.</div>';return;}
-  scanPagesContainer.innerHTML='<div class="scan-pages-grid">'+scannedPages.map((p,i)=>`<div class="scan-page-card"><span class="scan-page-num">صفحة ${i+1}</span><img src="${p.processed}" loading="lazy" decoding="async" alt="صفحة ${i+1}"><div class="scan-page-tools"><button type="button" onclick="rotateScanPage(${i})">🔄 تدوير</button><button type="button" ${i===0?'disabled':''} onclick="moveScanPageUp(${i})">⬆️ تقديم</button><button type="button" class="del" onclick="removeScanPage(${i})">🗑️</button></div></div>`).join('')+'</div>';
-}
-async function generateScannedPDF(mode='download'){
-  if(!scannedPages.length){showToast('صوّر وثيقة وحدة على الأقل');return;}
-  await ensureJsPDF();
-  const doc=new window.jspdf.jsPDF({orientation:'p',unit:'mm',format:'a4',compress:true});
-  const pw=doc.internal.pageSize.getWidth(),ph=doc.internal.pageSize.getHeight(),m=6;
-  scannedPages.forEach((p,i)=>{if(i>0)doc.addPage();const r=Math.min((pw-m*2)/p.width,(ph-m*2)/p.height),dw=p.width*r,dh=p.height*r;doc.addImage(p.processed,'JPEG',m+(pw-m*2-dw)/2,m+(ph-m*2-dh)/2,dw,dh,undefined,'FAST');});
-  const base=(pdfFileName.value.trim()||'CHARAFI-SCAN').replace(/[\\/:*?"<>|]/g,'-');
-  const fileName=base.toLowerCase().endsWith('.pdf')?base:`${base}.pdf`;
-  if(mode==='share'){try{const f=new File([doc.output('blob')],fileName,{type:'application/pdf'});if(navigator.canShare?.({files:[f]})){await navigator.share({title:fileName,files:[f]});return;}}catch(e){if(e?.name==='AbortError')return;}}
-  doc.save(fileName);showToast(`تم تحميل ${fileName} ✓`);
-}
-
-/* ================= CURRENCY ================= */
-const CURRENCY_LABELS={EUR:'€',MAD:'DH',USD:'$',GBP:'£'};
-let fxRatesEUR={EUR:1,MAD:10.9921,USD:1.085,GBP:0.85},fxLastUpdated='2026-12-14',fxIsLive=false,fxMode='mid';
-function loadFxCache(){try{const p=JSON.parse(localStorage.getItem(FX_CACHE_KEY)||'null');if(p?.rates?.MAD){fxRatesEUR={...fxRatesEUR,...p.rates};fxLastUpdated=p.updatedAt||fxLastUpdated;}const s=localStorage.getItem(FX_SPREAD_KEY);if(s!==null)fxSpreadPct.value=s;}catch(e){}}
-function getBoardMap(){try{return JSON.parse(localStorage.getItem(FX_BOARD_KEY)||'{}')||{};}catch(e){return{};}}
-function saveSpreadSetting(){localStorage.setItem(FX_SPREAD_KEY,String(Math.min(25,Math.max(0,parseFloat(fxSpreadPct.value)||0))));convertCurrency();}
-function setFxMode(m){fxMode=m;document.querySelectorAll('.fx-mode-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));convertCurrency();}
-function getPairRates(from,to){
-  if(from===to)return{mid:1,buy:1,sell:1,source:'auto'};
-  const mid=(fxRatesEUR[to]||1)/(fxRatesEUR[from]||1),sp=Math.max(0,parseFloat(fxSpreadPct?.value)||0);
-  let buy=mid*(1-sp/100),sell=mid*(1+sp/100),source=sp>0?'spread':'auto';
-  const b=getBoardMap(),k=`${from}_${to}`,rk=`${to}_${from}`;
-  if(b[k]){if(b[k].buy>0){buy=b[k].buy;source='board';}if(b[k].sell>0){sell=b[k].sell;source='board';}}
-  else if(b[rk]){if(b[rk].sell>0){buy=1/b[rk].sell;source='board';}if(b[rk].buy>0){sell=1/b[rk].buy;source='board';}}
-  return{mid,buy,sell,source};
-}
-function formatMoney(v,d=2){return Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'0.00';}
-function onCurrencyPairChange(){if(fxFrom.value===fxTo.value)fxTo.value=fxFrom.value==='EUR'?'MAD':'EUR';syncBoardInputs();renderQuickChips();convertCurrency();}
-function syncBoardInputs(){const e=getBoardMap()[`${fxFrom.value}_${fxTo.value}`];fxBoardBuy.value=e?.buy||'';fxBoardSell.value=e?.sell||'';}
-function swapCurrencies(){[fxFrom.value,fxTo.value]=[fxTo.value,fxFrom.value];syncBoardInputs();renderQuickChips();convertCurrency();}
-function renderQuickChips(){const sym=CURRENCY_LABELS[fxFrom.value]||fxFrom.value,ps=fxFrom.value==='MAD'?[10,50,100,200,500,1000]:[1,10,20,50,100,500];fxQuickChips.innerHTML=ps.map(n=>`<button type="button" class="fx-chip" onclick="fxAmount.value=${n};convertCurrency()">${n} ${sym}</button>`).join('');}
-function convertCurrency(){
-  const amt=Math.max(0,parseFloat(fxAmount?.value)||0),from=fxFrom.value,to=fxTo.value,{mid,buy,sell,source}=getPairRates(from,to),rate=fxMode==='buy'?buy:fxMode==='sell'?sell:mid,fs=CURRENCY_LABELS[from]||from,ts=CURRENCY_LABELS[to]||to;
-  fxBuyRateText.textContent=`1 ${fs} = ${formatMoney(buy,buy<1?4:2)} ${ts}`;fxSellRateText.textContent=`1 ${fs} = ${formatMoney(sell,sell<1?4:2)} ${ts}`;
-  fxBuyBox.classList.toggle('selected',fxMode==='buy');fxSellBox.classList.toggle('selected',fxMode==='sell');
-  fxUnitRate.textContent=`1 ${fs} = ${formatMoney(rate,rate<1?4:2)} ${ts}`;fxResultValue.textContent=`${formatMoney(amt*rate,2)} ${ts}`;fxReverseRate.textContent=`1 ${ts} = ${formatMoney(1/rate,4)} ${fs}`;
-  if(source==='board'){fxStatusBadge.textContent='لوحة الصرافة';fxStatusBadge.className='fx-status offline';fxUpdatedAt.textContent='محسوب بأسعار الصرافة';}
-  else if(fxIsLive){fxStatusBadge.textContent='مباشر ✓';fxStatusBadge.className='fx-status';fxUpdatedAt.textContent=`آخر تحديث: ${fxLastUpdated}`;}
-  else{fxStatusBadge.textContent='مرجعي';fxStatusBadge.className='fx-status offline';fxUpdatedAt.textContent=`سعر مرجعي (${fxLastUpdated})`;}
-  const steps=from==='MAD'?[10,50,100,200,500,1000]:[1,5,10,20,50,100,200,500];
-  fxQuickTable.innerHTML=steps.map(v=>`<div class="fx-table-row"><span>${v} ${fs}</span><strong>${formatMoney(v*rate,2)} ${ts}</strong></div>`).join('');
-}
-async function fetchLiveRates(manual=false){
-  try{const d=await(await fetch('https://open.er-api.com/v6/latest/EUR')).json();if(d?.result==='success'&&d.rates?.MAD){fxRatesEUR={EUR:1,MAD:+d.rates.MAD,USD:+d.rates.USD||fxRatesEUR.USD,GBP:+d.rates.GBP||fxRatesEUR.GBP};fxLastUpdated=new Date().toLocaleTimeString('ar-MA',{hour:'2-digit',minute:'2-digit'});fxIsLive=true;localStorage.setItem(FX_CACHE_KEY,JSON.stringify({rates:fxRatesEUR,updatedAt:fxLastUpdated}));convertCurrency();if(goldInitialized)renderGoldSection();if(manual)showToast('تم تحديث السعر ✓');return;}}catch(e){}
-  fxIsLive=false;convertCurrency();if(manual)showToast('تم استعمال السعر المرجعي');
-}
-function applyBoardRates(){const buy=+fxBoardBuy.value||0,sell=+fxBoardSell.value||0;if(!buy&&!sell){showToast('دخل سعر الشراء أو البيع');return;}const b=getBoardMap();delete b[`${fxTo.value}_${fxFrom.value}`];b[`${fxFrom.value}_${fxTo.value}`]={buy,sell};localStorage.setItem(FX_BOARD_KEY,JSON.stringify(b));setFxMode(buy?'buy':'sell');showToast('تحفظت الأسعار ✓');}
-function resetToAutoRate(){const b=getBoardMap();delete b[`${fxFrom.value}_${fxTo.value}`];delete b[`${fxTo.value}_${fxFrom.value}`];localStorage.setItem(FX_BOARD_KEY,JSON.stringify(b));fxBoardBuy.value=fxBoardSell.value='';fxSpreadPct.value='0';localStorage.setItem(FX_SPREAD_KEY,'0');setFxMode('mid');}
-function copyFxResult(){const l=`${fxAmount.value||0} ${CURRENCY_LABELS[fxFrom.value]||fxFrom.value} = ${fxResultValue.textContent}`;navigator.clipboard?.writeText(l).catch(()=>{});showToast(`تم النسخ: ${l}`);}
-
-/* ================= LOCATIONS ================= */
-let map=null,selectedMarker=null,myMarker=null,routeLayer=null,selectedPlace=null,myCoords=null,lastRouteDest=null;
-function getFrequentLocations(){try{return JSON.parse(localStorage.getItem(FREQ_LOC_STORAGE_KEY)||'[]')||[];}catch(e){return[];}}
-function setFrequentLocations(l){try{localStorage.setItem(FREQ_LOC_STORAGE_KEY,JSON.stringify(l));}catch(e){}}
-function parseCoordsFromInput(r){const m=String(r||'').match(/(-?\d{1,2}\.\d{3,})\s*[,،\s]\s*(-?\d{1,3}\.\d{3,})/);return m?{lat:+m[1],lon:+m[2]}:null;}
-async function pasteFromClipboardToFreq(){try{const t=await navigator.clipboard?.readText();if(t){freqPasteInput.value=t.trim();showToast('تم اللصق 📋');}}catch(e){showToast('لصق بيدك');}}
-function addFrequentLocation(){const raw=freqPasteInput.value.trim();if(!raw){showToast('دخل رابط أو إحداثيات');return;}const c=parseCoordsFromInput(raw),l=getFrequentLocations();l.unshift({id:Date.now(),name:(freqAliasInput.value.trim()||raw).slice(0,90),raw,lat:c?.lat??null,lon:c?.lon??null,visits:1});setFrequentLocations(l);freqAliasInput.value=freqPasteInput.value='';renderFrequentLocations();}
-function deleteFrequentLocation(id){setFrequentLocations(getFrequentLocations().filter(x=>x.id!==id));renderFrequentLocations();}
-async function openFrequentPlace(id){const l=getFrequentLocations(),it=l.find(x=>x.id===id);if(!it)return;it.visits=(it.visits||0)+1;setFrequentLocations(l);renderFrequentLocations();await ensureLeaflet();initMap();if(Number.isFinite(it.lat)&&Number.isFinite(it.lon)&&map){selectedPlace={lat:it.lat,lon:it.lon,name:it.name};map.setView([it.lat,it.lon],15);setSelectedMarker([it.lat,it.lon],it.name);await drawRealRoute(it.lat,it.lon,it.name);}else{placeSearch.value=it.raw;await searchPlace();}}
-function renderFrequentLocations(){const l=getFrequentLocations();frequentLocationsList.innerHTML=l.length?l.map(i=>`<div class="saved-item frequent"><div class="saved-top"><div><div class="saved-title">📌 ${escapeHtml(i.name)}</div><div class="saved-coords">${escapeHtml(i.raw)}</div></div><span class="freq-badge">${i.visits||1} مرات</span></div><div class="saved-actions"><button type="button" class="route-btn" onclick="openFrequentPlace(${i.id})">🧭 الطريق</button><a class="gmaps-btn" target="_blank" rel="noopener noreferrer" href="${Number.isFinite(i.lat)?`https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(i.raw)}`}">Google Maps</a><button type="button" class="delete" onclick="deleteFrequentLocation(${i.id})">حذف</button></div></div>`).join(''):'<p class="qr-hint">مازال ما زدتي حتى بلاصة متكررة.</p>';}
-function getStoredLocations(){try{const l=JSON.parse(localStorage.getItem(LOC_STORAGE_KEY)||'[]');if(l.length)return l;const leg=JSON.parse(localStorage.getItem(LEGACY_LOC_KEY)||'[]');return Array.isArray(leg)?leg:[];}catch(e){return[];}}
-function setStoredLocations(l){try{localStorage.setItem(LOC_STORAGE_KEY,JSON.stringify(l));localStorage.setItem(LEGACY_LOC_KEY,JSON.stringify(l));}catch(e){}}
-function initMap(){if(map||typeof L==='undefined')return;map=L.map('map').setView([41.6488,-0.8891],12);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);map.on('click',async e=>{const cn=customPlaceName.value.trim();selectedPlace={lat:e.latlng.lat,lon:e.latlng.lng,name:cn||'مكان محدد'};setSelectedMarker([e.latlng.lat,e.latlng.lng],selectedPlace.name);});renderSavedMarkersOnMap();fetchCurrentCoords(false);}
-function renderSavedMarkersOnMap(){if(!map)return;getStoredLocations().forEach(p=>L.circleMarker([p.lat,p.lon],{radius:7,color:'#171006',weight:2,fillColor:'#ffc52e',fillOpacity:.95}).addTo(map).bindPopup(`⭐ <b>${escapeHtml(p.name)}</b>`));}
-function setSelectedMarker(pos,lbl=''){if(!map)return;if(selectedMarker)map.removeLayer(selectedMarker);selectedMarker=L.marker(pos).addTo(map);if(lbl)selectedMarker.bindPopup(escapeHtml(lbl)).openPopup();}
-async function searchPlace(){const q=placeSearch.value.trim();if(!q)return;const res=await(await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&q=${encodeURIComponent(q)}`)).json();searchResults.innerHTML=res.map(p=>`<div class="search-hit"><span>${escapeHtml(p.display_name)}</span><button type="button" onclick="pickSearch(${+p.lat},${+p.lon},'${escapeHtml(p.display_name).replace(/'/g,"\\'")}')">اختيار + طريق</button></div>`).join('');}
-async function pickSearch(lat,lon,name){selectedPlace={lat,lon,name};await ensureLeaflet();initMap();map.setView([lat,lon],15);setSelectedMarker([lat,lon],name);drawRealRoute(lat,lon,name);}
-function fetchCurrentCoords(withRoute=false){return new Promise(res=>{if(!navigator.geolocation){res(null);return;}navigator.geolocation.getCurrentPosition(async p=>{myCoords={lat:p.coords.latitude,lon:p.coords.longitude};if(map){if(myMarker)map.removeLayer(myMarker);myMarker=L.circleMarker([myCoords.lat,myCoords.lon],{radius:9,color:'#fff',weight:2.5,fillColor:'#3b82f6',fillOpacity:1}).addTo(map);}if(withRoute&&selectedPlace)await drawRealRoute(selectedPlace.lat,selectedPlace.lon,selectedPlace.name);res(myCoords);},()=>res(null),{enableHighAccuracy:true,timeout:8000});});}
-async function myLocation(draw=false){await ensureLeaflet();initMap();const c=await fetchCurrentCoords(draw);if(c&&!draw){selectedPlace={lat:c.lat,lon:c.lon,name:'موقعي الحالي'};setSelectedMarker([c.lat,c.lon],'موقعي الحالي');}}
-async function routeToSelectedPlace(){if(selectedPlace)await drawRealRoute(selectedPlace.lat,selectedPlace.lon,selectedPlace.name);}
-async function drawRealRoute(dLat,dLon,dName='الوجهة'){
-  await ensureLeaflet();initMap();if(!myCoords)await fetchCurrentCoords(false);
-  const s=myCoords||map.getCenter(),sLon=s.lng??s.lon,mode=travelMode.value||'driving',prof=mode==='walking'?'foot':mode==='cycling'?'bike':'driving';
-  lastRouteDest={lat:dLat,lon:dLon,name:dName};
-  openGoogleMapsLink.href=`https://www.google.com/maps/dir/?api=1&origin=${s.lat},${sLon}&destination=${dLat},${dLon}&travelmode=${mode==='walking'?'walking':mode==='cycling'?'bicycling':'driving'}`;
-  routeDestText.textContent=`🧭 الطريق إلى: ${dName}`;routeBox.classList.add('show');
-  try{const d=await(await fetch(`https://router.project-osrm.org/route/v1/${prof}/${sLon},${s.lat};${dLon},${dLat}?overview=full&geometries=geojson`)).json();const r=d.routes?.[0];if(!r)return;if(routeLayer)map.removeLayer(routeLayer);routeLayer=L.polyline(r.geometry.coordinates.map(([x,y])=>[y,x]),{color:'#ffc52e',weight:6}).addTo(map);map.fitBounds(routeLayer.getBounds(),{padding:[28,28]});routeDist.textContent=`${(r.distance/1000).toFixed(1)} km`;const m=Math.max(1,Math.round(r.duration/60));routeTime.textContent=m>=60?`${Math.floor(m/60)} س و ${m%60} د`:`${m} دقيقة`;}catch(e){}
-}
-function clearRoute(){if(routeLayer&&map){map.removeLayer(routeLayer);routeLayer=null;}lastRouteDest=null;routeBox.classList.remove('show');}
-function saveCurrentLocation(){if(!selectedPlace)return;const l=getStoredLocations();l.unshift({id:Date.now(),name:(customPlaceName.value.trim()||selectedPlace.name).trim(),lat:selectedPlace.lat,lon:selectedPlace.lon});setStoredLocations(l);customPlaceName.value='';renderSavedMarkersOnMap();loadSavedLocations();showToast('تحفظت البلاصة ⭐');}
-function loadSavedLocations(){const l=getStoredLocations();savedLocations.innerHTML=l.length?l.map(p=>`<div class="saved-item"><div class="saved-top"><div><div class="saved-title">⭐ ${escapeHtml(p.name)}</div><div class="saved-coords">${(+p.lat).toFixed(5)}, ${(+p.lon).toFixed(5)}</div></div></div><div class="saved-actions"><button type="button" class="route-btn" onclick="showPage('locations');pickSearch(${p.lat},${p.lon},'${escapeHtml(p.name).replace(/'/g,"\\'")}')">🧭 الطريق</button><a class="gmaps-btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">Google Maps</a><button type="button" class="delete" onclick="deleteLocation(${p.id})">حذف</button></div></div>`).join(''):'<p style="color:#aaa;text-align:center;font-size:13px">مازال ما حفظتي حتى بلاصة.</p>';}
-function deleteLocation(id){setStoredLocations(getStoredLocations().filter(p=>p.id!==id));loadSavedLocations();}
-function escapeHtml(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');}
-
 window.addEventListener('DOMContentLoaded',()=>{try{loadWifiConfig();}catch(e){}});
 </script>
 </body>
