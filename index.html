@@ -29,7 +29,7 @@ header h1{margin:10px 0 0;font-size:22px;font-weight:900;color:var(--gold);lette
 .tile-badge svg{width:31px;height:31px;display:block}
 .badge-qr{background:linear-gradient(145deg,#ffcf45,#d97706);color:#171006}
 .badge-contacts{background:linear-gradient(145deg,#14b8a6,#0f766e);color:#fff}
-.badge-social{background:linear-gradient(135deg,#25D366 0%,#d62976 48%,#1877F2 78%,#111827 100%);color:#fff}
+.badge-social{background:linear-gradient(135deg,#d62976 0%,#1877F2 55%,#111827 100%);color:#fff}
 .panel{background:linear-gradient(145deg,#19150d,#0c0c0c);border:1px solid var(--border);border-radius:19px;padding:16px;margin-top:14px}
 h2{font-size:19px;margin:0 0 14px;color:var(--gold)}
 input,select,textarea{width:100%;border:1px solid #6b4a12;border-radius:12px;padding:13px;background:#100e09;margin:6px 0;outline:none;color:white}
@@ -41,7 +41,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:20px 12px}
 .social-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:1;border-radius:27px;text-decoration:none;color:#fff;font-size:12px;font-weight:900;transition:transform .15s;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .social-link:active{transform:scale(.93)}.social-link svg{width:54%;height:54%;display:block}
-.whatsapp{background:#25D366}
 .instagram{background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 78%,#4f5bd5)}
 .facebook{background:#1877F2}
 .messenger{background:linear-gradient(135deg,#00B2FF,#006AFF 55%,#A033FF)}
@@ -65,9 +64,8 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .ct-role{font-size:11.5px;color:#ffe4a0;margin-top:2px}
 .ct-phone{font-size:13.5px;font-weight:800;color:#fff;direction:ltr;unicode-bidi:embed;margin-top:5px;text-align:right}
 .ct-cat{font-size:11px;padding:3px 9px;border-radius:999px;background:#241a08;border:1px solid #7c5814;color:#ffe4a0;white-space:nowrap}
-.ct-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin-top:10px}
+.ct-actions{display:grid;grid-template-columns:1fr auto;gap:7px;margin-top:10px}
 .ct-call-btn{border:0;border-radius:11px;padding:9px 10px;background:linear-gradient(135deg,#ffcf45,#e88b09);color:#171006;font-weight:900;font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
-.ct-wa-btn{border:0;border-radius:11px;padding:9px 10px;background:#16a34a;color:#fff;font-weight:900;font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .ct-del-btn{border:0;border-radius:11px;padding:9px 10px;background:#7f1d1d;color:#fff;font-weight:800;font-size:12px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#1b1408;border:1px solid var(--gold);color:#ffe4a0;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:10000}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -104,9 +102,9 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
     <button type="button" class="tile" onclick="showPage('social')" aria-label="CHARAFI SOCIAL">
       <span class="tile-badge badge-social" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="8" height="8" rx="2.5" fill="#25D366" stroke="#fff"/>
-          <rect x="13" y="3" width="8" height="8" rx="2.5" fill="#d62976" stroke="#fff"/>
-          <rect x="3" y="13" width="8" height="8" rx="2.5" fill="#1877F2" stroke="#fff"/>
+          <rect x="3" y="3" width="8" height="8" rx="2.5" fill="#d62976" stroke="#fff"/>
+          <rect x="13" y="3" width="8" height="8" rx="2.5" fill="#1877F2" stroke="#fff"/>
+          <rect x="3" y="13" width="8" height="8" rx="2.5" fill="#006AFF" stroke="#fff"/>
           <rect x="13" y="13" width="8" height="8" rx="2.5" fill="#090909" stroke="#fff"/>
           <path d="M17.5 15.5v2.2a1.3 1.3 0 0 1-1.3 1.3" stroke="#25F4EE"/>
         </svg>
@@ -138,9 +136,8 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
         <option value="👨‍👩‍👧 الأهل والأصدقاء">👨‍👩‍👧 الأهل والأصدقاء</option>
         <option value="⭐ زبناء وخدمات">⭐ زبناء وخدمات</option>
       </select>
-      <input id="ctPhone" type="tel" placeholder="رقم الهاتف مع رمز الدولة (مثال: +34624047071)" style="direction:ltr;text-align:left">
+      <input id="ctPhone" type="tel" placeholder="رقم الهاتف مع رمز الدولة (مثال: +34600000000)" style="direction:ltr;text-align:left">
       <input id="ctNote" placeholder="ملاحظة قصيرة (اختياري)">
-      <textarea id="ctWaMsg" rows="2" placeholder="رسالة واتساب جاهزة عند الضغط على واتساب (اختياري)"></textarea>
       <button type="button" class="btn" onclick="addContactEntry()">💾 حفظ الرقم</button>
     </details>
     <div id="contactsList" style="margin-top:10px"></div>
@@ -151,11 +148,6 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 <section id="social" class="page">
   <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
   <div class="panel"><div class="social-grid">
-    <a class="social-link whatsapp" href="whatsapp://" onclick="openWhatsAppApp(event,'34624047071','')" aria-label="WhatsApp">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 4.5A19 19 0 0 0 7.7 33.3L5 43l10-2.6A19 19 0 1 0 24 4.5Z"/><path fill="#25D366" d="M24 8a15.7 15.7 0 0 0-13.4 23.9l.5.8-1.6 5.8 6-1.6.7.4A15.7 15.7 0 1 0 24 8Z"/><path fill="#fff" d="M32.8 27.8c-.5-.3-3-1.5-3.5-1.7-.5-.2-.8-.3-1.1.3-.3.5-1.3 1.7-1.6 2-.3.3-.6.4-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.2-.3.3-.5.5-.8.2-.3.1-.6 0-.9-.1-.3-1.1-2.7-1.5-3.7-.4-1-.8-.8-1.1-.8h-.9c-.3 0-.9.1-1.4.6-.5.5-1.8 1.7-1.8 4.1s1.9 4.8 2.1 5.1c.3.3 3.7 5.7 9 8 1.2.5 2.1.8 2.8 1 1.2.4 2.3.3 3.2.2 1-.2 3-1.2 3.5-2.4.4-1.2.4-2.2.3-2.4-.2-.2-.5-.4-1-.7Z"/></svg>
-      <span>WhatsApp</span>
-    </a>
-
     <a class="social-link instagram" href="https://www.instagram.com/charafi_mohamed?evlk=MWxtZ3I2c2I3cHg3bg%3D%3D&utm_source=qr" onclick="openSocialApp(event,'instagram://user?username=charafi_mohamed','https://www.instagram.com/charafi_mohamed?evlk=MWxtZ3I2c2I3cHg3bg%3D%3D&utm_source=qr')" aria-label="Instagram">
       <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="34.5" cy="13.8" r="2.3" fill="#fff"/></svg>
       <span>Instagram</span>
@@ -220,22 +212,6 @@ function openSocialApp(e,appUrl,webUrl){
       window.open(webUrl,'_blank','noopener,noreferrer');
     }
   },1100);
-}
-function normalizePhoneForWa(r){
-  let d=String(r||'').replace(/\D/g,'');
-  if(d.startsWith('00'))d=d.slice(2);
-  if(d.length===9&&(d.startsWith('6')||d.startsWith('7')))d='34'+d;
-  return d;
-}
-function openWhatsAppApp(e,rawPhone,msg=''){
-  if(e)e.preventDefault();
-  const start=Date.now();
-  window.location.href='whatsapp://';
-  setTimeout(()=>{
-    if(document.visibilityState==='visible'&&Date.now()-start<1800){
-      showToast('إلا فتح Business، بدّل افتراضيات الروابط فالتليفون');
-    }
-  },1200);
 }
 function openTikTokApp(e){
   const user=encodeURIComponent(TIKTOK_USER.replace(/^@/,''));
@@ -313,7 +289,7 @@ function downloadQR(){
   const a=document.createElement('a');a.href=source;a.download='CHARAFI-WIFI-QR.png';a.click();
 }
 
-const DEFAULT_CONTACTS=[{id:1,name:'طوارئ إسبانيا العامة',category:'🚨 طوارئ',phone:'+34112',note:'إسعاف / شرطة / مطافئ',waMsg:''},{id:2,name:'CHARAFI Direct / WhatsApp',category:'💼 عمل وخدمة',phone:'+34624047071',note:'رقم مباشر وواتساب',waMsg:'السلام عليكم'}];
+const DEFAULT_CONTACTS=[{id:1,name:'طوارئ إسبانيا العامة',category:'🚨 طوارئ',phone:'+34112',note:'إسعاف / شرطة / مطافئ'}];
 let activeContactFilter='ALL';
 function getStoredContacts(){try{const r=localStorage.getItem(CONTACTS_STORAGE_KEY);if(r===null){localStorage.setItem(CONTACTS_STORAGE_KEY,JSON.stringify(DEFAULT_CONTACTS));return[...DEFAULT_CONTACTS];}const p=JSON.parse(r);return Array.isArray(p)?p:[];}catch(e){return[...DEFAULT_CONTACTS];}}
 function setStoredContacts(l){try{localStorage.setItem(CONTACTS_STORAGE_KEY,JSON.stringify(l));}catch(e){}}
@@ -321,18 +297,13 @@ function normalizePhoneForTel(r){return String(r||'').trim().replace(/[^\d+]/g,'
 function setContactFilter(c){activeContactFilter=c;document.querySelectorAll('#ctCategoryChips .ct-chip').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));renderContacts();}
 function addContactEntry(){
   const name=ctName.value.trim(),phone=ctPhone.value.trim();if(!name||!phone){showToast('دخل الاسم والرقم');return;}
-  const l=getStoredContacts();l.unshift({id:Date.now(),name,category:ctCategory.value,phone,note:ctNote.value.trim(),waMsg:ctWaMsg.value.trim()});
-  setStoredContacts(l);ctName.value=ctPhone.value=ctNote.value=ctWaMsg.value='';renderContacts();showToast('تحفظ الرقم ✓');
+  const l=getStoredContacts();l.unshift({id:Date.now(),name,category:ctCategory.value,phone,note:ctNote.value.trim()});
+  setStoredContacts(l);ctName.value=ctPhone.value=ctNote.value='';renderContacts();showToast('تحفظ الرقم ✓');
 }
 function deleteContactEntry(id){if(!confirm('بغيتي تحذف هاد الرقم؟'))return;setStoredContacts(getStoredContacts().filter(c=>c.id!==id));renderContacts();}
 function renderContacts(){
   const q=(ctSearch?.value||'').trim().toLowerCase(),list=getStoredContacts().filter(c=>(activeContactFilter==='ALL'||c.category===activeContactFilter)&&(!q||[c.name,c.phone,c.note,c.category].some(x=>(x||'').toLowerCase().includes(q))));
-  contactsList.innerHTML=list.length?list.map(c=>{
-    const phoneWa=normalizePhoneForWa(c.phone);
-    const waHref=`https://api.whatsapp.com/send?phone=${phoneWa}${c.waMsg?`&text=${encodeURIComponent(c.waMsg)}`:''}`;
-    const safeMsg=JSON.stringify(c.waMsg||'');
-    return `<div class="ct-card"><div class="ct-top"><div><div class="ct-name">${escapeHtml(c.name)}</div>${c.note?`<div class="ct-role">${escapeHtml(c.note)}</div>`:''}</div><span class="ct-cat">${escapeHtml(c.category||'📞')}</span></div><div class="ct-phone">${escapeHtml(c.phone)}</div><div class="ct-actions"><a class="ct-call-btn" href="tel:${normalizePhoneForTel(c.phone)}">📞 اتصال</a><a class="ct-wa-btn" href="${waHref}" onclick='openWhatsAppApp(event,${JSON.stringify(c.phone)},${safeMsg})'>💬 واتساب</a><button type="button" class="ct-del-btn" onclick="deleteContactEntry(${c.id})">🗑️</button></div></div>`;
-  }).join(''):'<p class="qr-hint">ما كاين حتى رقم مطابق.</p>';
+  contactsList.innerHTML=list.length?list.map(c=>`<div class="ct-card"><div class="ct-top"><div><div class="ct-name">${escapeHtml(c.name)}</div>${c.note?`<div class="ct-role">${escapeHtml(c.note)}</div>`:''}</div><span class="ct-cat">${escapeHtml(c.category||'📞')}</span></div><div class="ct-phone">${escapeHtml(c.phone)}</div><div class="ct-actions"><a class="ct-call-btn" href="tel:${normalizePhoneForTel(c.phone)}">📞 اتصال</a><button type="button" class="ct-del-btn" onclick="deleteContactEntry(${c.id})">🗑️</button></div></div>`).join(''):'<p class="qr-hint">ما كاين حتى رقم مطابق.</p>';
 }
 window.addEventListener('DOMContentLoaded',()=>{try{loadWifiConfig();}catch(e){}});
 </script>
