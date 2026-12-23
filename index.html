@@ -29,7 +29,7 @@ header h1{margin:10px 0 0;font-size:22px;font-weight:900;color:var(--gold);lette
 .tile-badge svg{width:31px;height:31px;display:block}
 .badge-qr{background:linear-gradient(145deg,#ffcf45,#d97706);color:#171006}
 .badge-contacts{background:linear-gradient(145deg,#14b8a6,#0f766e);color:#fff}
-.badge-social{background:linear-gradient(135deg,#feda75,#d62976 55%,#4f5bd5);color:#fff}
+.badge-social{background:linear-gradient(135deg,#25D366 0%,#d62976 48%,#1877F2 78%,#111827 100%);color:#fff}
 .panel{background:linear-gradient(145deg,#19150d,#0c0c0c);border:1px solid var(--border);border-radius:19px;padding:16px;margin-top:14px}
 h2{font-size:19px;margin:0 0 14px;color:var(--gold)}
 input,select,textarea{width:100%;border:1px solid #6b4a12;border-radius:12px;padding:13px;background:#100e09;margin:6px 0;outline:none;color:white}
@@ -38,11 +38,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 .btn.secondary{background:#211a0d;color:#ffda78;border:1px solid #805b16}
 .back{display:inline-flex;align-items:center;gap:6px;border:1px solid #805b16;background:#17130b;color:var(--gold);padding:9px 14px;border-radius:12px;font-weight:800;margin-bottom:12px}
 .qr-hint{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
-.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:20px 12px}
-.social-link{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:27px;text-decoration:none;transition:transform .15s;overflow:hidden}
-.social-link:active{transform:scale(.93)}.social-link svg{width:62%;height:62%;display:block}
-.whatsapp{background:#25D366}.instagram{background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 78%,#4f5bd5)}
-.facebook{background:#1877F2}.messenger{background:linear-gradient(135deg,#00B2FF,#006AFF 55%,#A033FF)}
+.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:20px 12px}
+.social-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:1;border-radius:27px;text-decoration:none;color:#fff;font-size:12px;font-weight:900;transition:transform .15s;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.social-link:active{transform:scale(.93)}.social-link svg{width:54%;height:54%;display:block}
+.whatsapp{background:#25D366}
+.instagram{background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 78%,#4f5bd5)}
+.facebook{background:#1877F2}
+.messenger{background:linear-gradient(135deg,#00B2FF,#006AFF 55%,#A033FF)}
+.tiktok{background:linear-gradient(135deg,#111318,#050505 60%,#1c1f26);border:1.5px solid rgba(255,255,255,.16)}
 footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .modal{display:none;position:fixed;inset:0;z-index:9999;background:#000d;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}.modal-content{background:#111;border:1px solid var(--gold);border-radius:20px;padding:18px;width:100%;max-width:360px;text-align:center}
@@ -68,7 +71,7 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 .ct-del-btn{border:0;border-radius:11px;padding:9px 10px;background:#7f1d1d;color:#fff;font-weight:800;font-size:12px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#1b1408;border:1px solid var(--gold);color:#ffe4a0;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.2s;z-index:10000}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(min-width:520px){.social-grid{grid-template-columns:repeat(4,1fr);gap:14px}}
+@media(min-width:520px){.social-grid{grid-template-columns:repeat(3,1fr);gap:14px}}
 </style>
 </head>
 <body>
@@ -100,12 +103,12 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 
     <button type="button" class="tile" onclick="showPage('social')" aria-label="CHARAFI SOCIAL">
       <span class="tile-badge badge-social" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="18" cy="5" r="3" fill="currentColor"/>
-          <circle cx="6" cy="12" r="3" fill="currentColor"/>
-          <circle cx="18" cy="19" r="3" fill="currentColor"/>
-          <line x1="8.6" y1="10.7" x2="15.4" y2="6.3"/>
-          <line x1="8.6" y1="13.3" x2="15.4" y2="17.7"/>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="8" height="8" rx="2.5" fill="#25D366" stroke="#fff"/>
+          <rect x="13" y="3" width="8" height="8" rx="2.5" fill="#d62976" stroke="#fff"/>
+          <rect x="3" y="13" width="8" height="8" rx="2.5" fill="#1877F2" stroke="#fff"/>
+          <rect x="13" y="13" width="8" height="8" rx="2.5" fill="#090909" stroke="#fff"/>
+          <path d="M17.5 15.5v2.2a1.3 1.3 0 0 1-1.3 1.3" stroke="#25F4EE"/>
         </svg>
       </span>
       <small>CHARAFI SOCIAL</small>
@@ -148,10 +151,34 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 <section id="social" class="page">
   <button type="button" class="back" onclick="showPage('home')">→ رجوع</button>
   <div class="panel"><div class="social-grid">
-    <a class="social-link whatsapp" href="https://wa.me/34624047071" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 4.5A19 19 0 0 0 7.7 33.3L5 43l10-2.6A19 19 0 1 0 24 4.5Z"/><path fill="#25D366" d="M24 8a15.7 15.7 0 0 0-13.4 23.9l.5.8-1.6 5.8 6-1.6.7.4A15.7 15.7 0 1 0 24 8Z"/><path fill="#fff" d="M32.8 27.8c-.5-.3-3-1.5-3.5-1.7-.5-.2-.8-.3-1.1.3-.3.5-1.3 1.7-1.6 2-.3.3-.6.4-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.2-.3.3-.5.5-.8.2-.3.1-.6 0-.9-.1-.3-1.1-2.7-1.5-3.7-.4-1-.8-.8-1.1-.8h-.9c-.3 0-.9.1-1.4.6-.5.5-1.8 1.7-1.8 4.1s1.9 4.8 2.1 5.1c.3.3 3.7 5.7 9 8 1.2.5 2.1.8 2.8 1 1.2.4 2.3.3 3.2.2 1-.2 3-1.2 3.5-2.4.4-1.2.4-2.2.3-2.4-.2-.2-.5-.4-1-.7Z"/></svg></a>
-    <a class="social-link instagram" href="https://www.instagram.com/charafi_mohamed?evlk=MWxtZ3I2c2I3cHg3bg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="34.5" cy="13.8" r="2.3" fill="#fff"/></svg></a>
-    <a class="social-link facebook" href="https://www.facebook.com/share/1CxzaRwaer/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M27.5 42V26h5.4l.8-6.3h-6.2v-4c0-1.8.5-3 3.1-3h3.3V7.1c-.6-.1-2.6-.3-4.9-.3-4.9 0-8.3 3-8.3 8.5v4.4h-5.5V26h5.5v16h6.8Z"/></svg></a>
-    <a class="social-link messenger" href="https://www.facebook.com/messages/" target="_blank" rel="noopener noreferrer" aria-label="Messenger"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 5C13.1 5 5 12.9 5 23.5c0 5.6 2.5 10.4 6.6 13.7.3.2.5.6.5 1v4.1c0 .8.8 1.3 1.5.9l4.6-2.1c.4-.2.8-.2 1.2-.1 1.5.4 3.1.6 4.6.6 10.9 0 19-7.9 19-18.5S34.9 5 24 5Z"/><path fill="#087BFF" d="m13.5 27.5 8.2-8.7c.8-.8 2-1 3-.4l5 3.1c.5.3 1.1.3 1.6 0l4.3-2.6c.7-.4 1.4.4.9 1l-8.2 8.7c-.8.8-2 1-3 .4l-5-3.1c-.5-.3-1.1-.3-1.6 0l-4.3 2.6c.7.4-1.4-.4-.9-1Z"/></svg></a>
+    <a class="social-link whatsapp" href="https://wa.me/34624047071" onclick="openSocialApp(event,'whatsapp://send?phone=34624047071','https://wa.me/34624047071')" aria-label="WhatsApp">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 4.5A19 19 0 0 0 7.7 33.3L5 43l10-2.6A19 19 0 1 0 24 4.5Z"/><path fill="#25D366" d="M24 8a15.7 15.7 0 0 0-13.4 23.9l.5.8-1.6 5.8 6-1.6.7.4A15.7 15.7 0 1 0 24 8Z"/><path fill="#fff" d="M32.8 27.8c-.5-.3-3-1.5-3.5-1.7-.5-.2-.8-.3-1.1.3-.3.5-1.3 1.7-1.6 2-.3.3-.6.4-1.1.1-.5-.3-2.1-.8-4-2.5-1.5-1.3-2.5-3-2.8-3.5-.3-.5 0-.8.2-1 .2-.2.5-.6.8-.9.2-.3.3-.5.5-.8.2-.3.1-.6 0-.9-.1-.3-1.1-2.7-1.5-3.7-.4-1-.8-.8-1.1-.8h-.9c-.3 0-.9.1-1.4.6-.5.5-1.8 1.7-1.8 4.1s1.9 4.8 2.1 5.1c.3.3 3.7 5.7 9 8 1.2.5 2.1.8 2.8 1 1.2.4 2.3.3 3.2.2 1-.2 3-1.2 3.5-2.4.4-1.2.4-2.2.3-2.4-.2-.2-.5-.4-1-.7Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+
+    <a class="social-link instagram" href="https://www.instagram.com/charafi_mohamed?evlk=MWxtZ3I2c2I3cHg3bg%3D%3D&utm_source=qr" onclick="openSocialApp(event,'instagram://user?username=charafi_mohamed','https://www.instagram.com/charafi_mohamed?evlk=MWxtZ3I2c2I3cHg3bg%3D%3D&utm_source=qr')" aria-label="Instagram">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="34.5" cy="13.8" r="2.3" fill="#fff"/></svg>
+      <span>Instagram</span>
+    </a>
+
+    <a class="social-link facebook" href="https://www.facebook.com/share/1CxzaRwaer/?mibextid=wwXIfr" onclick="openSocialApp(event,'fb://profile','https://www.facebook.com/share/1CxzaRwaer/?mibextid=wwXIfr')" aria-label="Facebook">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M27.5 42V26h5.4l.8-6.3h-6.2v-4c0-1.8.5-3 3.1-3h3.3V7.1c-.6-.1-2.6-.3-4.9-.3-4.9 0-8.3 3-8.3 8.5v4.4h-5.5V26h5.5v16h6.8Z"/></svg>
+      <span>Facebook</span>
+    </a>
+
+    <a class="social-link messenger" href="https://www.facebook.com/messages/" onclick="openSocialApp(event,'fb-messenger://','https://www.facebook.com/messages/')" aria-label="Messenger">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 5C13.1 5 5 12.9 5 23.5c0 5.6 2.5 10.4 6.6 13.7.3.2.5.6.5 1v4.1c0 .8.8 1.3 1.5.9l4.6-2.1c.4-.2.8-.2 1.2-.1 1.5.4 3.1.6 4.6.6 10.9 0 19-7.9 19-18.5S34.9 5 24 5Z"/><path fill="#087BFF" d="m13.5 27.5 8.2-8.7c.8-.8 2-1 3-.4l5 3.1c.5.3 1.1.3 1.6 0l4.3-2.6c.7-.4 1.4.4.9 1l-8.2 8.7c-.8.8-2 1-3 .4l-5-3.1c-.5-.3-1.1-.3-1.6 0l-4.3 2.6c.7.4-1.4-.4-.9-1Z"/></svg>
+      <span>Messenger</span>
+    </a>
+
+    <a class="social-link tiktok" id="tiktokLink" href="https://www.tiktok.com/@charafi_mohamed" onclick="openTikTokApp(event)" aria-label="TikTok">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#25F4EE" d="M31.6 8.5c1.5 1.8 3.6 2.9 6 3v5.1c-2.3 0-4.4-.7-6.2-1.9v12.9c0 6.2-5 11.2-11.2 11.2S9 33.8 9 27.6s5-11.2 11.2-11.2c.6 0 1.2.1 1.8.2v5.4c-.6-.2-1.2-.3-1.8-.3-3.2 0-5.8 2.6-5.8 5.8s2.6 5.8 5.8 5.8 6-2.4 6-5.9V8.5h5.4Z"/>
+        <path fill="#FE2C55" d="M30.1 8.5h1.5c1.5 1.8 3.6 2.9 6 3v1.6c-2.5-.1-4.7-1.2-6.2-3v17.8c0 5.5-4.1 10.1-9.5 10.7-5.9.6-11.2-3.7-11.8-9.6-.2-2 .3-4 1.3-5.7-1.4 1.8-2.2 4.1-2 6.6.6 5.9 5.9 10.2 11.8 9.6 5.4-.6 9.5-5.2 9.5-10.7V8.5Z"/>
+        <path fill="#fff" d="M29.6 8.5h2c1.5 1.8 3.6 2.9 6 3v3.5c-2.3 0-4.4-.7-6.2-1.9v14.4c0 5.5-4.5 10-10 10-2.6 0-5-1-6.8-2.7 1.8 1.2 4 1.9 6.3 1.9 5.5 0 10-4.5 10-10V8.5Z"/>
+      </svg>
+      <span>TikTok</span>
+    </a>
   </div></div>
 </section>
 </div>
@@ -180,7 +207,26 @@ footer{text-align:center;padding:22px 10px;font-size:11px;color:#a78b50}
 <script>
 const WIFI_STORAGE_KEY='charafi_wifi_config';
 const CONTACTS_STORAGE_KEY='charafi_contacts_v1';
+const TIKTOK_USER='charafi_mohamed'; // بدّلها بيوزرنيم تيك توك ديالك إلى كان مختلف
 let qrScriptPromise=null,toastTimer=null,contactsInitialized=false;
+
+function openSocialApp(e,appUrl,webUrl){
+  if(!e)return;
+  e.preventDefault();
+  const start=Date.now();
+  window.location.href=appUrl;
+  setTimeout(()=>{
+    if(document.visibilityState==='visible'&&Date.now()-start<1800){
+      window.open(webUrl,'_blank','noopener,noreferrer');
+    }
+  },1100);
+}
+function openTikTokApp(e){
+  const user=encodeURIComponent(TIKTOK_USER.replace(/^@/,''));
+  const webUrl=`https://www.tiktok.com/@${user}`;
+  const appUrl=`tiktok://user?username=${user}`;
+  openSocialApp(e,appUrl,webUrl);
+}
 
 function loadScriptOnce(src){
   if(qrScriptPromise)return qrScriptPromise;
